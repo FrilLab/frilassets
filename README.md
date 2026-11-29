@@ -29,3 +29,7 @@ The existing MIT LICENSE covers repository software and documentation. Only asse
 Search first, create last. Reuse suitable existing CC0 assets before spending resources on generation. See [asset sourcing](docs/asset-sourcing.md) for the required discovery and provenance gate.
 
 See [asset file policy](docs/asset-file-policy.md) for minimal tracked packages, local validation outputs, and consumer distribution boundaries.
+
+## Catalog and packaging direction
+
+See [asset catalog design](docs/asset-catalog-design.md) for the proposed shallow, type-based layout, search metadata, collections and generated registry, and [type-specific package requirements](docs/asset-package-requirements.md) for production and final tracked-file rules. Registry generation, additional type schemas and consumer integration are planned, not implemented by these documents.

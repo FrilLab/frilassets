@@ -53,3 +53,7 @@ One assembled GLB may contain multiple meshes, material slots, nodes and animati
 ## Tracked files and local workspace
 
 The examples above describe canonical package files, not a requirement to commit every generated output. Keep one catalog preview by default. Put diagnostic previews and temporary outputs under the ignored root `.work/<asset-id>/` directory. Keep non-reproducible sources and required external dependencies. See [asset file policy](asset-file-policy.md) for the detailed inclusion rules and consumer file boundaries.
+
+## Future catalog layout
+
+The existing paths and IDs remain supported. The [Registry V1 design](asset-catalog-design.md) proposes shallow type-root/slug packages with categories, themes and use cases managed as metadata, not folders. Do not move existing packages before a compatible migration. Consult [type-specific package requirements](asset-package-requirements.md) when deciding what to track.

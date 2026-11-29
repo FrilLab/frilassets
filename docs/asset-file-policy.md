@@ -2,6 +2,8 @@
 
 Track useful, durable files rather than every output of an asset production session. Minimize storage without sacrificing source fidelity, editability, reproducibility, provenance or runtime compatibility.
 
+**Quality first, optimize last.** This policy applies to final packaging, not initial production. Allow all necessary working files and geometry, textures, animation and diagnostics until visual and functional acceptance. Compare optimized output with the accepted canonical source before cleanup. See [type-specific package requirements](asset-package-requirements.md).
+
 ## File roles
 
 | Role | Default policy |
@@ -29,7 +31,7 @@ assets/stationery/fril-signature-seal/
   textures/              # only required source/runtime maps
 ```
 
-This is a proposed layout, not a claim that this asset exists in main. Keep the editable Blender source by default. Omit a redundant generated Blender file only when reproducibility and editability are demonstrated and the package explicitly documents that decision. Preserve source/reference.png if it is an essential or irreplaceable design source or needed as evidence. Preserve emblem-mask.png if required and not reproducibly generated from the SVG. Preserve wax-micro-normal.png if the generator or editable source requires it; embedding it in a GLB alone does not prove the authoring dependency is removable.
+This is an illustrative layout; the actual package may contain additional required files. Keep the editable Blender source by default. Omit a redundant generated Blender file only when reproducibility and editability are demonstrated and the package explicitly documents that decision. Preserve source/reference.png if it is an essential or irreplaceable design source or needed as evidence. Preserve emblem-mask.png if required and not reproducibly generated from the SVG. Preserve wax-micro-normal.png if the generator or editable source requires it; embedding it in a GLB alone does not prove the authoring dependency is removable.
 
 Use one geometry export for color presets. Keep separate GLBs only for genuinely distinct geometry or independently consumed exports.
 

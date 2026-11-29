@@ -51,7 +51,7 @@ The existing .gitignore excludes .work/. Direct generators to write diagnostic v
 
 The authoring repository is not the consumer install payload. A self-contained model GLB normally needs no separate texture files at runtime. Include optional presets only when consumers use them, and include required external files and applicable license notices. Do not install Blender files, generation scripts, or diagnostic previews into application runtime bundles. Catalog metadata or preview may be distributed separately if needed.
 
-Document the explicit runtime file list and source dependencies in manifest.json or notes.md. This is a documentation convention, not a new mandatory schema or implemented FrilAdd contract. Do not assume an installer exists or supports these fields.
+Declare runtime files and source dependencies in the asset manifest using the [catalog contract](asset-catalog-design.md). The generated FrilAdd registry installs the declared runtime files.
 
 ## Before committing
 

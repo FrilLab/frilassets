@@ -17,4 +17,4 @@ For customizable 3D assets, include the exported-runtime checks described in [mo
 
 Before opening a PR, apply the [asset file policy](asset-file-policy.md): inspect source and runtime dependencies, retain provenance, separate local diagnostic outputs, report measured tracked and consumer sizes, and verify the package from a clean checkout where tooling permits.
 
-Apply [type-specific package requirements](asset-package-requirements.md) at the final packaging gate. The [catalog design](asset-catalog-design.md) is a future registration contract; keep current manifest formats until implementation.
+Apply [type-specific package requirements](asset-package-requirements.md) at the final packaging gate. Regenerate and validate the outputs defined in the [catalog contract](asset-catalog-design.md).

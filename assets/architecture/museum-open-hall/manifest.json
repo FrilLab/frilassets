@@ -1,4 +1,19 @@
 {
+  "schemaVersion": 1,
+  "type": "model",
+  "category": "architecture",
+  "description": "Daylit museum hall with a pitched skylight and exhibition anchors.",
+  "tags": [
+    "gallery",
+    "museum",
+    "skylight"
+  ],
+  "themes": [
+    "contemporary"
+  ],
+  "useCases": [
+    "exhibition"
+  ],
   "id": "architecture/museum-open-hall",
   "name": "Open Skylight Museum Hall",
   "version": "0.3.0",

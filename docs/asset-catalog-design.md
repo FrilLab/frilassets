@@ -1,12 +1,12 @@
-# Asset catalog and classification — Registry V1 design
+# Asset catalog and classification
 
-Status: proposed implementation contract. This document does not introduce a working registry, require a manifest schema migration, or change any current ID, package path, license, or release status.
+The catalog uses manifest schema version 1. FrilAdd consumes Registry v2. Existing package paths and asset IDs are preserved.
 
 ## Storage is not classification
 
 Keep physical storage shallow. The asset type determines the storage root; metadata determines discovery. Do not create a directory for every category, theme, style, use case, or consumer. A single asset can serve many projects and collections without duplicate binaries.
 
-Proposed new package paths after Registry V1 is implemented:
+Use these shallow paths for new packages:
 
 | Type | Storage root | Example |
 | --- | --- | --- |
@@ -20,13 +20,13 @@ Proposed new package paths after Registry V1 is implemented:
 | environment | environments/ | environments/soft-studio/ |
 | audio | audio/ | audio/paper-turn/ |
 
-An icon or sprite pack may have one manifest and several files; use explicit member IDs and metadata. A 3D game tower belongs under assets/, not a duplicate games/ tree. Game and wedding are discovery facets, not storage roots. Existing nested packages remain supported. Until migration tooling is approved, use the existing layout and manifest conventions for currently supported types; use the shallow examples as the target design, not a mandate to move files.
+An icon or sprite pack may have one manifest and several files; use explicit member IDs and metadata. A 3D game tower belongs under assets/, not a duplicate games/ tree. Game and wedding are discovery facets, not storage roots. Existing nested packages remain supported.
 
 ## Identity and search metadata
 
-Proposed stable canonical identity: `<type>/<slug>`, independent of file paths and categories. Slugs use lowercase kebab-case. Existing IDs are preserved until an explicit migration with alias resolution, collision checks and consumer compatibility. Never silently rename an existing public ID.
+Use `<type>/<slug>` for new IDs, independent of file paths and categories. ID segments use lowercase kebab-case. Existing IDs remain valid. FrilAdd v2 item IDs use dots in place of slashes, so the catalog ID `wedding/wedding-envelope` maps to `wedding.wedding-envelope`.
 
-Common catalog fields:
+Each package manifest carries common metadata:
 
 - schemaVersion, id, aliases, name, description, type, version, status
 - category: one controlled primary subject within the type (e.g. publications, stationery, architecture, elements); subcategory only if genuinely useful
@@ -42,27 +42,34 @@ Use English canonical search terms; localized labels and search synonyms may be 
 
 ## Collections
 
-Collections group assets across types by stable IDs, with a name and optional description. Examples: wedding-stationery, contemporary-museum, five-elements. They contain references, not copied assets. Future references are planning notes, not registered members. Validate that every published member resolves and is eligible for release.
+Collections group assets across types by stable IDs, with a name and optional description. Examples: wedding-stationery, contemporary-museum, five-elements. They contain references, not copied assets. Future references are planning notes, not registered members. Create definitions in `collections/<id>.json` with `id`, `name`, optional `description`, and a `members` array of existing asset IDs. The builder checks references and limits public collection membership to eligible assets.
 
 ## Registry outputs
 
-Each package manifest is authoritative. A pack manifest may explicitly define members, each with its own stable ID, relative file path, searchable metadata and inherited or explicitly overridden license/provenance. Never discover arbitrary files as released assets.
+Manifest fields `files` and `runtime` declare package-relative paths. Models default to the `files.glb` artifact; other types default to `files.deliverables`. Set `runtime` explicitly for exports that require companion files. Model previews and editable source are required unless the manifest documents a source exception. Material and environment packages require a catalog preview. The builder checks the primary runtime format for known types. Record type-specific fields such as pivots, map color spaces, projection, atlas frames or loop points in `specifications`. Existing model fields remain valid.
 
-Proposed generated outputs:
+A pack can declare `members` with `id`, `name` and `file` from the package deliverables. Members share review, status and version. Member discovery metadata and explicit license or provenance overrides can be recorded alongside the member ID. Versioned authoring dependencies use `dependencies` records with `id`, exact `version`, and optional package-relative `files`. Ship any needed runtime bytes in the same install payload.
 
-- registry/assets.json: complete internal catalog with lightweight records and manifest pointers.
-- registry/assets-models.json, assets-icons.json, assets-sprites.json, assets-materials.json, assets-textures.json, assets-images.json, assets-effects.json, assets-environments.json, assets-audio.json: deterministic projections of the complete index.
-- registry/public/assets.json and matching per-type projections: only explicitly approved released entries with cleared license and review status. Do not expose draft download links through the public catalog.
-- collections/*.json: authored collection definitions; generated catalog may index these.
+A released manifest must record visual, technical and rights review, provenance, and an explicit `assetLicense` with `assetLicenseFiles` covering the runtime payload. For models, the existing `glbLoad` field supplies technical review when `technicalReview` is absent. Non-CC0 payloads must include their applicable `licenseNotice`. Use `integrity` to record expected SHA-256 and size as `{"path.ext":{"sha256":"…","size":123}}`. The builder also checks existing GLB and distribution fingerprints. It recalculates every installable file's size and hash from its bytes.
 
-Generated outputs must never be manually edited. Build from known asset roots and explicit manifests, excluding templates, test fixtures and .work/. Use stable sorting and no wall-clock timestamps in deterministic outputs. Include only search and discovery data in summaries; use manifest pointers for detailed specifications. A public Git repository is not a private draft store: exclusion from a catalog does not hide committed files.
+Run:
 
-## Implementation acceptance (future PR)
+```sh
+python3 scripts/build_registry.py
+python3 scripts/build_registry.py --check
+npx --yes friladd@0.2.3 registry verify --registry ./registry.json
+```
 
-1. Define versioned schemas and taxonomy, with migration support for existing model and digital manifests without data loss.
-2. Validate duplicate IDs and aliases, valid type/category, file existence, safe relative paths, pack member references, dependency closure, review/license eligibility, and collection membership.
-3. Generate internal and public catalogs deterministically, including empty type indexes; test stale-output detection and CI validation.
-4. Preserve existing asset paths and IDs until explicit compatibility migration is tested. No model re-export is needed for metadata changes.
-5. Expose a stable read-only catalog contract for website and FrilAdd adapters; do not alter those consumer repositories in the registry PR.
+Generated outputs include:
 
-Initially use Git and generated JSON; no database or hosted website is required. Add a search index, CDN or database only when justified by real scale or user features.
+- `registry/assets.json` and `registry/assets-<type-plural>.json` for repository catalog and search tooling.
+- `registry/public/assets.json` and corresponding per-type projections for released discovery.
+- `registry.json` for FrilAdd v2 installation. A file's default destination is `public/frilassets/<asset-id>/<runtime-file>`.
+
+Use the manifest pointer for detailed specifications and provenance. The builder reads only the defined asset roots, produces stable UTF-8 JSON without timestamps, and validates paths, file references, ID collisions, release eligibility, and runtime file integrity. CI rejects stale output. A public Git repository exposes committed files, including drafts in the internal catalog.
+
+## Official provider admission
+
+Use FrilRegistry's [official provider submission form](https://github.com/FrilLab/frilregistry/issues/new?template=registry-submission.yml) and **Prepare official provider PR** workflow. Registration uses provider ID `frilassets`, repository `https://github.com/FrilLab/frilassets`, and manifest path `registry.json`. Submit the first default-branch commit containing a released payload, the SHA-256 of the committed registry bytes, and the repository-relative license evidence. The exact endpoint is `https://raw.githubusercontent.com/FrilLab/frilassets/<commit>/registry.json`.
+
+The proposed first payload is `assets/wedding/wedding-envelope/model.glb`. Its [manifest](../assets/wedding/wedding-envelope/manifest.json) records the artifact digest, size, provenance, and review status. The binary uses self-contained procedural geometry and materials and requires no scripts, packages or external downloads during installation. See the [qualification notes](../assets/wedding/wedding-envelope/notes.md) for the FrilAdd and Craft consumer evidence. FrilRegistry verifies the submitted pin and produces the proposal for authorized human review and activation.

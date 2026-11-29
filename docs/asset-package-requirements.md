@@ -1,6 +1,6 @@
 # Asset package requirements by type
 
-Read this alongside [asset file policy](asset-file-policy.md), [asset layout](asset-layout.md), and the [catalog design](asset-catalog-design.md). The new types below define authoring and packaging conventions; they do not imply that their registry schemas or importers have been implemented.
+Read this alongside [asset file policy](asset-file-policy.md), [asset layout](asset-layout.md), and the [catalog design](asset-catalog-design.md). Check consumer support for the selected runtime format before release.
 
 ## Quality first, optimize last
 
@@ -28,7 +28,7 @@ A preview is required when the runtime file cannot reasonably be displayed in th
 
 Use a shared style grid (e.g. 24 × 24), consistent stroke/filled style, explicit viewBox, and currentColor for recolorable monochrome icons when appropriate. Do not force monochrome on intentionally multicolor artwork. Keep SVG self-contained: no scripts, remote resources, event handlers or unsafe embedded HTML. Validate rendering at small sizes, aspect ratio and color behavior. Keep framework-neutral SVG as the canonical source; React/Vue/Svelte wrappers are derived outputs, not hand-maintained copies.
 
-Example target package (pack registration awaits Registry V1):
+Example icon package:
 
 ```text
 icons/five-elements/

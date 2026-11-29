@@ -1,4 +1,22 @@
 {
+  "schemaVersion": 1,
+  "type": "model",
+  "category": "stationery",
+  "description": "Paper envelope with a hinged flap and a separate sliding letter.",
+  "tags": [
+    "envelope",
+    "letter",
+    "paper"
+  ],
+  "themes": [
+    "wedding"
+  ],
+  "useCases": [
+    "invitation"
+  ],
+  "capabilities": [
+    "recolorable"
+  ],
   "id": "wedding/wedding-envelope",
   "name": "Wedding Envelope",
   "version": "0.1.0",
@@ -100,6 +118,7 @@
     }
   },
   "triangleCount": 2134,
+  "glbSha256": "bab195344f4124c46e969f9f50463c222290364f9da556bb3f3a363f898e2496",
   "glbSizeBytes": 58480,
   "validation": {
     "visualReview": true,

@@ -2,7 +2,7 @@
 
 Free, AI-assisted digital assets optimized for the web, with reviewed assets released under CC0.
 
-An independent asset-production workspace for 3D models, materials, textures, illustrations, backgrounds, and lighting environments. No assets are currently released in this repository.
+An independent asset-production workspace for 3D models, materials, textures, illustrations, backgrounds, and lighting environments. See the [public catalog](registry/public/assets.json) for released assets.
 
 ## Layout
 
@@ -18,7 +18,7 @@ An independent asset-production workspace for 3D models, materials, textures, il
 
 See [asset layout](docs/asset-layout.md), [reusable model and customization guidelines](docs/modeling-and-customization.md), [material and texture guidelines](docs/materials-and-textures.md), [image and environment guidelines](docs/images-and-environments.md), [production workflow](docs/production-workflow.md), [publication guidelines](docs/publication.md), and [Collection 001](docs/collections/wedding-stationery.md).
 
-FrilStudio, FrilCraft, and FrilRemotion are intended consumers, not runtime dependencies. No installation registry or viewer is implemented yet.
+Build the [catalog indexes and FrilAdd registry](docs/asset-catalog-design.md) with `python3 scripts/build_registry.py`. Use `--check` to verify the committed outputs.
 
 ## Licensing
 
@@ -32,4 +32,4 @@ See [asset file policy](docs/asset-file-policy.md) for minimal tracked packages,
 
 ## Catalog and packaging direction
 
-See [asset catalog design](docs/asset-catalog-design.md) for the proposed shallow, type-based layout, search metadata, collections and generated registry, and [type-specific package requirements](docs/asset-package-requirements.md) for production and final tracked-file rules. Registry generation, additional type schemas and consumer integration are planned, not implemented by these documents.
+See [type-specific package requirements](docs/asset-package-requirements.md) for authoring and tracked-file rules.

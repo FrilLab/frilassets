@@ -28,3 +28,8 @@
 - Follow `docs/asset-file-policy.md`. Track canonical source, required regeneration/editing dependencies, runtime deliverables, metadata, license evidence, and one catalog preview by default.
 - Put intermediate renders, diagnostic previews and regenerable temporary files in the ignored root `.work/` directory. Never delete irreplaceable sources or required dependencies to reduce file count.
 - Verify dependency closure before removing tracked files; report unperformed clean-checkout tests. Keep runtime distribution separate from authoring and validation files.
+
+## Catalog and type-specific packaging
+
+- Read `docs/asset-package-requirements.md` before starting any asset. Quality first, optimize last: repository minimization applies only after visual and functional acceptance. Preserve runtime controllers, editable inputs and reproducible validators when necessary.
+- Read `docs/asset-catalog-design.md` for the catalog and FrilAdd registry contract. Classify by metadata and preserve existing paths and IDs. Regenerate indexes with `python3 scripts/build_registry.py`.

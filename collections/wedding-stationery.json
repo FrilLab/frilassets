@@ -1,0 +1,9 @@
+{
+  "id": "wedding-stationery",
+  "name": "Wedding Stationery",
+  "description": "Objects for wedding invitation and stationery projects.",
+  "members": [
+    "stationery/fril-signature-seal",
+    "wedding/wedding-envelope"
+  ]
+}

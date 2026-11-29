@@ -2,6 +2,8 @@
 
 Track useful, durable files rather than every output of an asset production session. Minimize storage without sacrificing source fidelity, editability, reproducibility, provenance or runtime compatibility.
 
+**Quality first, optimize last.** This policy applies to final packaging, not initial production. Allow all necessary working files and geometry, textures, animation and diagnostics until visual and functional acceptance. Compare optimized output with the accepted canonical source before cleanup. See [type-specific package requirements](asset-package-requirements.md).
+
 ## File roles
 
 | Role | Default policy |
@@ -29,7 +31,7 @@ assets/stationery/fril-signature-seal/
   textures/              # only required source/runtime maps
 ```
 
-This is a proposed layout, not a claim that this asset exists in main. Keep the editable Blender source by default. Omit a redundant generated Blender file only when reproducibility and editability are demonstrated and the package explicitly documents that decision. Preserve source/reference.png if it is an essential or irreplaceable design source or needed as evidence. Preserve emblem-mask.png if required and not reproducibly generated from the SVG. Preserve wax-micro-normal.png if the generator or editable source requires it; embedding it in a GLB alone does not prove the authoring dependency is removable.
+This is an illustrative layout; the actual package may contain additional required files. Keep the editable Blender source by default. Omit a redundant generated Blender file only when reproducibility and editability are demonstrated and the package explicitly documents that decision. Preserve source/reference.png if it is an essential or irreplaceable design source or needed as evidence. Preserve emblem-mask.png if required and not reproducibly generated from the SVG. Preserve wax-micro-normal.png if the generator or editable source requires it; embedding it in a GLB alone does not prove the authoring dependency is removable.
 
 Use one geometry export for color presets. Keep separate GLBs only for genuinely distinct geometry or independently consumed exports.
 
@@ -49,7 +51,7 @@ The existing .gitignore excludes .work/. Direct generators to write diagnostic v
 
 The authoring repository is not the consumer install payload. A self-contained model GLB normally needs no separate texture files at runtime. Include optional presets only when consumers use them, and include required external files and applicable license notices. Do not install Blender files, generation scripts, or diagnostic previews into application runtime bundles. Catalog metadata or preview may be distributed separately if needed.
 
-Document the explicit runtime file list and source dependencies in manifest.json or notes.md. This is a documentation convention, not a new mandatory schema or implemented FrilAdd contract. Do not assume an installer exists or supports these fields.
+Declare runtime files and source dependencies in the asset manifest using the [catalog contract](asset-catalog-design.md). The generated FrilAdd registry installs the declared runtime files.
 
 ## Before committing
 

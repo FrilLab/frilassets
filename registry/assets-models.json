@@ -1,0 +1,116 @@
+{
+  "assets": [
+    {
+      "aliases": [],
+      "assetLicense": null,
+      "category": "architecture",
+      "description": "Daylit museum hall with a pitched skylight and exhibition anchors.",
+      "id": "architecture/museum-open-hall",
+      "manifest": "assets/architecture/museum-open-hall/manifest.json",
+      "name": "Open Skylight Museum Hall",
+      "preview": "assets/architecture/museum-open-hall/preview.webp",
+      "status": "draft",
+      "tags": [
+        "gallery",
+        "museum",
+        "skylight"
+      ],
+      "themes": [
+        "contemporary"
+      ],
+      "type": "model",
+      "useCases": [
+        "exhibition"
+      ],
+      "version": "0.3.0"
+    },
+    {
+      "aliases": [],
+      "assetLicense": null,
+      "capabilities": [
+        "animated"
+      ],
+      "category": "publications",
+      "description": "Perfect-bound A4 magazine with a six-clip page-turn and cover lifecycle.",
+      "id": "objects/editorial-magazine",
+      "manifest": "assets/objects/editorial-magazine/manifest.json",
+      "name": "Editorial Magazine",
+      "preview": "assets/objects/editorial-magazine/preview.webp",
+      "status": "draft",
+      "tags": [
+        "magazine",
+        "paper",
+        "publication"
+      ],
+      "themes": [
+        "editorial"
+      ],
+      "type": "model",
+      "useCases": [
+        "product-preview"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [],
+      "assetLicense": null,
+      "capabilities": [
+        "recolorable"
+      ],
+      "category": "stationery",
+      "collections": [
+        "wedding-stationery"
+      ],
+      "description": "Pressed wax seal with a raised emblem and customizable wax finish.",
+      "id": "stationery/fril-signature-seal",
+      "manifest": "assets/stationery/fril-signature-seal/manifest.json",
+      "name": "Fril Signature Seal",
+      "preview": "assets/stationery/fril-signature-seal/preview.webp",
+      "status": "draft",
+      "tags": [
+        "emblem",
+        "seal",
+        "wax"
+      ],
+      "themes": [
+        "wedding"
+      ],
+      "type": "model",
+      "useCases": [
+        "invitation"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [],
+      "assetLicense": null,
+      "capabilities": [
+        "recolorable"
+      ],
+      "category": "stationery",
+      "collections": [
+        "wedding-stationery"
+      ],
+      "description": "Paper envelope with a hinged flap and a separate sliding letter.",
+      "id": "wedding/wedding-envelope",
+      "manifest": "assets/wedding/wedding-envelope/manifest.json",
+      "name": "Wedding Envelope",
+      "preview": "assets/wedding/wedding-envelope/preview.webp",
+      "status": "draft",
+      "tags": [
+        "envelope",
+        "letter",
+        "paper"
+      ],
+      "themes": [
+        "wedding"
+      ],
+      "type": "model",
+      "useCases": [
+        "invitation"
+      ],
+      "version": "0.1.0"
+    }
+  ],
+  "schemaVersion": 1
+}

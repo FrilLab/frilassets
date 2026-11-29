@@ -2,7 +2,7 @@
 
 Free, AI-assisted digital assets optimized for the web, with reviewed assets released under CC0.
 
-An independent asset-production workspace for 3D models, materials, textures, illustrations, backgrounds, and lighting environments. No assets are currently released in this repository.
+An independent asset-production workspace for 3D models, materials, textures, illustrations, backgrounds, and lighting environments. See the [public catalog](registry/public/assets.json) for released assets.
 
 ## Layout
 
@@ -18,7 +18,7 @@ An independent asset-production workspace for 3D models, materials, textures, il
 
 See [asset layout](docs/asset-layout.md), [reusable model and customization guidelines](docs/modeling-and-customization.md), [material and texture guidelines](docs/materials-and-textures.md), [image and environment guidelines](docs/images-and-environments.md), [production workflow](docs/production-workflow.md), [publication guidelines](docs/publication.md), and [Collection 001](docs/collections/wedding-stationery.md).
 
-FrilStudio, FrilCraft, and FrilRemotion are intended consumers, not runtime dependencies. No installation registry or viewer is implemented yet.
+Build the [catalog indexes and FrilAdd registry](docs/asset-catalog-design.md) with `python3 scripts/build_registry.py`. Use `--check` to verify the committed outputs.
 
 ## Licensing
 
@@ -29,3 +29,7 @@ The existing MIT LICENSE covers repository software and documentation. Only asse
 Search first, create last. Reuse suitable existing CC0 assets before spending resources on generation. See [asset sourcing](docs/asset-sourcing.md) for the required discovery and provenance gate.
 
 See [asset file policy](docs/asset-file-policy.md) for minimal tracked packages, local validation outputs, and consumer distribution boundaries.
+
+## Catalog and packaging direction
+
+See [type-specific package requirements](docs/asset-package-requirements.md) for authoring and tracked-file rules.

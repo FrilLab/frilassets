@@ -1,4 +1,22 @@
 {
+  "schemaVersion": 1,
+  "type": "model",
+  "category": "publications",
+  "description": "Perfect-bound A4 magazine with a six-clip page-turn and cover lifecycle.",
+  "tags": [
+    "magazine",
+    "paper",
+    "publication"
+  ],
+  "themes": [
+    "editorial"
+  ],
+  "useCases": [
+    "product-preview"
+  ],
+  "capabilities": [
+    "animated"
+  ],
   "id": "objects/editorial-magazine",
   "name": "Editorial Magazine",
   "version": "0.1.0",

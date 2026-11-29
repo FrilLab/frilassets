@@ -1,4 +1,22 @@
 {
+  "schemaVersion": 1,
+  "type": "model",
+  "category": "stationery",
+  "description": "Pressed wax seal with a raised emblem and customizable wax finish.",
+  "tags": [
+    "emblem",
+    "seal",
+    "wax"
+  ],
+  "themes": [
+    "wedding"
+  ],
+  "useCases": [
+    "invitation"
+  ],
+  "capabilities": [
+    "recolorable"
+  ],
   "id": "stationery/fril-signature-seal",
   "name": "Fril Signature Seal",
   "version": "0.1.0",

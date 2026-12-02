@@ -2,9 +2,13 @@
 
 Free, AI-assisted digital assets optimized for the web, with reviewed assets released under CC0.
 
-An independent asset-production workspace for 3D models, materials, textures, illustrations, backgrounds, and lighting environments. See the [public catalog](registry/public/assets.json) for released assets.
+An independent asset-production workspace transitioning to a hosted asset library for 3D models, materials, textures, illustrations, backgrounds, and lighting environments. The planned public catalog and private administration service will use Cloudflare Workers, D1 and R2. The existing Git-based workflow remains operational until migration is verified. See the [public catalog](registry/public/assets.json) for released assets.
 
-## Layout
+## Hosted platform roadmap
+
+See the [hosted asset platform architecture](docs/hosted-asset-platform.md) for the accepted direction, data ownership, security, release compatibility, migration and implementation sequence. The hosted service is not implemented or deployed yet.
+
+## Current authoring layout
 
 - `assets/`: categorized 3D models; existing paths remain unchanged.
 - `materials/`: reusable material definitions and their aligned texture maps.

@@ -4,6 +4,8 @@ Track useful, durable files rather than every output of an asset production sess
 
 **Quality first, optimize last.** This policy applies to final packaging, not initial production. Allow all necessary working files and geometry, textures, animation and diagnostics until visual and functional acceptance. Compare optimized output with the accepted canonical source before cleanup. See [type-specific package requirements](asset-package-requirements.md).
 
+During the [hosted platform transition](hosted-asset-platform.md), these retention rules apply to both Git authoring packages and future private R2 storage. Do not delete canonical Git sources before verified migration, backup and restoration. Hosted drafts are private by design; Git drafts remain publicly visible.
+
 ## File roles
 
 | Role | Default policy |

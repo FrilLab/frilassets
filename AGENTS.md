@@ -1,7 +1,8 @@
 # Agent instructions
 
-- This repository creates reusable digital assets, not a production application.
+- This repository creates reusable digital assets and is transitioning to a hosted asset catalog and administration application. Read `docs/hosted-asset-platform.md` before implementing the service. The approved baseline is React, Vite, TypeScript, shadcn/ui, Tailwind CSS, Cloudflare Workers Static Assets, D1 and R2; additional frameworks and paid services require approval.
 - Read `docs/asset-layout.md` and the relevant type-specific guidelines before creating an asset. Keep source, generation code when applicable, exports, previews and metadata together in a single asset directory.
+- Do not provision production cloud resources, change DNS, activate an official provider, or delete legacy packages without explicit approval. Preserve stable asset IDs, reviewed release bytes and existing FrilAdd compatibility.
 - Work on a dedicated branch and do not modify FrilStudio, FrilCraft, FrilRemotion, or FrilAdd. Consult their contracts read-only when relevant.
 - Prefer Blender Python and standard glTF/GLB for 3D. Use the appropriate image-generation or procedural workflow for raster assets. Do not introduce application frameworks or dependencies without approval.
 - Validate actual output, not only code: geometry and pivots for models, map alignment and color spaces for materials, repeat boundaries for tileable textures, alpha and composition for images, and lighting range for HDR environments. Record file sizes and provenance.

@@ -2,6 +2,8 @@
 
 The catalog uses manifest schema version 1. FrilAdd consumes Registry v2. Existing package paths and asset IDs are preserved.
 
+The [hosted asset platform](hosted-asset-platform.md) is the approved transition direction. This document remains the current Git-backed authoring and distribution contract. The future D1 catalog and R2 release exporter must preserve these identities and validation requirements; neither becomes a second manually edited source of truth.
+
 ## Storage is not classification
 
 Keep physical storage shallow. The asset type determines the storage root; metadata determines discovery. Do not create a directory for every category, theme, style, use case, or consumer. A single asset can serve many projects and collections without duplicate binaries.
@@ -69,6 +71,8 @@ Generated outputs include:
 Use the manifest pointer for detailed specifications and provenance. The builder reads only the defined asset roots, produces stable UTF-8 JSON without timestamps, and validates paths, file references, ID collisions, release eligibility, and runtime file integrity. CI rejects stale output. A public Git repository exposes committed files, including drafts in the internal catalog.
 
 ## Official provider admission
+
+The following Git-pinned admission path remains unchanged during the transition. Hosted R2 admission requires a separate compatibility and trust review; do not silently replace the existing provider contract.
 
 Use FrilRegistry's [official provider submission form](https://github.com/FrilLab/frilregistry/issues/new?template=registry-submission.yml) and **Prepare official provider PR** workflow. Registration uses provider ID `frilassets`, repository `https://github.com/FrilLab/frilassets`, and manifest path `registry.json`. Submit the first default-branch commit containing a released payload, the SHA-256 of the committed registry bytes, and the repository-relative license evidence. The exact endpoint is `https://raw.githubusercontent.com/FrilLab/frilassets/<commit>/registry.json`.
 

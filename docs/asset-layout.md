@@ -1,19 +1,19 @@
 # Asset layout
 
-Use lowercase kebab-case slugs. Preserve existing model paths.
+Use lowercase kebab-case slugs. Preserve existing package paths and IDs. This document describes the local authoring layout, not the hosted R2 object layout. See [hosted asset platform](hosted-asset-platform.md) for the planned operational storage contract. New local packages use shallow type-root/slug paths; existing category-nested packages remain supported.
 
 | Type | Package path |
 | --- | --- |
-| 3D model | `assets/<category>/<slug>/` |
-| Material | `materials/<category>/<slug>/` |
-| Standalone texture | `textures/<category>/<slug>/` |
-| Image | `images/<category>/<slug>/` |
-| Environment | `environments/<category>/<slug>/` |
+| 3D model | `assets/<slug>/` |
+| Material | `materials/<slug>/` |
+| Standalone texture | `textures/<slug>/` |
+| Image | `images/<slug>/` |
+| Environment | `environments/<slug>/` |
 
-Examples only; these assets are not yet implemented:
+Additional type roots are listed in [catalog design](asset-catalog-design.md). Examples only; these assets are not yet implemented:
 
 ```text
-assets/wedding/wedding-rings/
+assets/wedding-rings/
   generate.py
   model.blend
   model.glb
@@ -21,7 +21,7 @@ assets/wedding/wedding-rings/
   manifest.json
   textures/  # optional model-specific maps
 
-materials/paper/ivory-cotton/
+materials/ivory-cotton/
   source/original.png
   maps/basecolor.webp
   maps/normal.png
@@ -31,7 +31,7 @@ materials/paper/ivory-cotton/
   preview.webp
   manifest.json
 
-images/botanical/olive-branch/
+images/olive-branch/
   source/original.png
   image.webp
   preview.webp
@@ -40,9 +40,9 @@ images/botanical/olive-branch/
 
 Keep source and deliverables together. Shared material maps belong to the material package; standalone textures belong to the texture package. A self-contained GLB may embed copies of its required maps. Record the source package path and version when reusing a material; do not rely on a network fetch.
 
-Use `templates/manifest.json` for existing model packages and `templates/digital-asset.manifest.json` for other types. The existing model ID convention remains unchanged. New non-model IDs are namespaced by their root directory.
+Use `templates/manifest.json` for existing model packages and `templates/digital-asset.manifest.json` for other types. The existing model ID convention remains unchanged. New IDs use the singular technical type namespace (`image/olive-branch`, `texture/paper-grain`, `model/example`), independently of the physical root directory. Existing IDs remain unchanged.
 
-Do not commit temporary renders or Blender backups. Use `.work/` for local experiments; ignored files are not a privacy boundary. Review public content before committing. For large binaries, decide on Git LFS or release storage before committing; neither is configured yet.
+Do not commit temporary renders or Blender backups. Use `.work/` for local experiments; ignored files are not a privacy boundary. Review public content before committing. For large binaries, avoid unnecessary Git growth. R2-backed storage is planned but is not yet configured; preserve all irreplaceable inputs until migration and recovery are verified.
 
 For models, use meters and document axes, origin, dimensions and movable parts. Validate GLB loading and inspect visual quality and mobile cost. Record license, source provenance, AI assistance, version and validation status. Only reviewed assets may be released as CC0. See [publication](publication.md).
 

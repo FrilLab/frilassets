@@ -27,6 +27,118 @@
     {
       "aliases": [],
       "assetLicense": null,
+      "category": "backgrounds",
+      "creationMethods": [
+        "ai-generated"
+      ],
+      "creationResources": {
+        "publicPrompt": true
+      },
+      "description": "Portrait-format pearl-white silk background with shallow edge folds and an evenly illuminated quiet center.",
+      "id": "image/background-white-silk",
+      "manifest": "images/background-white-silk/manifest.json",
+      "name": "White Silk Background",
+      "preview": "images/background-white-silk/image.png",
+      "status": "draft",
+      "tags": [
+        "background",
+        "fabric",
+        "ivory",
+        "luxury",
+        "silk"
+      ],
+      "themes": [
+        "editorial",
+        "wedding"
+      ],
+      "type": "image",
+      "useCases": [
+        "background",
+        "invitation"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [],
+      "assetLicense": null,
+      "capabilities": [
+        "transparent-background"
+      ],
+      "category": "botanical",
+      "creationMethods": [
+        "ai-assisted",
+        "ai-generated"
+      ],
+      "creationResources": {
+        "publicPrompt": true
+      },
+      "description": "Photorealistic ivory-white garden rose specimen with stem and two leaves on a transparent background.",
+      "id": "image/flower-rose-white",
+      "manifest": "images/flower-rose-white/manifest.json",
+      "name": "White Garden Rose",
+      "preview": "images/flower-rose-white/image.png",
+      "status": "draft",
+      "tags": [
+        "botanical",
+        "flower",
+        "nature",
+        "rose",
+        "white"
+      ],
+      "themes": [
+        "botanical",
+        "wedding"
+      ],
+      "type": "image",
+      "useCases": [
+        "compositing",
+        "invitation"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [],
+      "assetLicense": null,
+      "capabilities": [
+        "transparent-background"
+      ],
+      "category": "frames",
+      "creationMethods": [
+        "ai-assisted",
+        "ai-generated"
+      ],
+      "creationResources": {
+        "publicPrompt": true
+      },
+      "description": "Frontal orthographic antique champagne-gold picture frame with botanical engravings and transparent exterior and inner opening.",
+      "id": "image/frame-gold-classic",
+      "manifest": "images/frame-gold-classic/manifest.json",
+      "name": "Classic Gold Frame",
+      "preview": "images/frame-gold-classic/image.png",
+      "status": "draft",
+      "tags": [
+        "classic",
+        "frame",
+        "gold",
+        "overlay",
+        "vintage"
+      ],
+      "themes": [
+        "classic",
+        "editorial",
+        "wedding"
+      ],
+      "type": "image",
+      "useCases": [
+        "compositing",
+        "invitation",
+        "overlay"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [],
+      "assetLicense": null,
       "capabilities": [
         "animated"
       ],
@@ -48,6 +160,44 @@
       "type": "model",
       "useCases": [
         "product-preview"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [],
+      "assetLicense": null,
+      "capabilities": [
+        "transparent-background"
+      ],
+      "category": "elements",
+      "creationMethods": [
+        "ai-assisted",
+        "ai-generated"
+      ],
+      "creationResources": {
+        "publicPrompt": true
+      },
+      "description": "Static transparent blush-pink rose petal sprite with curved organic edges and fine botanical veins for particle animation.",
+      "id": "sprite/particle-rose-petal",
+      "manifest": "sprites/particle-rose-petal/manifest.json",
+      "name": "Rose Petal Sprite",
+      "preview": "sprites/particle-rose-petal/sprite.png",
+      "status": "draft",
+      "tags": [
+        "flower",
+        "particle",
+        "petal",
+        "rose",
+        "sprite"
+      ],
+      "themes": [
+        "botanical",
+        "wedding"
+      ],
+      "type": "sprite",
+      "useCases": [
+        "animation",
+        "particle-effect"
       ],
       "version": "0.1.0"
     },
@@ -78,6 +228,45 @@
       "type": "model",
       "useCases": [
         "invitation"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [],
+      "assetLicense": null,
+      "capabilities": [
+        "tileable"
+      ],
+      "category": "surfaces",
+      "creationMethods": [
+        "ai-generated",
+        "procedural"
+      ],
+      "creationResources": {
+        "publicPrompt": true
+      },
+      "description": "Seamless tileable warm-ivory handmade cotton paper base-color texture with natural fibers and delicate grain.",
+      "id": "texture/texture-handmade-paper",
+      "manifest": "textures/texture-handmade-paper/manifest.json",
+      "name": "Handmade Cotton Paper",
+      "preview": "textures/texture-handmade-paper/texture.png",
+      "status": "draft",
+      "tags": [
+        "cotton",
+        "ivory",
+        "paper",
+        "stationery",
+        "texture"
+      ],
+      "themes": [
+        "editorial",
+        "wedding"
+      ],
+      "type": "texture",
+      "useCases": [
+        "background",
+        "invitation",
+        "surface"
       ],
       "version": "0.1.0"
     },

@@ -6,7 +6,10 @@ __pycache__/
 *.blend[0-9]*
 node_modules/
 dist/
+*.tsbuildinfo
 .env
 .env.*
 !.env.example
+.dev.vars
+.wrangler/
 .work/

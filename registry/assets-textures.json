@@ -1,4 +1,44 @@
 {
-  "assets": [],
+  "assets": [
+    {
+      "aliases": [],
+      "assetLicense": null,
+      "capabilities": [
+        "tileable"
+      ],
+      "category": "surfaces",
+      "creationMethods": [
+        "ai-generated",
+        "procedural"
+      ],
+      "creationResources": {
+        "publicPrompt": true
+      },
+      "description": "Seamless tileable warm-ivory handmade cotton paper base-color texture with natural fibers and delicate grain.",
+      "id": "texture/texture-handmade-paper",
+      "manifest": "textures/texture-handmade-paper/manifest.json",
+      "name": "Handmade Cotton Paper",
+      "preview": "textures/texture-handmade-paper/texture.png",
+      "status": "draft",
+      "tags": [
+        "cotton",
+        "ivory",
+        "paper",
+        "stationery",
+        "texture"
+      ],
+      "themes": [
+        "editorial",
+        "wedding"
+      ],
+      "type": "texture",
+      "useCases": [
+        "background",
+        "invitation",
+        "surface"
+      ],
+      "version": "0.1.0"
+    }
+  ],
   "schemaVersion": 1
 }

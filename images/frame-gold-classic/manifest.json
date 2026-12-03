@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "id": "image/frame-gold-classic",
+  "type": "image",
+  "category": "frames",
+  "name": "Classic Gold Frame",
+  "description": "Frontal orthographic antique champagne-gold picture frame with botanical engravings and transparent exterior and inner opening.",
+  "version": "0.1.0",
+  "status": "draft",
+  "assetLicense": null,
+  "assetLicenseFiles": [],
+  "codeLicense": "MIT",
+  "aiAssisted": true,
+  "creationMethods": [
+    "ai-generated",
+    "ai-assisted"
+  ],
+  "tags": [
+    "classic",
+    "frame",
+    "gold",
+    "overlay",
+    "vintage"
+  ],
+  "themes": [
+    "classic",
+    "editorial",
+    "wedding"
+  ],
+  "useCases": [
+    "compositing",
+    "invitation",
+    "overlay"
+  ],
+  "capabilities": [
+    "transparent-background"
+  ],
+  "sourcing": {
+    "decision": "create",
+    "checkedDate": "2026-12-03",
+    "localSearch": "Checked existing FrilAssets packages (assets/); no 2D overlay frame assets exist.",
+    "externalEvaluation": "Searched Openverse and Wikimedia Commons (Golden frames / Gold graphics categories). Candidate photos vary in perspective, shadow, and backing; none matched a clean frontal orthographic champagne-gold botanical engraved frame with transparent inner and outer cutouts."
+  },
+  "provenance": [
+    {
+      "type": "ai-generated-raster",
+      "tool": "Nano Banana (Antigravity generate_image)",
+      "model": null,
+      "path": "source/original.jpg",
+      "sha256": "72ce9d044c8948ddcefe03dd74a37db755a43cd54b1b4b30504847b0458a8536",
+      "sizeBytes": 370629,
+      "thirdPartyContent": false,
+      "notes": "Original 896x1200 sRGB JPEG generated in 3:4 orthographic view after a shadow-removal cleanup pass."
+    }
+  ],
+  "generation": {
+    "tool": "Nano Banana (Antigravity generate_image)",
+    "model": null,
+    "prompt": "Create one rectangular antique champagne-gold picture frame with restrained classical botanical engravings. Perfectly straight frontal orthographic view, symmetrical proportions, realistic engraved metal details, and soft diffuse lighting. The entire exterior and central rectangular opening must be genuinely transparent. Preserve all corners with padding. No glass, photograph, backing board, wall, perspective distortion, shadow, typography, or fake transparency. Aspect ratio 3:4, 2K PNG.",
+    "editingSteps": [
+      "Seeded flood-fill from both outer borders and the central opening (448, 600) to extract genuine exterior and interior transparency.",
+      "Applied 3-pixel smooth anti-aliased edge feathering and white background color decontamination."
+    ],
+    "notes": "Generator produced 896x1200 JPEG; native resolution preserved without upscaling and source/original.jpg retained."
+  },
+  "creationResources": {
+    "publicPrompt": true,
+    "publicFiles": [],
+    "instructions": "Generated in frontal 3:4 orthographic view on solid #FFFFFF, then extracted alpha transparency for both exterior margins and the central rectangular opening.",
+    "reviewed": false
+  },
+  "files": {
+    "source": [
+      "source/original.jpg"
+    ],
+    "deliverables": [
+      "image.png"
+    ]
+  },
+  "integrity": {
+    "image.png": {
+      "sha256": "c9423d721a099017bebba53ae30b7d80c689459cb4f21a527579154b6a2a630c",
+      "size": 586538
+    },
+    "source/original.jpg": {
+      "sha256": "72ce9d044c8948ddcefe03dd74a37db755a43cd54b1b4b30504847b0458a8536",
+      "size": 370629
+    }
+  },
+  "specifications": {
+    "format": "PNG",
+    "mimeType": "image/png",
+    "width": 896,
+    "height": 1200,
+    "aspectRatio": "3:4 (actual 896x1200)",
+    "channels": "RGBA",
+    "hasAlpha": true,
+    "centerOpeningTransparent": true,
+    "colorSpace": "sRGB",
+    "bitDepth": 8,
+    "paddingFraction": {
+      "top": 0.1567,
+      "bottom": 0.1558,
+      "left": 0.1395,
+      "right": 0.1406
+    }
+  },
+  "dependencies": [],
+  "validation": {
+    "visualReview": true,
+    "technicalReview": true,
+    "rightsReview": false,
+    "notes": [
+      "Verified genuine RGBA PNG (896x1200, 72.69% transparent, corner alphas 0, exact center pixel alpha 0).",
+      "Verified symmetrical corners and ~14-16% clear padding on all four sides.",
+      "Inspected inner and outer edges on dark (#141820), mid (#808080), and light (#FAF8F4) backgrounds in .work/image/frame-gold-classic/.",
+      "Draft status retained pending rights review."
+    ]
+  },
+  "publication": {
+    "urls": []
+  }
+}

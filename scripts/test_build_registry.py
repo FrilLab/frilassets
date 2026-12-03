@@ -94,6 +94,45 @@ class CatalogTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Symlink"):
             self.generate()
 
+    def test_supports_frames_category_creation_methods_and_resources(self):
+        img_pkg = self.root / "images" / "frame-sample"
+        img_pkg.mkdir(parents=True)
+        (img_pkg / "image.png").write_bytes(b"\x89PNG\r\n\x1a\n")
+        (img_pkg / "notes.md").write_text("# Notes\n", encoding="utf-8")
+        (img_pkg / "manifest.json").write_text(json.dumps({
+            "id": "image/frame-sample",
+            "name": "Sample Frame",
+            "type": "image",
+            "category": "frames",
+            "status": "draft",
+            "version": "0.1.0",
+            "creationMethods": ["ai-generated", "ai-assisted", "ai-generated"],
+            "generation": {"tool": "Nano Banana", "prompt": "Gold frame"},
+            "creationResources": {
+                "publicPrompt": True,
+                "publicFiles": ["notes.md"],
+                "reviewed": False,
+            },
+            "files": {"deliverables": ["image.png"], "notes": "notes.md"},
+            "provenance": [{"type": "ai-generated"}],
+            "validation": {"visualReview": True, "technicalReview": True, "rightsReview": False},
+        }), encoding="utf-8")
+        outputs = self.generate()
+        images = json.loads(outputs["registry/assets-images.json"])["assets"]
+        self.assertEqual(len(images), 1)
+        self.assertEqual(images[0]["category"], "frames")
+        self.assertEqual(images[0]["creationMethods"], ["ai-assisted", "ai-generated"])
+        self.assertEqual(images[0]["creationResources"], {"publicFiles": ["notes.md"], "publicPrompt": True})
+
+    def test_rejects_invalid_creation_method_or_undeclared_resource(self):
+        self.manifest["creationMethods"] = ["magic-wand"]
+        with self.assertRaisesRegex(ValueError, "Invalid creationMethods"):
+            self.generate()
+        del self.manifest["creationMethods"]
+        self.manifest["creationResources"] = {"publicFiles": ["missing.py"]}
+        with self.assertRaisesRegex(ValueError, "undeclared creation resource file"):
+            self.generate()
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,4 +1,43 @@
 {
-  "assets": [],
+  "assets": [
+    {
+      "aliases": [],
+      "assetLicense": null,
+      "capabilities": [
+        "transparent-background"
+      ],
+      "category": "elements",
+      "creationMethods": [
+        "ai-assisted",
+        "ai-generated"
+      ],
+      "creationResources": {
+        "publicPrompt": true
+      },
+      "description": "Static transparent blush-pink rose petal sprite with curved organic edges and fine botanical veins for particle animation.",
+      "id": "sprite/particle-rose-petal",
+      "manifest": "sprites/particle-rose-petal/manifest.json",
+      "name": "Rose Petal Sprite",
+      "preview": "sprites/particle-rose-petal/sprite.png",
+      "status": "draft",
+      "tags": [
+        "flower",
+        "particle",
+        "petal",
+        "rose",
+        "sprite"
+      ],
+      "themes": [
+        "botanical",
+        "wedding"
+      ],
+      "type": "sprite",
+      "useCases": [
+        "animation",
+        "particle-effect"
+      ],
+      "version": "0.1.0"
+    }
+  ],
   "schemaVersion": 1
 }

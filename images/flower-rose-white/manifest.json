@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "id": "image/flower-rose-white",
+  "type": "image",
+  "category": "botanical",
+  "name": "White Garden Rose",
+  "description": "Photorealistic ivory-white garden rose specimen with stem and two leaves on a transparent background.",
+  "version": "0.1.0",
+  "status": "draft",
+  "assetLicense": null,
+  "assetLicenseFiles": [],
+  "codeLicense": "MIT",
+  "aiAssisted": true,
+  "creationMethods": [
+    "ai-generated",
+    "ai-assisted"
+  ],
+  "tags": [
+    "botanical",
+    "flower",
+    "nature",
+    "rose",
+    "white"
+  ],
+  "themes": [
+    "botanical",
+    "wedding"
+  ],
+  "useCases": [
+    "compositing",
+    "invitation"
+  ],
+  "capabilities": [
+    "transparent-background"
+  ],
+  "sourcing": {
+    "decision": "create",
+    "checkedDate": "2026-12-03",
+    "localSearch": "Checked existing FrilAssets packages (assets/); no botanical raster image assets exist.",
+    "externalEvaluation": "Searched Openverse and Wikimedia Commons for CC0 white garden rose cutouts. Available results are predominantly unisolated JPEG photographs with backgrounds rather than studio-lit three-quarter transparent RGBA specimens with >=10% clear padding."
+  },
+  "provenance": [
+    {
+      "type": "ai-generated-raster",
+      "tool": "Nano Banana (Antigravity generate_image)",
+      "model": null,
+      "path": "source/original.jpg",
+      "sha256": "f97b0629476eb4ddbf082a1679d3faf47c21a67cf6aaf98e3462bb1a44a56069",
+      "sizeBytes": 291320,
+      "thirdPartyContent": false,
+      "notes": "Original 1024x1024 sRGB JPEG generated on solid #FFFFFF studio background after rejecting an initial checkerboard artifact and refining foliage to two small leaves."
+    }
+  ],
+  "generation": {
+    "tool": "Nano Banana (Antigravity generate_image)",
+    "model": null,
+    "prompt": "Create exactly one fully opened ivory-white garden rose with layered realistic petals, a slender natural green stem, and two small leaves. Use a three-quarter front view and premium photorealistic botanical photography with soft diffuse upper-left studio lighting. Preserve the entire specimen with at least 10 percent clear padding. Request genuine transparent RGBA background, no vase, floor, cast shadow, other flowers, typography, or fake checkerboard. Aspect ratio 1:1, 2K PNG.",
+    "editingSteps": [
+      "Flood-filled connected exterior #FFFFFF background from image borders with a 3-pixel smooth anti-aliased alpha ramp.",
+      "Un-premultiplied edge pixel colors against #FFFFFF to eliminate white halos on dark backgrounds.",
+      "Trimmed and centered specimen inside 1024x1024 RGBA PNG so top/bottom/left/right transparent margins each exceed 10%."
+    ],
+    "notes": "Generator produced 1024x1024 JPEG; true RGBA PNG transparency and >=11% padding achieved in post-processing while preserving source/original.jpg."
+  },
+  "creationResources": {
+    "publicPrompt": true,
+    "publicFiles": [],
+    "instructions": "Generated on clean white studio background, matted via border flood-fill + white color decontamination, and centered inside 1024x1024 with >=11% transparent padding.",
+    "reviewed": false
+  },
+  "files": {
+    "source": [
+      "source/original.jpg"
+    ],
+    "deliverables": [
+      "image.png"
+    ]
+  },
+  "integrity": {
+    "image.png": {
+      "sha256": "06c570bd020719ec55c65ad7ab7c5463ebc4300f5f364b5d09948ae5a530403c",
+      "size": 334432
+    },
+    "source/original.jpg": {
+      "sha256": "f97b0629476eb4ddbf082a1679d3faf47c21a67cf6aaf98e3462bb1a44a56069",
+      "size": 291320
+    }
+  },
+  "specifications": {
+    "format": "PNG",
+    "mimeType": "image/png",
+    "width": 1024,
+    "height": 1024,
+    "aspectRatio": "1:1",
+    "channels": "RGBA",
+    "hasAlpha": true,
+    "colorSpace": "sRGB",
+    "bitDepth": 8,
+    "paddingFraction": {
+      "top": 0.1104,
+      "bottom": 0.1104,
+      "left": 0.2529,
+      "right": 0.2539
+    }
+  },
+  "dependencies": [],
+  "validation": {
+    "visualReview": true,
+    "technicalReview": true,
+    "rightsReview": false,
+    "notes": [
+      "Verified genuine RGBA PNG (1024x1024, 82.23% transparent, 16.82% opaque, corner alphas 0, center alpha 255).",
+      "Verified >=11.04% clear padding on all four sides.",
+      "Inspected alpha edge composites against dark (#141820), mid (#808080), and light (#FAF8F4) backgrounds in .work/image/flower-rose-white/.",
+      "Draft status retained pending rights review."
+    ]
+  },
+  "publication": {
+    "urls": []
+  }
+}

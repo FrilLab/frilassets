@@ -26,10 +26,18 @@ CATEGORIES = {
     "sprite": {"characters", "elements", "props", "tiles"},
     "material": {"paper", "wax", "fabric", "metal", "wood", "stone", "concrete"},
     "texture": {"surfaces", "patterns", "ornaments"},
-    "image": {"botanical", "backgrounds", "illustrations"},
+    "image": {"botanical", "backgrounds", "illustrations", "frames"},
     "effect": {"elements", "transitions", "particles"},
     "environment": {"studio", "outdoor", "interior"},
     "audio": {"ambience", "music", "sound-effects"},
+}
+CREATION_METHODS = {
+    "ai-generated",
+    "ai-assisted",
+    "procedural",
+    "handmade",
+    "adapted",
+    "imported",
 }
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 IDENTIFIER = re.compile(r"[a-z0-9][a-z0-9._-]{0,127}")
@@ -253,12 +261,40 @@ def read_package(path, root, type_info):
             require(all(len(term) <= 64 and SLUG.fullmatch(term) for term in terms), f"Invalid {key}")
             if terms:
                 record[key] = terms
+        if "creationMethods" in data:
+            methods = sorted(set(string_list(data["creationMethods"])))
+            require(all(method in CREATION_METHODS for method in methods),
+                    f"Invalid creationMethods: {methods}")
+            if methods:
+                record["creationMethods"] = methods
+        if "generation" in data and data["generation"] is not None:
+            require(isinstance(data["generation"], dict), "Expected a generation object")
+        if "creationResources" in data and data["creationResources"] is not None:
+            resources = data["creationResources"]
+            require(isinstance(resources, dict), "Expected a creationResources object")
+            public_files = string_list(resources.get("publicFiles", []))
+            require(set(public_files) <= known.keys(), f"{identifier}: undeclared creation resource file")
+            unique_paths(public_files)
+            for flag in ("publicPrompt", "reviewed"):
+                if flag in resources:
+                    require(isinstance(resources[flag], bool), f"creationResources.{flag} must be boolean")
+            if "instructions" in resources and resources["instructions"] is not None:
+                require(isinstance(resources["instructions"], str),
+                        "creationResources.instructions must be string or null")
+            if status == "draft" or resources.get("reviewed") is True:
+                summary = {}
+                if public_files:
+                    summary["publicFiles"] = sorted(public_files)
+                if resources.get("publicPrompt") is True:
+                    summary["publicPrompt"] = True
+                if summary:
+                    record["creationResources"] = summary
         record["aliases"] = sorted(asset_id(alias) for alias in string_list(entry.get("aliases", [])))
         preview = files.get("preview")
         if isinstance(preview, list):
             require(len(preview) <= 1, "Only one catalog preview per package")
             preview = next(iter(preview), None)
-        if not preview and asset_type in {"sprite", "icon", "image"}:
+        if not preview and asset_type in {"sprite", "icon", "image", "texture"}:
             preview = next(value for value in runtime if PurePosixPath(value).suffix in RUNTIME_FORMATS[asset_type])
         if preview:
             record["preview"] = (base / preview).relative_to(root).as_posix()

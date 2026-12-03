@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "id": "texture/texture-handmade-paper",
+  "type": "texture",
+  "category": "surfaces",
+  "name": "Handmade Cotton Paper",
+  "description": "Seamless tileable warm-ivory handmade cotton paper base-color texture with natural fibers and delicate grain.",
+  "version": "0.1.0",
+  "status": "draft",
+  "assetLicense": null,
+  "assetLicenseFiles": [],
+  "codeLicense": "MIT",
+  "aiAssisted": true,
+  "creationMethods": [
+    "ai-generated",
+    "procedural"
+  ],
+  "tags": [
+    "cotton",
+    "ivory",
+    "paper",
+    "stationery",
+    "texture"
+  ],
+  "themes": [
+    "editorial",
+    "wedding"
+  ],
+  "useCases": [
+    "background",
+    "invitation",
+    "surface"
+  ],
+  "capabilities": [
+    "tileable"
+  ],
+  "sourcing": {
+    "decision": "create",
+    "checkedDate": "2026-12-03",
+    "localSearch": "Checked existing FrilAssets packages (assets/objects/editorial-magazine/textures/); existing maps are 256-512 px coated book stock and edge maps, not handmade cotton rag stationery paper.",
+    "externalEvaluation": "Searched ambientCG (Paper001-Paper006) and Poly Haven (Paper & Card). External CC0 options focus on standard office, creased, or kraft packaging papers rather than warm-ivory fibrous handmade cotton stationery paper."
+  },
+  "provenance": [
+    {
+      "type": "ai-generated-raster",
+      "tool": "Nano Banana (Antigravity generate_image)",
+      "model": null,
+      "path": "source/original.jpg",
+      "sha256": "31e0745a726dc838d85c7cf9bc79767e3c3892f1400d5a271f66f3e26c911871",
+      "sizeBytes": 815300,
+      "thirdPartyContent": false,
+      "notes": "Original 1024x1024 sRGB JPEG generated flat and evenly lit from corner to corner."
+    }
+  ],
+  "generation": {
+    "tool": "Nano Banana (Antigravity generate_image)",
+    "model": null,
+    "prompt": "Create a flat, orthographic, edge-to-edge surface texture of fine warm-ivory handmade cotton paper with subtle natural fibers and delicate paper grain. Maintain consistent color, brightness, and detail scale across the entire image. Design for seamless horizontal and vertical repetition. No sheet edges, objects, wrinkles, directional shadows, typography, perspective distortion, or baked ambient occlusion. Produce a square sRGB base-color PNG at 2048-class resolution. Validate actual repeat boundaries separately.",
+    "editingSteps": [
+      "Applied toroidal half-shift variance-preserving cosine wrap blend across the outer border band to eliminate wrap-around seam discontinuities.",
+      "Saved as lossless 24-bit sRGB PNG at native 1024x1024 resolution without fake upscaling."
+    ],
+    "notes": "Generator output is 1024x1024 (vs 2048-class target); actual 1024x1024 resolution recorded honestly."
+  },
+  "creationResources": {
+    "publicPrompt": true,
+    "publicFiles": [],
+    "instructions": "Generated as 1024x1024 uniform cotton paper surface, made seamlessly tileable via toroidal variance-preserving cosine blend, and verified via 3x3 repeat inspection.",
+    "reviewed": false
+  },
+  "files": {
+    "source": [
+      "source/original.jpg"
+    ],
+    "deliverables": [
+      "texture.png"
+    ]
+  },
+  "integrity": {
+    "texture.png": {
+      "sha256": "382a8c657ab6fc677c30b9a410163141f3cab009bdb57fd0834eab7330c6b915",
+      "size": 1626763
+    },
+    "source/original.jpg": {
+      "sha256": "31e0745a726dc838d85c7cf9bc79767e3c3892f1400d5a271f66f3e26c911871",
+      "size": 815300
+    }
+  },
+  "specifications": {
+    "format": "PNG",
+    "mimeType": "image/png",
+    "width": 1024,
+    "height": 1024,
+    "aspectRatio": "1:1",
+    "channels": "RGB",
+    "hasAlpha": false,
+    "colorSpace": "sRGB",
+    "bitDepth": 8,
+    "tileable": true,
+    "mapRole": "basecolor"
+  },
+  "dependencies": [],
+  "validation": {
+    "visualReview": true,
+    "technicalReview": true,
+    "rightsReview": false,
+    "notes": [
+      "Verified corner illumination uniformity (corner means within <0.9/255 across 1024x1024).",
+      "Generated and visually inspected 3x3 tiled repeat preview in .work/texture/texture-handmade-paper/tiled_3x3_preview.png with no visible horizontal or vertical seams.",
+      "Draft status retained pending rights review."
+    ]
+  },
+  "publication": {
+    "urls": []
+  }
+}

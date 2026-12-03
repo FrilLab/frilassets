@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "id": "sprite/particle-rose-petal",
+  "type": "sprite",
+  "category": "elements",
+  "name": "Rose Petal Sprite",
+  "description": "Static transparent blush-pink rose petal sprite with curved organic edges and fine botanical veins for particle animation.",
+  "version": "0.1.0",
+  "status": "draft",
+  "assetLicense": null,
+  "assetLicenseFiles": [],
+  "codeLicense": "MIT",
+  "aiAssisted": true,
+  "creationMethods": [
+    "ai-generated",
+    "ai-assisted"
+  ],
+  "tags": [
+    "flower",
+    "particle",
+    "petal",
+    "rose",
+    "sprite"
+  ],
+  "themes": [
+    "botanical",
+    "wedding"
+  ],
+  "useCases": [
+    "animation",
+    "particle-effect"
+  ],
+  "capabilities": [
+    "transparent-background"
+  ],
+  "sourcing": {
+    "decision": "create",
+    "checkedDate": "2026-12-03",
+    "localSearch": "Checked existing FrilAssets packages; no sprites exist.",
+    "externalEvaluation": "Searched Openverse and Wikimedia Commons for CC0 isolated pink rose petal transparent PNGs. Available stock images lack consistent neutral studio lighting, centered 15% padding, and clean shadow-free isolation for particle animation."
+  },
+  "provenance": [
+    {
+      "type": "ai-generated-raster",
+      "tool": "Nano Banana (Antigravity generate_image)",
+      "model": null,
+      "path": "source/original.jpg",
+      "sha256": "f610fafe48e6a1e5876ad38e0fe3fffd06edf6a6e7df1f1593a6715113ebe0c8",
+      "sizeBytes": 371647,
+      "thirdPartyContent": false,
+      "notes": "Original 1024x1024 sRGB JPEG generated in three-quarter view on flat #FFFFFF background."
+    }
+  ],
+  "generation": {
+    "tool": "Nano Banana (Antigravity generate_image)",
+    "model": null,
+    "prompt": "Create exactly one delicate blush-pink rose petal with naturally curved organic edges, fine realistic veins, and a gentle transition from ivory to soft pink. Three-quarter view, centered composition, approximately 15 percent transparent padding. Premium botanical macro photography with neutral diffuse studio lighting. Genuine transparent background, no floor, shadow, other petals, stems, motion blur, trails, glow, text, or fake checkerboard. Aspect ratio 1:1, 1024-class PNG. This is a static sprite for independent animation.",
+    "editingSteps": [
+      "Flood-filled connected exterior #FFFFFF background from image borders with a 3-pixel smooth anti-aliased alpha ramp.",
+      "Un-premultiplied edge pixel colors against #FFFFFF and saved as 1024x1024 RGBA PNG."
+    ],
+    "notes": "Generator produced 1024x1024 JPEG; true RGBA PNG alpha channel extracted in post-processing while preserving source/original.jpg."
+  },
+  "creationResources": {
+    "publicPrompt": true,
+    "publicFiles": [],
+    "instructions": "Generated on clean white background and alpha-matted via border flood-fill + white decontamination to 1024x1024 RGBA PNG.",
+    "reviewed": false
+  },
+  "files": {
+    "source": [
+      "source/original.jpg"
+    ],
+    "deliverables": [
+      "sprite.png"
+    ]
+  },
+  "integrity": {
+    "sprite.png": {
+      "sha256": "b138cb74a68680ef99ffe25c3a542ad689e07c4243a131a3f54d8f4576348f1e",
+      "size": 603398
+    },
+    "source/original.jpg": {
+      "sha256": "f610fafe48e6a1e5876ad38e0fe3fffd06edf6a6e7df1f1593a6715113ebe0c8",
+      "size": 371647
+    }
+  },
+  "specifications": {
+    "format": "PNG",
+    "mimeType": "image/png",
+    "width": 1024,
+    "height": 1024,
+    "aspectRatio": "1:1",
+    "channels": "RGBA",
+    "hasAlpha": true,
+    "colorSpace": "sRGB",
+    "bitDepth": 8,
+    "paddingFraction": {
+      "top": 0.1592,
+      "bottom": 0.1631,
+      "left": 0.1533,
+      "right": 0.1182
+    }
+  },
+  "dependencies": [],
+  "validation": {
+    "visualReview": true,
+    "technicalReview": true,
+    "rightsReview": false,
+    "notes": [
+      "Verified genuine RGBA PNG (1024x1024, 66.72% transparent, corner alphas 0, center alpha 255).",
+      "Verified ~12-16% clear padding on all four sides.",
+      "Inspected edge quality on dark (#141820), mid (#808080), and light (#FAF8F4) backgrounds in .work/sprite/particle-rose-petal/.",
+      "Draft status retained pending rights review."
+    ]
+  },
+  "publication": {
+    "urls": []
+  }
+}

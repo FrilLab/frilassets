@@ -65,7 +65,7 @@ CREATE TABLE IF NOT EXISTS asset_files (
   has_alpha INTEGER CHECK (has_alpha IN (0, 1)),
   is_public_download INTEGER NOT NULL DEFAULT 0 CHECK (is_public_download IN (0, 1)),
   created_at TEXT NOT NULL,
-  UNIQUE (asset_id, version, path, role)
+  UNIQUE (asset_id, version, path, role, r2_bucket)
 );
 
 CREATE INDEX IF NOT EXISTS idx_asset_files_lookup ON asset_files (asset_id, version, role);

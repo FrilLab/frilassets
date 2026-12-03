@@ -257,6 +257,47 @@ describe("FrilAssets Worker + D1 + R2 integration", () => {
     );
     expect(repubRes.status).toBe(409);
 
+    // P1 Fix #1: Uploading or patching an already released version must be rejected (409)
+    // and must NOT alter public bytes or /registry.json.
+    const replaceForm = new FormData();
+    const otherPng = fs.readFileSync(path.join(REPO_ROOT, "images/flower-rose-white/image.png"));
+    replaceForm.append("file", new File([otherPng], "image.png", { type: "image/png" }));
+    replaceForm.append("path", "image.png");
+    replaceForm.append("role", "runtime");
+    const blockedUploadOnReleased = await worker.fetch(
+      new Request("http://localhost/api/admin/assets/image/background-white-silk/files", {
+        method: "POST",
+        headers: authHeaders,
+        body: replaceForm,
+      }),
+      env
+    );
+    expect(blockedUploadOnReleased.status).toBe(409);
+
+    const blockedPatchOnReleased = await worker.fetch(
+      new Request("http://localhost/api/admin/assets/image/background-white-silk", {
+        method: "PATCH",
+        headers: { ...authHeaders, "Content-Type": "application/json" },
+        body: JSON.stringify({ name: "Tampered Name" }),
+      }),
+      env
+    );
+    expect(blockedPatchOnReleased.status).toBe(409);
+
+    // P2 Fix #3: Storage stats must account for BOTH private staging and public release copies
+    const storageRes = await worker.fetch(
+      new Request("http://localhost/api/admin/storage", { headers: authHeaders }),
+      env
+    );
+    expect(storageRes.status).toBe(200);
+    const { storage } = (await storageRes.json()) as {
+      storage: { privateBytes: number; publicBytes: number; totalBytes: number; objectCount: number };
+    };
+    expect(storage.privateBytes).toBe(silkPng.byteLength);
+    expect(storage.publicBytes).toBe(silkPng.byteLength);
+    expect(storage.totalBytes).toBe(silkPng.byteLength * 2);
+    expect(storage.objectCount).toBe(2);
+
     // 7. Public catalog & Registry v2 now include the released asset, and download returns exact bytes & SHA-256
     const pubDetailRes = await worker.fetch(
       new Request("http://localhost/api/assets/image/background-white-silk"),
@@ -303,5 +344,145 @@ describe("FrilAssets Worker + D1 + R2 integration", () => {
     expect(afterRevokeDetail.status).toBe(404);
     const afterRevokeDl = await worker.fetch(new Request(`http://localhost${dlUrl}`), env);
     expect(afterRevokeDl.status).toBe(404);
+  });
+
+  it("enforces storage budget before writing release copies and rolls back DB/R2 inventory on failed publish", async () => {
+    const token = await signTestJwt(privateKey, {
+      aud,
+      email: adminEmail,
+      exp: Math.floor(Date.now() / 1000) + 600,
+    });
+    const authHeaders = { Authorization: `Bearer ${token}` };
+
+    const rosePng = fs.readFileSync(path.join(REPO_ROOT, "images/flower-rose-white/image.png"));
+    const petalPng = fs.readFileSync(path.join(REPO_ROOT, "sprites/particle-rose-petal/sprite.png"));
+
+    await worker.fetch(
+      new Request("http://localhost/api/admin/assets", {
+        method: "POST",
+        headers: { ...authHeaders, "Content-Type": "application/json" },
+        body: JSON.stringify({
+          id: "image/flower-rose-white",
+          type: "image",
+          category: "botanical",
+          name: "White Garden Rose",
+          description: "Test rollback & quota.",
+          creationMethods: ["ai-generated"],
+        }),
+      }),
+      env
+    );
+
+    const f1 = new FormData();
+    f1.append("file", new File([rosePng], "image.png", { type: "image/png" }));
+    f1.append("path", "image.png");
+    f1.append("role", "runtime");
+    expect(
+      (
+        await worker.fetch(
+          new Request("http://localhost/api/admin/assets/image/flower-rose-white/files", {
+            method: "POST",
+            headers: authHeaders,
+            body: f1,
+          }),
+          env
+        )
+      ).status
+    ).toBe(201);
+
+    const f2 = new FormData();
+    f2.append("file", new File([petalPng], "preview.png", { type: "image/png" }));
+    f2.append("path", "preview.png");
+    f2.append("role", "preview");
+    expect(
+      (
+        await worker.fetch(
+          new Request("http://localhost/api/admin/assets/image/flower-rose-white/files", {
+            method: "POST",
+            headers: authHeaders,
+            body: f2,
+          }),
+          env
+        )
+      ).status
+    ).toBe(201);
+
+    await worker.fetch(
+      new Request("http://localhost/api/admin/assets/image/flower-rose-white", {
+        method: "PATCH",
+        headers: { ...authHeaders, "Content-Type": "application/json" },
+        body: JSON.stringify({
+          assetLicense: "CC0-1.0",
+          validation: { visualReview: true, technicalReview: true, rightsReview: true },
+        }),
+      }),
+      env
+    );
+
+    // P2 Fix #3: Tight storage budget allows existing private files, but must reject publish BEFORE writing public copies.
+    const currentStorageRes = await worker.fetch(
+      new Request("http://localhost/api/admin/storage", { headers: authHeaders }),
+      env
+    );
+    const { storage: currentStorage } = (await currentStorageRes.json()) as {
+      storage: { totalBytes: number };
+    };
+    const tightEnv: Env = {
+      ...env,
+      MAX_STORAGE_BYTES: String(currentStorage.totalBytes + 1024), // < rosePng + petalPng additional bytes
+    };
+    const overQuotaPublish = await worker.fetch(
+      new Request("http://localhost/api/admin/assets/image/flower-rose-white/publish", {
+        method: "POST",
+        headers: authHeaders,
+      }),
+      tightEnv
+    );
+    expect(overQuotaPublish.status).toBe(507);
+
+    // P1 Fix #2: Simulate mid-publish failure by deleting the 2nd private R2 object before publish.
+    await env.PRIVATE_BUCKET.delete("staging/image/flower-rose-white/0.1.0/runtime/image.png");
+    const failedPub = await worker.fetch(
+      new Request("http://localhost/api/admin/assets/image/flower-rose-white/publish", {
+        method: "POST",
+        headers: authHeaders,
+      }),
+      env
+    );
+    expect(failedPub.status).toBe(500);
+
+    // Verify full rollback: zero public R2 objects for this version, zero public DB rows, private rows intact!
+    const leakedPublicObj = await env.PUBLIC_BUCKET.get("releases/image/flower-rose-white/0.1.0/preview.png");
+    expect(leakedPublicObj).toBeNull();
+    const publicRowsAfterFail = await env.DB.prepare(
+      "SELECT COUNT(*) AS cnt FROM asset_files WHERE asset_id = 'image/flower-rose-white' AND r2_bucket = 'public'"
+    ).first<{ cnt: number }>();
+    expect(publicRowsAfterFail?.cnt).toBe(0);
+    const privateRowsAfterFail = await env.DB.prepare(
+      "SELECT COUNT(*) AS cnt FROM asset_files WHERE asset_id = 'image/flower-rose-white' AND r2_bucket = 'private'"
+    ).first<{ cnt: number }>();
+    expect(privateRowsAfterFail?.cnt).toBe(2);
+
+    // Restore the missing private staging object and retry publish -> must succeed cleanly!
+    await env.PRIVATE_BUCKET.put("staging/image/flower-rose-white/0.1.0/runtime/image.png", rosePng);
+    const retryPub = await worker.fetch(
+      new Request("http://localhost/api/admin/assets/image/flower-rose-white/publish", {
+        method: "POST",
+        headers: authHeaders,
+      }),
+      env
+    );
+    expect(retryPub.status).toBe(200);
+
+    // Bump to 0.2.0 draft version while 0.1.0 stays immutable in asset_versions
+    const bumpRes = await worker.fetch(
+      new Request("http://localhost/api/admin/assets/image/flower-rose-white/versions", {
+        method: "POST",
+        headers: { ...authHeaders, "Content-Type": "application/json" },
+        body: JSON.stringify({ version: "0.2.0" }),
+      }),
+      env
+    );
+    expect(bumpRes.status).toBe(201);
   });
 });

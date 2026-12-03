@@ -38,6 +38,7 @@ export function AdminPage() {
   const [uploadRole, setUploadRole] = useState<FileRole>("runtime");
   const [uploadPath, setUploadPath] = useState("image.png");
   const [uploadFile, setUploadFile] = useState<File | null>(null);
+  const [nextVersion, setNextVersion] = useState("");
 
   const authHeaders = useCallback(
     (extra?: HeadersInit): HeadersInit => ({
@@ -207,6 +208,27 @@ export function AdminPage() {
       return;
     }
     setStatusMsg(`Published ${selectedAsset.id} v${selectedAsset.version}`);
+    if (data.asset) setSelectedAsset(data.asset);
+    await loadWorkspace();
+  };
+
+  const handleStartDraftVersion = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!selectedAsset || !nextVersion.trim()) return;
+    setErrorMsg(null);
+    setStatusMsg(null);
+    const res = await fetch(`/api/admin/assets/${selectedAsset.id}/versions`, {
+      method: "POST",
+      headers: authHeaders({ "Content-Type": "application/json" }),
+      body: JSON.stringify({ version: nextVersion.trim() }),
+    });
+    const data = (await res.json()) as { asset?: AssetDetail; error?: string };
+    if (!res.ok) {
+      setErrorMsg(data.error ?? "Failed to start new draft version");
+      return;
+    }
+    setStatusMsg(`Started draft v${nextVersion.trim()} for ${selectedAsset.id}`);
+    setNextVersion("");
     if (data.asset) setSelectedAsset(data.asset);
     await loadWorkspace();
   };
@@ -402,13 +424,40 @@ export function AdminPage() {
                 </div>
               </CardHeader>
               <CardContent className="space-y-5 pt-4">
+                {selectedAsset.status !== "draft" && (
+                  <form
+                    onSubmit={handleStartDraftVersion}
+                    className="flex flex-col gap-2 rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs text-amber-950 sm:flex-row sm:items-center sm:justify-between"
+                  >
+                    <span>
+                      Version <strong>v{selectedAsset.version}</strong> is immutable ({selectedAsset.status}). Start a new draft version to upload replacement files.
+                    </span>
+                    <div className="flex items-center gap-2">
+                      <Input
+                        value={nextVersion}
+                        onChange={(e) => setNextVersion(e.target.value)}
+                        placeholder="0.2.0"
+                        className="h-8 w-24 font-mono"
+                        required
+                      />
+                      <Button type="submit" size="sm" variant="accent">
+                        New Draft
+                      </Button>
+                    </div>
+                  </form>
+                )}
+
                 <form onSubmit={handleUpload} className="space-y-3 rounded-lg border border-slate-200 bg-slate-50 p-4">
                   <h3 className="flex items-center gap-2 text-sm font-semibold text-slate-900">
                     <Upload className="h-4 w-4 text-[#1186CE]" />
                     Upload Validated File to Private Staging
                   </h3>
                   <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
-                    <Select value={uploadRole} onChange={(e) => setUploadRole(e.target.value as FileRole)}>
+                    <Select
+                      value={uploadRole}
+                      onChange={(e) => setUploadRole(e.target.value as FileRole)}
+                      disabled={selectedAsset.status !== "draft"}
+                    >
                       <option value="runtime">runtime</option>
                       <option value="preview">preview</option>
                       <option value="creation_resource">creation_resource</option>
@@ -418,15 +467,17 @@ export function AdminPage() {
                       value={uploadPath}
                       onChange={(e) => setUploadPath(e.target.value)}
                       placeholder="image.png"
+                      disabled={selectedAsset.status !== "draft"}
                       required
                     />
                     <Input
                       type="file"
                       onChange={(e) => setUploadFile(e.target.files?.[0] ?? null)}
+                      disabled={selectedAsset.status !== "draft"}
                       required
                     />
                   </div>
-                  <Button type="submit" size="sm">
+                  <Button type="submit" size="sm" disabled={selectedAsset.status !== "draft"}>
                     Upload &amp; Verify Header/SHA-256
                   </Button>
                 </form>

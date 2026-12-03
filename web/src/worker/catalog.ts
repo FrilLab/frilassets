@@ -73,6 +73,26 @@ function safeJsonParse<T>(raw: string | null, fallback: T): T {
   }
 }
 
+function dedupeLogicalFiles(files: AssetFileRow[]): AssetFileRow[] {
+  const byKey = new Map<string, AssetFileRow>();
+  for (const file of files) {
+    const key = `${file.version}:${file.role}:${file.path}`;
+    const existing = byKey.get(key);
+    if (!existing) {
+      byKey.set(key, file);
+      continue;
+    }
+    // Prefer active public copy for downloads, otherwise prefer private staging copy.
+    const preferIncoming =
+      (file.r2_bucket === "public" && file.is_public_download === 1) ||
+      (file.r2_bucket === "private" && !(existing.r2_bucket === "public" && existing.is_public_download === 1));
+    if (preferIncoming) {
+      byKey.set(key, file);
+    }
+  }
+  return Array.from(byKey.values());
+}
+
 export function buildFileDownloadUrl(
   file: Pick<AssetFileRow, "id" | "r2_bucket" | "asset_id" | "version" | "path">,
   mode: "public" | "dev-preview" | "admin"
@@ -189,7 +209,8 @@ export async function queryCatalog(
   const fileUrlMode = mode === "public-released" ? "public" : mode === "local-dev-preview" ? "dev-preview" : "admin";
 
   const summaries: AssetSummary[] = rows.map((row) => {
-    const files = (filesByAsset.get(row.id) ?? []).filter((f) => f.version === row.current_version);
+    const versionFiles = (filesByAsset.get(row.id) ?? []).filter((f) => f.version === row.current_version);
+    const files = includeDrafts ? dedupeLogicalFiles(versionFiles) : versionFiles;
     const facetTags = tagsByAsset.get(row.id) ?? { tags: [], themes: [], useCases: [], capabilities: [] };
     const creationMethods = safeJsonParse<AssetSummary["creationMethods"]>(row.creation_methods_json, []);
     const generation = safeJsonParse<GenerationMetadata | null>(row.generation_json, null);
@@ -321,7 +342,8 @@ export async function getAssetDetailById(
       .all<CollectionRow>(),
   ]);
 
-  const files = filesRes.results ?? [];
+  const rawFiles = filesRes.results ?? [];
+  const files = includeDrafts ? dedupeLogicalFiles(rawFiles) : rawFiles;
   const tags: string[] = [];
   const themes: string[] = [];
   const useCases: string[] = [];

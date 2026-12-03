@@ -243,7 +243,7 @@ async function main() {
             id, asset_id, version, role, path, r2_bucket, r2_key, mime_type, size_bytes,
             sha256, width, height, has_alpha, is_public_download, created_at
           ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-          ON CONFLICT(asset_id, version, path, role) DO UPDATE SET
+          ON CONFLICT(asset_id, version, path, role, r2_bucket) DO UPDATE SET
             id = excluded.id,
             r2_bucket = excluded.r2_bucket,
             r2_key = excluded.r2_key,

@@ -160,6 +160,69 @@ export async function createDraftAsset(
   return Response.json({ asset: detail }, { status: 201 });
 }
 
+async function ensureMutableDraftVersion(env: Env, row: AssetRow): Promise<Response | null> {
+  if (row.status !== "draft") {
+    return Response.json(
+      { error: `Version ${row.current_version} is ${row.status} and immutable; create a new draft version first` },
+      { status: 409 }
+    );
+  }
+  const frozen = await env.DB.prepare(
+    "SELECT status FROM asset_versions WHERE asset_id = ? AND version = ?"
+  )
+    .bind(row.id, row.current_version)
+    .first<{ status: string }>();
+  if (frozen) {
+    return Response.json(
+      { error: `Version ${row.current_version} already has an immutable version record (${frozen.status}); bump version first` },
+      { status: 409 }
+    );
+  }
+  return null;
+}
+
+export async function startDraftVersion(
+  request: Request,
+  env: Env,
+  auth: AuthContext,
+  assetId: string
+): Promise<Response> {
+  const row = await env.DB.prepare("SELECT * FROM assets WHERE id = ?").bind(assetId).first<AssetRow>();
+  if (!row) {
+    return Response.json({ error: "Asset not found" }, { status: 404 });
+  }
+  const body = (await request.json().catch(() => null)) as Record<string, unknown> | null;
+  const nextVersion = typeof body?.version === "string" ? body.version.trim() : "";
+  if (!isValidSemVer(nextVersion) || nextVersion === row.current_version) {
+    return Response.json({ error: "Provide a valid new SemVer version distinct from current version" }, { status: 400 });
+  }
+  const existingVersion = await env.DB.prepare(
+    "SELECT id FROM asset_versions WHERE asset_id = ? AND version = ?"
+  )
+    .bind(assetId, nextVersion)
+    .first();
+  if (existingVersion) {
+    return Response.json({ error: `Version ${nextVersion} already exists` }, { status: 409 });
+  }
+
+  const now = new Date().toISOString();
+  await env.DB.prepare(
+    `UPDATE assets
+     SET current_version = ?, status = 'draft', is_public = 0,
+         validation_json = ?, updated_at = ?
+     WHERE id = ?`
+  )
+    .bind(nextVersion, JSON.stringify({ visualReview: false, technicalReview: false, rightsReview: false }), now, assetId)
+    .run();
+
+  await writeAuditEvent(env, auth.email, "asset.start_draft_version", assetId, {
+    previousVersion: row.current_version,
+    nextVersion,
+  });
+  const detail = await getAssetDetailById(env, assetId, "admin");
+  return Response.json({ asset: detail }, { status: 201 });
+}
+
 export async function updateDraftAsset(
   request: Request,
   env: Env,
@@ -170,6 +233,8 @@ export async function updateDraftAsset(
   if (!row) {
     return Response.json({ error: "Asset not found" }, { status: 404 });
   }
+  const immutableError = await ensureMutableDraftVersion(env, row);
+  if (immutableError) return immutableError;
   const body = (await request.json().catch(() => null)) as Record<string, unknown> | null;
   if (!body) return Response.json({ error: "Invalid JSON payload" }, { status: 400 });
 
@@ -242,6 +307,8 @@ export async function uploadAssetFile(
   if (!row) {
     return Response.json({ error: "Asset not found" }, { status: 404 });
   }
+  const immutableError = await ensureMutableDraftVersion(env, row);
+  if (immutableError) return immutableError;
 
   const storage = await getStorageStats(env);
   if (storage.uploadsBlocked) {
@@ -270,8 +337,15 @@ export async function uploadAssetFile(
     return Response.json({ error: `Invalid file role: ${role}` }, { status: 400 });
   }
 
+  const existingPrivate = await env.DB.prepare(
+    "SELECT id, size_bytes FROM asset_files WHERE asset_id = ? AND version = ? AND path = ? AND role = ? AND r2_bucket = 'private'"
+  )
+    .bind(assetId, row.current_version, filePath, role)
+    .first<{ id: string; size_bytes: number }>();
+
   const bytes = new Uint8Array(await file.arrayBuffer());
-  if (storage.totalBytes + bytes.byteLength > storage.maxStorageBytes) {
+  const netAdditionalBytes = bytes.byteLength - (existingPrivate?.size_bytes ?? 0);
+  if (storage.totalBytes + netAdditionalBytes > storage.maxStorageBytes) {
     return Response.json({ error: "Upload would exceed aggregate storage budget" }, { status: 507 });
   }
 
@@ -293,21 +367,22 @@ export async function uploadAssetFile(
     },
   });
 
-  const fileId = crypto.randomUUID();
+  const fileId = existingPrivate?.id ?? crypto.randomUUID();
   const now = new Date().toISOString();
   await env.DB.prepare(
     `INSERT INTO asset_files (
       id, asset_id, version, role, path, r2_bucket, r2_key, mime_type, size_bytes,
       sha256, width, height, has_alpha, is_public_download, created_at
     ) VALUES (?, ?, ?, ?, ?, 'private', ?, ?, ?, ?, ?, ?, ?, 0, ?)
-    ON CONFLICT(asset_id, version, path, role) DO UPDATE SET
+    ON CONFLICT(asset_id, version, path, role, r2_bucket) DO UPDATE SET
       r2_key = excluded.r2_key,
       mime_type = excluded.mime_type,
       size_bytes = excluded.size_bytes,
       sha256 = excluded.sha256,
       width = excluded.width,
       height = excluded.height,
-      has_alpha = excluded.has_alpha`
+      has_alpha = excluded.has_alpha,
+      is_public_download = 0`
   )
     .bind(
       fileId,
@@ -395,6 +470,27 @@ export async function publishAsset(
     return Response.json({ error: "Release blocked: at least one runtime file is required" }, { status: 400 });
   }
 
+  // Reserve and enforce aggregate storage budget for the additional public release copies.
+  const existingPublicRes = await env.DB.prepare(
+    "SELECT path, role, size_bytes FROM asset_files WHERE asset_id = ? AND version = ? AND r2_bucket = 'public'"
+  )
+    .bind(assetId, row.current_version)
+    .all<{ path: string; role: string; size_bytes: number }>();
+  const existingPublicSize = new Map(
+    (existingPublicRes.results ?? []).map((item) => [`${item.role}:${item.path}`, item.size_bytes])
+  );
+  let additionalPublicBytes = 0;
+  for (const file of eligibleToPublish) {
+    additionalPublicBytes += file.size_bytes - (existingPublicSize.get(`${file.role}:${file.path}`) ?? 0);
+  }
+  const storage = await getStorageStats(env);
+  if (storage.totalBytes + additionalPublicBytes > storage.maxStorageBytes) {
+    return Response.json(
+      { error: "Publish would exceed aggregate storage budget (8 GB guardrail)" },
+      { status: 507 }
+    );
+  }
+
   const opId = crypto.randomUUID();
   const now = new Date().toISOString();
   await env.DB.prepare(
@@ -404,6 +500,10 @@ export async function publishAsset(
     .run();
 
   const stagedKeys: string[] = [];
+  const insertedPublicIds: string[] = [];
+  let insertedVersion = false;
+  const previousStatus = row.status;
+  const previousIsPublic = row.is_public;
   try {
     for (const file of eligibleToPublish) {
       const object = await env.PRIVATE_BUCKET.get(file.r2_key);
@@ -434,9 +534,13 @@ export async function publishAsset(
           id, asset_id, version, role, path, r2_bucket, r2_key, mime_type, size_bytes,
           sha256, width, height, has_alpha, is_public_download, created_at
         ) VALUES (?, ?, ?, ?, ?, 'public', ?, ?, ?, ?, ?, ?, ?, 1, ?)
-        ON CONFLICT(asset_id, version, path, role) DO UPDATE SET
-          r2_bucket = 'public',
+        ON CONFLICT(asset_id, version, path, role, r2_bucket) DO UPDATE SET
           r2_key = excluded.r2_key,
+          size_bytes = excluded.size_bytes,
+          sha256 = excluded.sha256,
+          width = excluded.width,
+          height = excluded.height,
+          has_alpha = excluded.has_alpha,
           is_public_download = 1`
       )
         .bind(
@@ -455,6 +559,7 @@ export async function publishAsset(
           now
         )
         .run();
+      insertedPublicIds.push(pubFileId);
     }
 
     await env.DB.prepare("UPDATE publish_operations SET state = 'staged', updated_at = ? WHERE id = ?")
@@ -480,6 +585,7 @@ export async function publishAsset(
     )
       .bind(crypto.randomUUID(), assetId, row.current_version, row.asset_license, JSON.stringify(snapshot), now, now)
       .run();
+    insertedVersion = true;
 
     await env.DB.prepare("UPDATE assets SET status = 'released', is_public = 1, updated_at = ? WHERE id = ?")
       .bind(now, assetId)
@@ -494,13 +600,35 @@ export async function publishAsset(
       stagedCount: stagedKeys.length,
     });
   } catch (err) {
-    // Reconcile staged R2 keys on failure so unverified/partial releases are never left public.
+    // Reconcile both R2 public objects and D1 public inventory/version state on failure.
     for (const key of stagedKeys) {
       await env.PUBLIC_BUCKET.delete(key).catch(() => undefined);
     }
-    await env.DB.prepare("UPDATE publish_operations SET state = 'failed', details_json = ?, updated_at = ? WHERE id = ?")
-      .bind(JSON.stringify({ error: err instanceof Error ? err.message : "Publish error" }), new Date().toISOString(), opId)
-      .run();
+    for (const pubFileId of insertedPublicIds) {
+      await env.DB.prepare("DELETE FROM asset_files WHERE id = ?").bind(pubFileId).run().catch(() => undefined);
+    }
+    if (insertedVersion) {
+      await env.DB.prepare("DELETE FROM asset_versions WHERE asset_id = ? AND version = ?")
+        .bind(assetId, row.current_version)
+        .run()
+        .catch(() => undefined);
+    }
+    await env.DB.prepare("UPDATE assets SET status = ?, is_public = ?, updated_at = ? WHERE id = ?")
+      .bind(previousStatus, previousIsPublic, new Date().toISOString(), assetId)
+      .run()
+      .catch(() => undefined);
+    await env.DB.prepare("UPDATE publish_operations SET state = 'rolled_back', details_json = ?, updated_at = ? WHERE id = ?")
+      .bind(
+        JSON.stringify({
+          error: err instanceof Error ? err.message : "Publish error",
+          rolledBackPublicKeys: stagedKeys.length,
+          rolledBackFileRows: insertedPublicIds.length,
+        }),
+        new Date().toISOString(),
+        opId
+      )
+      .run()
+      .catch(() => undefined);
     return Response.json(
       { error: err instanceof Error ? err.message : "Publish operation failed" },
       { status: 500 }

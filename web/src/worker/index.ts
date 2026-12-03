@@ -3,6 +3,7 @@ import {
   getStorageStats,
   publishAsset,
   revokeAsset,
+  startDraftVersion,
   updateDraftAsset,
   uploadAssetFile,
 } from "./admin";
@@ -199,6 +200,11 @@ export default {
           const assetId = extractAssetIdFromSuffix(rest.slice(0, -"/files".length));
           if (!assetId) return Response.json({ error: "Invalid asset ID" }, { status: 400 });
           return uploadAssetFile(request, env, auth, assetId);
+        }
+        if (rest.endsWith("/versions") && request.method === "POST") {
+          const assetId = extractAssetIdFromSuffix(rest.slice(0, -"/versions".length));
+          if (!assetId) return Response.json({ error: "Invalid asset ID" }, { status: 400 });
+          return startDraftVersion(request, env, auth, assetId);
         }
         if (rest.endsWith("/publish") && request.method === "POST") {
           const assetId = extractAssetIdFromSuffix(rest.slice(0, -"/publish".length));

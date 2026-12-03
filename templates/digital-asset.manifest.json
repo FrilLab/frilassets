@@ -1,25 +1,42 @@
 {
-  "id": "materials/paper/example",
-  "type": "material",
+  "schemaVersion": 1,
+  "id": "image/example-slug",
+  "type": "image",
+  "category": "backgrounds",
   "name": "Asset name",
+  "description": "Concise description of the asset.",
   "version": "0.1.0",
   "status": "draft",
   "assetLicense": null,
   "assetLicenseFiles": [],
   "codeLicense": "MIT",
   "aiAssisted": true,
+  "creationMethods": [
+    "ai-generated"
+  ],
+  "tags": [],
+  "themes": [],
+  "useCases": [],
+  "capabilities": [],
   "provenance": [],
   "generation": {
     "tool": null,
     "model": null,
     "prompt": null,
+    "editingSteps": [],
     "notes": null
   },
-  "files": {
-    "source": [],
-    "deliverables": [],
-    "preview": []
+  "creationResources": {
+    "publicPrompt": false,
+    "publicFiles": [],
+    "instructions": null,
+    "reviewed": false
   },
+  "files": {
+    "deliverables": []
+  },
+  "integrity": {},
+  "specifications": {},
   "dependencies": [],
   "validation": {
     "visualReview": false,

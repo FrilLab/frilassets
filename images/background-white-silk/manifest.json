@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "id": "image/background-white-silk",
+  "type": "image",
+  "category": "backgrounds",
+  "name": "White Silk Background",
+  "description": "Portrait-format pearl-white silk background with shallow edge folds and an evenly illuminated quiet center.",
+  "version": "0.1.0",
+  "status": "draft",
+  "assetLicense": null,
+  "assetLicenseFiles": [],
+  "codeLicense": "MIT",
+  "aiAssisted": true,
+  "creationMethods": [
+    "ai-generated"
+  ],
+  "tags": [
+    "background",
+    "fabric",
+    "ivory",
+    "luxury",
+    "silk"
+  ],
+  "themes": [
+    "editorial",
+    "wedding"
+  ],
+  "useCases": [
+    "background",
+    "invitation"
+  ],
+  "capabilities": [],
+  "sourcing": {
+    "decision": "create",
+    "checkedDate": "2026-12-03",
+    "localSearch": "Checked existing FrilAssets packages (assets/); no standalone 2D silk background asset exists.",
+    "externalEvaluation": "Searched Poly Haven (crepe_satin) and ambientCG (Fabric 019, Fabric 001). External CC0 assets are square tileable 3D PBR material textures rather than a portrait 9:16 editorial background with shallow outer folds and an evenly lit 65% central quiet zone."
+  },
+  "provenance": [
+    {
+      "type": "ai-generated-raster",
+      "tool": "Nano Banana (Antigravity generate_image)",
+      "model": null,
+      "thirdPartyContent": false,
+      "notes": "Generated as 768x1376 sRGB JPEG and decoded losslessly to opaque 24-bit sRGB PNG without upscaling or pixel edits."
+    }
+  ],
+  "generation": {
+    "tool": "Nano Banana (Antigravity generate_image)",
+    "model": null,
+    "prompt": "Create a premium portrait-format pearl-white silk background with broad, elegant shallow folds concentrated near the outer edges. Keep the central 65 percent visually quiet, nearly flat, and evenly illuminated for independently placed text and interactive content. Use realistic fine silk detail, warm ivory tones, soft diffuse lighting, and understated editorial luxury. Full-bleed fabric with no objects, flowers, text, logos, frames, or mockups. Aspect ratio 9:16, 2K or higher, opaque PNG, sRGB.",
+    "editingSteps": [
+      "Decoded generated 768x1376 sRGB JPEG output directly to opaque 24-bit PNG (PNG24) via ImageMagick without upscaling or cropping."
+    ],
+    "notes": "Tool output native resolution is 768x1376 (below 2K target); actual dimensions recorded as measured."
+  },
+  "creationResources": {
+    "publicPrompt": true,
+    "publicFiles": [],
+    "instructions": "Generated via Nano Banana (generate_image) with AspectRatio 9:16 and decoded to opaque 24-bit sRGB PNG.",
+    "reviewed": false
+  },
+  "files": {
+    "deliverables": [
+      "image.png"
+    ]
+  },
+  "integrity": {
+    "image.png": {
+      "sha256": "3aed3e656d83865da04210bc9ff112517560d6df7eab01bc1190b4fb12878a09",
+      "size": 1200076
+    }
+  },
+  "specifications": {
+    "format": "PNG",
+    "mimeType": "image/png",
+    "width": 768,
+    "height": 1376,
+    "aspectRatio": "9:16 (actual 768x1376)",
+    "channels": "RGB",
+    "hasAlpha": false,
+    "colorSpace": "sRGB",
+    "bitDepth": 8
+  },
+  "dependencies": [],
+  "validation": {
+    "visualReview": true,
+    "technicalReview": true,
+    "rightsReview": false,
+    "notes": [
+      "Verified PNG header and dimensions (768x1376, RGB 8-bit sRGB) via ImageMagick identify.",
+      "Visual inspection confirmed broad outer silk folds, quiet central region, and absence of text, logos, or objects.",
+      "Draft status retained pending rights review."
+    ]
+  },
+  "publication": {
+    "urls": []
+  }
+}

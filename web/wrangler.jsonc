@@ -1,0 +1,93 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "frilassets",
+  "main": "src/worker/index.ts",
+  "compatibility_date": "2026-05-01",
+  "assets": {
+    "directory": "dist/client",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": [
+      "/api/*",
+      "/registry.json"
+    ]
+  },
+  "vars": {
+    "ENVIRONMENT": "local-dev",
+    "ENABLE_LOCAL_DRAFT_PREVIEW": "true",
+    "MAX_STORAGE_BYTES": "8589934592",
+    "CF_ACCESS_TEAM_DOMAIN": "",
+    "CF_ACCESS_AUD": "",
+    "ADMIN_EMAILS": ""
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "frilassets-local",
+      "database_id": "00000000-0000-0000-0000-000000000001",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "PRIVATE_BUCKET",
+      "bucket_name": "frilassets-private-local"
+    },
+    {
+      "binding": "PUBLIC_BUCKET",
+      "bucket_name": "frilassets-public-local"
+    }
+  ],
+  "env": {
+    "preview": {
+      "vars": {
+        "ENVIRONMENT": "preview",
+        "ENABLE_LOCAL_DRAFT_PREVIEW": "false",
+        "MAX_STORAGE_BYTES": "8589934592"
+      },
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "frilassets-preview",
+          "database_id": "UNPROVISIONED_PREVIEW_D1_ID",
+          "migrations_dir": "migrations"
+        }
+      ],
+      "r2_buckets": [
+        {
+          "binding": "PRIVATE_BUCKET",
+          "bucket_name": "frilassets-private-preview"
+        },
+        {
+          "binding": "PUBLIC_BUCKET",
+          "bucket_name": "frilassets-public-preview"
+        }
+      ]
+    },
+    "production": {
+      "vars": {
+        "ENVIRONMENT": "production",
+        "ENABLE_LOCAL_DRAFT_PREVIEW": "false",
+        "MAX_STORAGE_BYTES": "8589934592"
+      },
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "frilassets-prod",
+          "database_id": "UNPROVISIONED_PROD_D1_ID",
+          "migrations_dir": "migrations"
+        }
+      ],
+      "r2_buckets": [
+        {
+          "binding": "PRIVATE_BUCKET",
+          "bucket_name": "frilassets-private-prod"
+        },
+        {
+          "binding": "PUBLIC_BUCKET",
+          "bucket_name": "frilassets-public-prod"
+        }
+      ]
+    }
+  }
+}

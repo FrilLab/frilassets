@@ -26,7 +26,7 @@ jobs:
           python-version: '3.12'
       - run: python3 -m unittest discover -s scripts -p 'test_build_registry.py'
       - run: python3 scripts/build_registry.py --check
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '22'
       - run: npx --yes friladd@0.2.3 registry verify --registry ./registry.json

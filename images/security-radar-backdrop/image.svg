@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920" role="img" aria-label="Security Radar Backdrop">
+  <title>Security Radar Backdrop</title>
+  <defs>
+    <radialGradient id="radar-bg" cx="0.5" cy="0.396" r="0.68">
+      <stop offset="0%" stop-color="#0F2340"/>
+      <stop offset="48%" stop-color="#081326"/>
+      <stop offset="100%" stop-color="#040914"/>
+    </radialGradient>
+    <linearGradient id="sweep-grad" x1="0.5" y1="0.5" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1186CE" stop-opacity="0.32"/>
+      <stop offset="70%" stop-color="#1186CE" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#1186CE" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="center-core" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#1186CE" stop-opacity="0.36"/>
+      <stop offset="100%" stop-color="#1186CE" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1080" height="1920" fill="url(#radar-bg)"/>
+  <circle cx="540" cy="760" r="260" fill="url(#center-core)"/>
+  <path d="M 540 760 L 783.8 369.9 A 460 460 0 0 1 989.9 664.4 Z" fill="url(#sweep-grad)"/>
+  <line x1="540" y1="760" x2="989.9" y2="664.4" stroke="#1186CE" stroke-opacity="0.65" stroke-width="2.2"/>
+  <g fill="none" stroke="#1186CE">
+    <circle cx="540" cy="760" r="110" stroke-width="1.5" stroke-opacity="0.36"/>
+    <circle cx="540" cy="760" r="220" stroke-width="1.6" stroke-opacity="0.3" stroke-dasharray="10 10"/>
+    <circle cx="540" cy="760" r="335" stroke-width="1.8" stroke-opacity="0.28"/>
+    <circle cx="540" cy="760" r="460" stroke-width="2.0" stroke-opacity="0.36" stroke-dasharray="18 10"/>
+    <circle cx="540" cy="760" r="590" stroke-width="1.2" stroke-opacity="0.16"/>
+  </g>
+  <g stroke="#1186CE" stroke-opacity="0.22" stroke-width="1.2">
+    <line x1="40" y1="760" x2="1040" y2="760"/>
+    <line x1="540" y1="260" x2="540" y2="1260"/>
+    <line x1="986.0" y1="760.0" x2="1012.0" y2="760.0"/>
+    <line x1="978.5" y1="877.5" x2="990.1" y2="880.6"/>
+    <line x1="933.2" y1="987.0" x2="943.6" y2="993.0"/>
+    <line x1="855.4" y1="1075.4" x2="873.8" y2="1093.8"/>
+    <line x1="767.0" y1="1153.2" x2="773.0" y2="1163.6"/>
+    <line x1="657.5" y1="1198.5" x2="660.6" y2="1210.1"/>
+    <line x1="540.0" y1="1206.0" x2="540.0" y2="1232.0"/>
+    <line x1="422.5" y1="1198.5" x2="419.4" y2="1210.1"/>
+    <line x1="313.0" y1="1153.2" x2="307.0" y2="1163.6"/>
+    <line x1="224.6" y1="1075.4" x2="206.2" y2="1093.8"/>
+    <line x1="146.8" y1="987.0" x2="136.4" y2="993.0"/>
+    <line x1="101.5" y1="877.5" x2="89.9" y2="880.6"/>
+    <line x1="94.0" y1="760.0" x2="68.0" y2="760.0"/>
+    <line x1="101.5" y1="642.5" x2="89.9" y2="639.4"/>
+    <line x1="146.8" y1="533.0" x2="136.4" y2="527.0"/>
+    <line x1="224.6" y1="444.6" x2="206.2" y2="426.2"/>
+    <line x1="313.0" y1="366.8" x2="307.0" y2="356.4"/>
+    <line x1="422.5" y1="321.5" x2="419.4" y2="309.9"/>
+    <line x1="540.0" y1="314.0" x2="540.0" y2="288.0"/>
+    <line x1="657.5" y1="321.5" x2="660.6" y2="309.9"/>
+    <line x1="767.0" y1="366.8" x2="773.0" y2="356.4"/>
+    <line x1="855.4" y1="444.6" x2="873.8" y2="426.2"/>
+    <line x1="933.2" y1="533.0" x2="943.6" y2="527.0"/>
+    <line x1="978.5" y1="642.5" x2="990.1" y2="639.4"/>
+  </g>
+  <g>
+    <circle cx="728" cy="618" r="25.5" fill="#FFCD49" fill-opacity="0.10"/>
+    <circle cx="728" cy="618" r="15.0" fill="none" stroke="#FFCD49" stroke-opacity="0.55" stroke-width="1.5"/>
+    <circle cx="728" cy="618" r="7.5" fill="#FFCD49"/>
+    <circle cx="285" cy="570" r="18.7" fill="#FFCD49" fill-opacity="0.10"/>
+    <circle cx="285" cy="570" r="11.0" fill="none" stroke="#FFCD49" stroke-opacity="0.55" stroke-width="1.5"/>
+    <circle cx="285" cy="570" r="5.5" fill="#FFCD49"/>
+    <circle cx="835" cy="895" r="20.4" fill="#FFCD49" fill-opacity="0.10"/>
+    <circle cx="835" cy="895" r="12.0" fill="none" stroke="#FFCD49" stroke-opacity="0.55" stroke-width="1.5"/>
+    <circle cx="835" cy="895" r="6.0" fill="#FFCD49"/>
+    <circle cx="390" cy="1000" r="17.0" fill="#FFCD49" fill-opacity="0.10"/>
+    <circle cx="390" cy="1000" r="10.0" fill="none" stroke="#FFCD49" stroke-opacity="0.55" stroke-width="1.5"/>
+    <circle cx="390" cy="1000" r="5.0" fill="#FFCD49"/>
+  </g>
+  <rect x="0" y="1380" width="1080" height="540" fill="#040914" fill-opacity="0.58"/>
+  <line x1="88" y1="1380" x2="992" y2="1380" stroke="#1186CE" stroke-opacity="0.28" stroke-width="1.5"/>
+</svg>

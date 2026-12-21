@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "id": "image/tech-hud-frame-vertical",
+  "type": "image",
+  "category": "frames",
+  "name": "Vertical Technical HUD Frame",
+  "description": "Transparent-center 9:16 technical HUD corner brackets, telemetry rails, and FrilLab #1186CE/#FFCD49 hairline accents for video compositing.",
+  "version": "0.1.0",
+  "status": "draft",
+  "assetLicense": null,
+  "assetLicenseFiles": [],
+  "codeLicense": "MIT",
+  "aiAssisted": true,
+  "creationMethods": [
+    "ai-assisted",
+    "procedural"
+  ],
+  "tags": [
+    "compositing",
+    "frame",
+    "frillab",
+    "hud",
+    "overlay",
+    "svg",
+    "technology",
+    "vertical"
+  ],
+  "themes": [
+    "security",
+    "technology"
+  ],
+  "useCases": [
+    "background",
+    "compositing",
+    "video"
+  ],
+  "capabilities": [
+    "scalable-vector",
+    "transparent-background"
+  ],
+  "sourcing": {
+    "record": "docs/collections/security-tech-media-sourcing.md",
+    "decision": "create",
+    "checkedDate": "2026-12-21",
+    "localSearch": "Checked all 9 existing FrilAssets packages; existing backgrounds are warm editorial/wedding silk rather than dark 9:16 security/technology visuals.",
+    "externalEvaluation": "Queried Openverse API (license=cc0) and Wikimedia Commons MediaWiki API on 2026-12-21; direct HTTP verification of kenney.nl returned HTTP 403 and is recorded as unavailable. Evaluated CC0 candidates are landscape raster photographs, square badge icons, or unrelated SVGs lacking 9:16 safe-zone framing and deterministic procedural editability.",
+    "accessLimitations": [
+      "Direct automated HTTP inspection of https://kenney.nl/assets/game-icons and https://kenney.nl/support returned HTTP 403 on 2026-12-21."
+    ],
+    "evaluatedCandidates": [
+      {
+        "source": "Openverse",
+        "url": "https://www.rawpixel.com/image/3303113/free-photo-image-spiral-abstract-architecture",
+        "creator": "Rawpixel (unlisted)",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "gap": "Opaque landscape JPEG; no CC0 transparent-center 9:16 vector HUD overlay frame found on Openverse or Wikimedia Commons."
+      }
+    ]
+  },
+  "provenance": [
+    {
+      "type": "procedural-python-svg",
+      "tool": "Python 3 standard library",
+      "script": "generate.py",
+      "thirdPartyContent": false,
+      "notes": "Deterministically generated 1080x1920 static SVG using Python standard library math and vector geometry in FrilLab brand colors (#1186CE, #FFCD49). No third-party imagery, fonts, or external assets."
+    }
+  ],
+  "generation": {
+    "tool": "Python 3 standard library (generate.py)",
+    "model": null,
+    "prompt": null,
+    "editingSteps": [
+      "Executed python3 generate.py to deterministically emit image.svg.",
+      "Validated static SVG hygiene (no scripts, event handlers, foreignObject, or external URLs) and rasterized to PNG via rsvg-convert for visual inspection."
+    ],
+    "notes": "Eligible for CC0-1.0 designation after authorized maintainer rights review."
+  },
+  "creationResources": {
+    "publicPrompt": false,
+    "publicFiles": [
+      "generate.py",
+      "image.svg"
+    ],
+    "instructions": "Run `python3 generate.py` inside the package directory to deterministically regenerate image.svg with no external dependencies.",
+    "reviewed": false
+  },
+  "files": {
+    "generator": "generate.py",
+    "deliverables": [
+      "image.svg"
+    ]
+  },
+  "integrity": {
+    "generate.py": {
+      "sha256": "fd39f44c510c5c4b6663901027f87e5c156ed3a8eafe3c59e1bbb343781b1d82",
+      "size": 3613
+    },
+    "image.svg": {
+      "sha256": "00d3009c85ae4e9e1fb43fdbf92c2f89a1f3d8aa187601d0767ba08f5a6b3a80",
+      "size": 4407
+    }
+  },
+  "specifications": {
+    "format": "SVG",
+    "mimeType": "image/svg+xml",
+    "viewBox": "0 0 1080 1920",
+    "width": 1080,
+    "height": 1920,
+    "aspectRatio": "9:16",
+    "hasAlpha": true,
+    "brandColors": [
+      "#1186CE",
+      "#FFCD49"
+    ],
+    "safeArea": "Central vertical reading band x=88..992, y=360..1460 kept low-contrast for headlines and captions.",
+    "selfContainedSvg": true,
+    "scriptFree": true
+  },
+  "dependencies": [],
+  "validation": {
+    "visualReview": true,
+    "technicalReview": true,
+    "rightsReview": false,
+    "notes": [
+      "Deterministically regenerated via python3 generate.py and rasterized via rsvg-convert (540x960 preview check).",
+      "Visually inspected standalone render and HUD frame composite over dark background.",
+      "Verified static self-contained SVG with zero scripts, event handlers, or external URLs.",
+      "Draft status retained pending maintainer rights sign-off for CC0-1.0 release."
+    ]
+  },
+  "publication": {
+    "urls": []
+  }
+}

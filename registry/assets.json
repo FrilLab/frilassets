@@ -27,6 +27,383 @@
     {
       "aliases": [],
       "assetLicense": null,
+      "capabilities": [
+        "scalable-vector",
+        "transparent-background"
+      ],
+      "category": "interface",
+      "collections": [
+        "security-tech-media"
+      ],
+      "creationMethods": [
+        "ai-generated"
+      ],
+      "creationResources": {
+        "publicFiles": [
+          "icon.svg"
+        ]
+      },
+      "description": "Duotone cloud computing icon with uplink arrow and connected distribution nodes in FrilLab blue and gold.",
+      "id": "icon/cloud-infrastructure",
+      "manifest": "icons/cloud-infrastructure/manifest.json",
+      "name": "Cloud Infrastructure Icon",
+      "preview": "icons/cloud-infrastructure/icon.svg",
+      "status": "draft",
+      "tags": [
+        "cloud",
+        "frillab",
+        "icon",
+        "infrastructure",
+        "network",
+        "svg",
+        "technology",
+        "uplink"
+      ],
+      "themes": [
+        "security",
+        "technology"
+      ],
+      "type": "icon",
+      "useCases": [
+        "interface",
+        "presentation",
+        "video"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [],
+      "assetLicense": null,
+      "capabilities": [
+        "scalable-vector",
+        "transparent-background"
+      ],
+      "category": "interface",
+      "collections": [
+        "security-tech-media"
+      ],
+      "creationMethods": [
+        "ai-generated"
+      ],
+      "creationResources": {
+        "publicFiles": [
+          "icon.svg"
+        ]
+      },
+      "description": "Duotone security shield icon with keyhole focal accent in FrilLab blue (#1186CE) and gold (#FFCD49).",
+      "id": "icon/security-shield",
+      "manifest": "icons/security-shield/manifest.json",
+      "name": "Security Shield Icon",
+      "preview": "icons/security-shield/icon.svg",
+      "status": "draft",
+      "tags": [
+        "cybersecurity",
+        "frillab",
+        "icon",
+        "protection",
+        "security",
+        "shield",
+        "svg",
+        "technology"
+      ],
+      "themes": [
+        "security",
+        "technology"
+      ],
+      "type": "icon",
+      "useCases": [
+        "interface",
+        "presentation",
+        "video"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [],
+      "assetLicense": null,
+      "capabilities": [
+        "scalable-vector",
+        "transparent-background"
+      ],
+      "category": "interface",
+      "collections": [
+        "security-tech-media"
+      ],
+      "creationMethods": [
+        "ai-generated"
+      ],
+      "creationResources": {
+        "publicFiles": [
+          "icon.svg"
+        ]
+      },
+      "description": "High-visibility security alert triangle icon with exclamation mark and technical framing in FrilLab gold and blue.",
+      "id": "icon/security-warning",
+      "manifest": "icons/security-warning/manifest.json",
+      "name": "Security Warning Icon",
+      "preview": "icons/security-warning/icon.svg",
+      "status": "draft",
+      "tags": [
+        "advisory",
+        "alert",
+        "frillab",
+        "icon",
+        "security",
+        "svg",
+        "technology",
+        "warning"
+      ],
+      "themes": [
+        "security",
+        "technology"
+      ],
+      "type": "icon",
+      "useCases": [
+        "interface",
+        "presentation",
+        "video"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [],
+      "assetLicense": null,
+      "capabilities": [
+        "scalable-vector",
+        "transparent-background"
+      ],
+      "category": "interface",
+      "collections": [
+        "security-tech-media"
+      ],
+      "creationMethods": [
+        "ai-generated"
+      ],
+      "creationResources": {
+        "publicFiles": [
+          "icon.svg"
+        ]
+      },
+      "description": "Three-unit datacenter server rack icon with active telemetry status indicators in FrilLab blue and gold.",
+      "id": "icon/server-rack",
+      "manifest": "icons/server-rack/manifest.json",
+      "name": "Server Rack Icon",
+      "preview": "icons/server-rack/icon.svg",
+      "status": "draft",
+      "tags": [
+        "datacenter",
+        "frillab",
+        "hardware",
+        "icon",
+        "infrastructure",
+        "server",
+        "svg",
+        "technology"
+      ],
+      "themes": [
+        "security",
+        "technology"
+      ],
+      "type": "icon",
+      "useCases": [
+        "interface",
+        "presentation",
+        "video"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [],
+      "assetLicense": null,
+      "capabilities": [
+        "scalable-vector",
+        "transparent-background"
+      ],
+      "category": "interface",
+      "collections": [
+        "security-tech-media"
+      ],
+      "creationMethods": [
+        "ai-generated"
+      ],
+      "creationResources": {
+        "publicFiles": [
+          "icon.svg"
+        ]
+      },
+      "description": "Isometric software dependency package cube icon with gold version seal in FrilLab brand colors.",
+      "id": "icon/software-package",
+      "manifest": "icons/software-package/manifest.json",
+      "name": "Software Package Icon",
+      "preview": "icons/software-package/icon.svg",
+      "status": "draft",
+      "tags": [
+        "dependency",
+        "frillab",
+        "icon",
+        "module",
+        "package",
+        "software",
+        "svg",
+        "technology"
+      ],
+      "themes": [
+        "security",
+        "technology"
+      ],
+      "type": "icon",
+      "useCases": [
+        "interface",
+        "presentation",
+        "video"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [],
+      "assetLicense": null,
+      "capabilities": [
+        "scalable-vector",
+        "transparent-background"
+      ],
+      "category": "interface",
+      "collections": [
+        "security-tech-media"
+      ],
+      "creationMethods": [
+        "ai-generated"
+      ],
+      "creationResources": {
+        "publicFiles": [
+          "icon.svg"
+        ]
+      },
+      "description": "Circular synchronization arrows with upward upgrade chevron representing software patching and updates.",
+      "id": "icon/system-update",
+      "manifest": "icons/system-update/manifest.json",
+      "name": "System Update Icon",
+      "preview": "icons/system-update/icon.svg",
+      "status": "draft",
+      "tags": [
+        "frillab",
+        "icon",
+        "patch",
+        "release",
+        "svg",
+        "sync",
+        "technology",
+        "update"
+      ],
+      "themes": [
+        "security",
+        "technology"
+      ],
+      "type": "icon",
+      "useCases": [
+        "interface",
+        "presentation",
+        "video"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [],
+      "assetLicense": null,
+      "capabilities": [
+        "scalable-vector",
+        "transparent-background"
+      ],
+      "category": "interface",
+      "collections": [
+        "security-tech-media"
+      ],
+      "creationMethods": [
+        "ai-generated"
+      ],
+      "creationResources": {
+        "publicFiles": [
+          "icon.svg"
+        ]
+      },
+      "description": "Developer command-line terminal window icon with prompt chevron and active gold cursor.",
+      "id": "icon/terminal-console",
+      "manifest": "icons/terminal-console/manifest.json",
+      "name": "Terminal Console Icon",
+      "preview": "icons/terminal-console/icon.svg",
+      "status": "draft",
+      "tags": [
+        "cli",
+        "console",
+        "developer",
+        "frillab",
+        "icon",
+        "svg",
+        "technology",
+        "terminal"
+      ],
+      "themes": [
+        "security",
+        "technology"
+      ],
+      "type": "icon",
+      "useCases": [
+        "interface",
+        "presentation",
+        "video"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [],
+      "assetLicense": null,
+      "capabilities": [
+        "scalable-vector",
+        "transparent-background"
+      ],
+      "category": "interface",
+      "collections": [
+        "security-tech-media"
+      ],
+      "creationMethods": [
+        "ai-generated"
+      ],
+      "creationResources": {
+        "publicFiles": [
+          "icon.svg"
+        ]
+      },
+      "description": "Verified security padlock icon with gold checkmark and side circuit pins representing a patched vulnerability.",
+      "id": "icon/vulnerability-patch",
+      "manifest": "icons/vulnerability-patch/manifest.json",
+      "name": "Vulnerability Patch Icon",
+      "preview": "icons/vulnerability-patch/icon.svg",
+      "status": "draft",
+      "tags": [
+        "fix",
+        "frillab",
+        "icon",
+        "lock",
+        "patch",
+        "security",
+        "svg",
+        "technology",
+        "vulnerability"
+      ],
+      "themes": [
+        "security",
+        "technology"
+      ],
+      "type": "icon",
+      "useCases": [
+        "interface",
+        "presentation",
+        "video"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [],
+      "assetLicense": null,
       "category": "backgrounds",
       "creationMethods": [
         "ai-generated"
@@ -133,6 +510,201 @@
         "compositing",
         "invitation",
         "overlay"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [],
+      "assetLicense": null,
+      "capabilities": [
+        "scalable-vector"
+      ],
+      "category": "illustrations",
+      "collections": [
+        "security-tech-media"
+      ],
+      "creationMethods": [
+        "ai-assisted",
+        "procedural"
+      ],
+      "creationResources": {
+        "publicFiles": [
+          "generate.py",
+          "image.svg"
+        ]
+      },
+      "description": "Dark 9:16 security telemetry radar illustration with concentric scan rings, blue sweep sector, and FrilLab gold alert blips.",
+      "id": "image/security-radar-backdrop",
+      "manifest": "images/security-radar-backdrop/manifest.json",
+      "name": "Security Radar Backdrop",
+      "preview": "images/security-radar-backdrop/image.svg",
+      "status": "draft",
+      "tags": [
+        "abstract",
+        "backdrop",
+        "cybersecurity",
+        "frillab",
+        "radar",
+        "security",
+        "svg",
+        "technology",
+        "vertical"
+      ],
+      "themes": [
+        "security",
+        "technology"
+      ],
+      "type": "image",
+      "useCases": [
+        "background",
+        "compositing",
+        "video"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [],
+      "assetLicense": null,
+      "capabilities": [
+        "scalable-vector"
+      ],
+      "category": "backgrounds",
+      "collections": [
+        "security-tech-media"
+      ],
+      "creationMethods": [
+        "ai-assisted",
+        "procedural"
+      ],
+      "creationResources": {
+        "publicFiles": [
+          "generate.py",
+          "image.svg"
+        ]
+      },
+      "description": "Dark 9:16 abstract technology grid background with architectural circuit traces, FrilLab #1186CE/#FFCD49 glows, and an uncluttered central reading area.",
+      "id": "image/tech-grid-vertical-bg",
+      "manifest": "images/tech-grid-vertical-bg/manifest.json",
+      "name": "Vertical Technology Grid Background",
+      "preview": "images/tech-grid-vertical-bg/image.svg",
+      "status": "draft",
+      "tags": [
+        "abstract",
+        "background",
+        "circuit",
+        "frillab",
+        "grid",
+        "svg",
+        "technology",
+        "vertical"
+      ],
+      "themes": [
+        "security",
+        "technology"
+      ],
+      "type": "image",
+      "useCases": [
+        "background",
+        "compositing",
+        "video"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [],
+      "assetLicense": null,
+      "capabilities": [
+        "scalable-vector",
+        "transparent-background"
+      ],
+      "category": "frames",
+      "collections": [
+        "security-tech-media"
+      ],
+      "creationMethods": [
+        "ai-assisted",
+        "procedural"
+      ],
+      "creationResources": {
+        "publicFiles": [
+          "generate.py",
+          "image.svg"
+        ]
+      },
+      "description": "Transparent-center 9:16 technical HUD corner brackets, telemetry rails, and FrilLab #1186CE/#FFCD49 hairline accents for video compositing.",
+      "id": "image/tech-hud-frame-vertical",
+      "manifest": "images/tech-hud-frame-vertical/manifest.json",
+      "name": "Vertical Technical HUD Frame",
+      "preview": "images/tech-hud-frame-vertical/image.svg",
+      "status": "draft",
+      "tags": [
+        "compositing",
+        "frame",
+        "frillab",
+        "hud",
+        "overlay",
+        "svg",
+        "technology",
+        "vertical"
+      ],
+      "themes": [
+        "security",
+        "technology"
+      ],
+      "type": "image",
+      "useCases": [
+        "background",
+        "compositing",
+        "video"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [],
+      "assetLicense": null,
+      "capabilities": [
+        "scalable-vector"
+      ],
+      "category": "backgrounds",
+      "collections": [
+        "security-tech-media"
+      ],
+      "creationMethods": [
+        "ai-assisted",
+        "procedural"
+      ],
+      "creationResources": {
+        "publicFiles": [
+          "generate.py",
+          "image.svg"
+        ]
+      },
+      "description": "Dark 9:16 abstract harmonic data-wave and constellation mesh background in FrilLab #1186CE and #FFCD49 with a quiet central zone.",
+      "id": "image/tech-network-wave-bg",
+      "manifest": "images/tech-network-wave-bg/manifest.json",
+      "name": "Vertical Network Wave Background",
+      "preview": "images/tech-network-wave-bg/image.svg",
+      "status": "draft",
+      "tags": [
+        "abstract",
+        "background",
+        "frillab",
+        "mesh",
+        "network",
+        "svg",
+        "technology",
+        "vertical",
+        "wave"
+      ],
+      "themes": [
+        "security",
+        "technology"
+      ],
+      "type": "image",
+      "useCases": [
+        "background",
+        "compositing",
+        "video"
       ],
       "version": "0.1.0"
     },
@@ -302,6 +874,25 @@
     }
   ],
   "collections": [
+    {
+      "description": "Reusable FrilLab-branded vector icons and 9:16 vertical abstract technology graphics for security briefings, developer updates, and vertical video.",
+      "id": "security-tech-media",
+      "members": [
+        "icon/cloud-infrastructure",
+        "icon/security-shield",
+        "icon/security-warning",
+        "icon/server-rack",
+        "icon/software-package",
+        "icon/system-update",
+        "icon/terminal-console",
+        "icon/vulnerability-patch",
+        "image/security-radar-backdrop",
+        "image/tech-grid-vertical-bg",
+        "image/tech-hud-frame-vertical",
+        "image/tech-network-wave-bg"
+      ],
+      "name": "Security & Technology Media"
+    },
     {
       "description": "Objects for wedding invitation and stationery projects.",
       "id": "wedding-stationery",

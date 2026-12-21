@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Security Shield">
+  <title>Security Shield</title>
+  <path d="M32 7L12 15.2V30.8C12 44.3 20.5 53.9 32 57.5C43.5 53.9 52 44.3 52 30.8V15.2L32 7Z" fill="#1186CE" fill-opacity="0.16" stroke="#1186CE" stroke-width="2.75" stroke-linejoin="round"/>
+  <path d="M32 13.5L17.5 19.4V30.8C17.5 40.9 23.8 48.2 32 51.3C40.2 48.2 46.5 40.9 46.5 30.8V19.4L32 13.5Z" fill="none" stroke="#1186CE" stroke-width="1.5" stroke-opacity="0.45" stroke-linejoin="round"/>
+  <circle cx="32" cy="29" r="5" fill="#FFCD49" fill-opacity="0.22" stroke="#FFCD49" stroke-width="2.5"/>
+  <path d="M32 34V41" stroke="#FFCD49" stroke-width="2.75" stroke-linecap="round"/>
+  <circle cx="32" cy="29" r="1.6" fill="#FFCD49"/>
+</svg>

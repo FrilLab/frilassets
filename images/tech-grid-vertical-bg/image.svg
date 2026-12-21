@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920" role="img" aria-label="Vertical Technology Grid Background">
+  <title>Vertical Technology Grid Background</title>
+  <defs>
+    <linearGradient id="bg-base" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#050B17"/>
+      <stop offset="50%" stop-color="#091326"/>
+      <stop offset="100%" stop-color="#050B17"/>
+    </linearGradient>
+    <radialGradient id="glow-blue-top" cx="0.82" cy="0.14" r="0.52">
+      <stop offset="0%" stop-color="#1186CE" stop-opacity="0.34"/>
+      <stop offset="55%" stop-color="#1186CE" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#1186CE" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-gold-bottom" cx="0.18" cy="0.86" r="0.46">
+      <stop offset="0%" stop-color="#FFCD49" stop-opacity="0.18"/>
+      <stop offset="55%" stop-color="#FFCD49" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#FFCD49" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="quiet-center-vignette" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#060D1C" stop-opacity="0"/>
+      <stop offset="22%" stop-color="#071022" stop-opacity="0.62"/>
+      <stop offset="78%" stop-color="#071022" stop-opacity="0.62"/>
+      <stop offset="100%" stop-color="#060D1C" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="minor-grid" width="60" height="60" patternUnits="userSpaceOnUse">
+      <path d="M 60 0 L 0 0 0 60" fill="none" stroke="#1186CE" stroke-width="1" stroke-opacity="0.18"/>
+    </pattern>
+    <pattern id="major-grid" width="240" height="240" patternUnits="userSpaceOnUse">
+      <path d="M 240 0 L 0 0 0 240" fill="none" stroke="#1186CE" stroke-width="1.5" stroke-opacity="0.28"/>
+      <circle cx="0" cy="0" r="2.4" fill="#1186CE" fill-opacity="0.48"/>
+    </pattern>
+  </defs>
+  <rect width="1080" height="1920" fill="url(#bg-base)"/>
+  <rect width="1080" height="1920" fill="url(#minor-grid)"/>
+  <rect width="1080" height="1920" fill="url(#major-grid)"/>
+  <rect width="1080" height="1920" fill="url(#glow-blue-top)"/>
+  <rect width="1080" height="1920" fill="url(#glow-gold-bottom)"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 0 180 H 190 L 245 235 H 470" stroke="#1186CE" stroke-opacity="0.52" stroke-width="2.2"/>
+    <path d="M 1080 120 H 830 L 770 180 H 610" stroke="#1186CE" stroke-opacity="0.45" stroke-width="2"/>
+    <path d="M 1080 280 H 920 L 860 340 H 780" stroke="#FFCD49" stroke-opacity="0.48" stroke-width="2"/>
+    <path d="M 0 320 H 110 L 160 270 H 235" stroke="#FFCD49" stroke-opacity="0.35" stroke-width="1.8"/>
+    <path d="M 0 1630 H 180 L 240 1570 H 380" stroke="#FFCD49" stroke-opacity="0.46" stroke-width="2"/>
+    <path d="M 1080 1740 H 840 L 780 1680 H 590" stroke="#1186CE" stroke-opacity="0.52" stroke-width="2.2"/>
+    <path d="M 1080 1560 H 940 L 895 1605 H 820" stroke="#1186CE" stroke-opacity="0.38" stroke-width="1.8"/>
+    <path d="M 0 1790 H 260 L 315 1735 H 440" stroke="#1186CE" stroke-opacity="0.4" stroke-width="2"/>
+  </g>
+  <g>
+    <circle cx="470" cy="235" r="10" fill="#1186CE" fill-opacity="0.16"/>
+    <circle cx="470" cy="235" r="5" fill="#1186CE"/>
+    <circle cx="610" cy="180" r="9.5" fill="#1186CE" fill-opacity="0.16"/>
+    <circle cx="610" cy="180" r="4.5" fill="#1186CE"/>
+    <circle cx="780" cy="340" r="10" fill="#FFCD49" fill-opacity="0.16"/>
+    <circle cx="780" cy="340" r="5" fill="#FFCD49"/>
+    <circle cx="235" cy="270" r="9" fill="#FFCD49" fill-opacity="0.16"/>
+    <circle cx="235" cy="270" r="4" fill="#FFCD49"/>
+    <circle cx="380" cy="1570" r="10" fill="#FFCD49" fill-opacity="0.16"/>
+    <circle cx="380" cy="1570" r="5" fill="#FFCD49"/>
+    <circle cx="590" cy="1680" r="10" fill="#1186CE" fill-opacity="0.16"/>
+    <circle cx="590" cy="1680" r="5" fill="#1186CE"/>
+    <circle cx="820" cy="1605" r="9" fill="#1186CE" fill-opacity="0.16"/>
+    <circle cx="820" cy="1605" r="4" fill="#1186CE"/>
+    <circle cx="440" cy="1735" r="9.5" fill="#1186CE" fill-opacity="0.16"/>
+    <circle cx="440" cy="1735" r="4.5" fill="#1186CE"/>
+  </g>
+  <g stroke="#1186CE" stroke-opacity="0.16" stroke-width="1">
+    <line x1="60" y1="48" x2="1020" y2="48"/>
+    <line x1="60" y1="1872" x2="1020" y2="1872"/>
+    <line x1="60" y1="74" x2="1020" y2="74"/>
+    <line x1="60" y1="1846" x2="1020" y2="1846"/>
+    <line x1="60" y1="100" x2="1020" y2="100"/>
+    <line x1="60" y1="1820" x2="1020" y2="1820"/>
+    <line x1="60" y1="126" x2="1020" y2="126"/>
+    <line x1="60" y1="1794" x2="1020" y2="1794"/>
+    <line x1="60" y1="152" x2="1020" y2="152"/>
+    <line x1="60" y1="1768" x2="1020" y2="1768"/>
+    <line x1="60" y1="178" x2="1020" y2="178"/>
+    <line x1="60" y1="1742" x2="1020" y2="1742"/>
+  </g>
+  <rect x="0" y="340" width="1080" height="1240" fill="url(#quiet-center-vignette)"/>
+</svg>

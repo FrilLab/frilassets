@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "id": "icon/server-rack",
+  "type": "icon",
+  "category": "interface",
+  "name": "Server Rack Icon",
+  "description": "Three-unit datacenter server rack icon with active telemetry status indicators in FrilLab blue and gold.",
+  "version": "0.1.0",
+  "status": "draft",
+  "assetLicense": null,
+  "assetLicenseFiles": [],
+  "codeLicense": "MIT",
+  "aiAssisted": true,
+  "creationMethods": [
+    "ai-generated"
+  ],
+  "tags": [
+    "datacenter",
+    "frillab",
+    "hardware",
+    "icon",
+    "infrastructure",
+    "server",
+    "svg",
+    "technology"
+  ],
+  "themes": [
+    "security",
+    "technology"
+  ],
+  "useCases": [
+    "interface",
+    "presentation",
+    "video"
+  ],
+  "capabilities": [
+    "scalable-vector",
+    "transparent-background"
+  ],
+  "sourcing": {
+    "record": "docs/collections/security-tech-media-sourcing.md",
+    "decision": "create",
+    "checkedDate": "2026-12-21",
+    "localSearch": "Checked all 9 existing FrilAssets packages (assets/, images/, sprites/, textures/); no security, infrastructure, or technical SVG icons exist.",
+    "externalEvaluation": "Queried Wikimedia Commons MediaWiki API and Openverse API (license=cc0) on 2026-12-21; direct HTTP verification of kenney.nl returned HTTP 403 and is recorded as unavailable rather than cleared. Evaluated CC0 candidates have incompatible flat-cartoon or monochrome silhouette styles and incomplete coverage across the 8 required subjects.",
+    "accessLimitations": [
+      "Direct automated HTTP inspection of https://kenney.nl/assets/game-icons and https://kenney.nl/support returned HTTP 403 on 2026-12-21."
+    ],
+    "evaluatedCandidates": [
+      {
+        "source": "Wikimedia Commons API",
+        "url": "https://commons.wikimedia.org/wiki/Category:Server_icons",
+        "creator": "Wikimedia Commons",
+        "license": "mixed",
+        "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Licensing",
+        "gap": "MediaWiki file API queries 'server icon svg CC0' and 'server rack svg' returned 0 matching CC0 files on 2026-12-21."
+      }
+    ]
+  },
+  "provenance": [
+    {
+      "type": "original-vector-svg",
+      "tool": "Direct SVG markup authoring (AI-assisted)",
+      "thirdPartyContent": false,
+      "notes": "100% original geometric SVG path artwork authored on a 64x64 grid using FrilLab brand palette (#1186CE, #FFCD49). No third-party icons, fonts, scripts, or external URLs."
+    }
+  ],
+  "generation": {
+    "tool": "Direct SVG markup authoring",
+    "model": null,
+    "prompt": null,
+    "editingSteps": [
+      "Authored self-contained static SVG on a 64x64 viewBox with 2.75px rounded strokes and duotone fills.",
+      "Validated static SVG hygiene (no scripts, event handlers, foreignObject, or external resources) and rasterized at 24x24 and 256x256 via rsvg-convert."
+    ],
+    "notes": "Eligible for CC0-1.0 designation after authorized maintainer rights review."
+  },
+  "creationResources": {
+    "publicPrompt": false,
+    "publicFiles": [
+      "icon.svg"
+    ],
+    "instructions": "Edit icon.svg directly in any standards-compliant SVG editor; keep viewBox 0 0 64 64 and avoid scripts or external references.",
+    "reviewed": false
+  },
+  "files": {
+    "deliverables": [
+      "icon.svg"
+    ]
+  },
+  "integrity": {
+    "icon.svg": {
+      "sha256": "911e9df813243b1948e7a74db75e04dc5059617b7cd53080799ed2f367678d19",
+      "size": 909
+    }
+  },
+  "specifications": {
+    "format": "SVG",
+    "mimeType": "image/svg+xml",
+    "viewBox": "0 0 64 64",
+    "width": 64,
+    "height": 64,
+    "aspectRatio": "1:1",
+    "hasAlpha": true,
+    "brandColors": [
+      "#1186CE",
+      "#FFCD49"
+    ],
+    "selfContainedSvg": true,
+    "scriptFree": true
+  },
+  "dependencies": [],
+  "validation": {
+    "visualReview": true,
+    "technicalReview": true,
+    "rightsReview": false,
+    "notes": [
+      "Rendered via rsvg-convert at 24x24 and 256x256 and visually inspected on both dark (#091326) and light (#F4F7FB) backgrounds.",
+      "Verified static self-contained SVG with zero scripts, event handlers, or external URLs.",
+      "Draft status retained pending maintainer rights sign-off for CC0-1.0 release."
+    ]
+  },
+  "publication": {
+    "urls": []
+  }
+}

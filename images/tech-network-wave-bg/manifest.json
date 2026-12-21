@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "id": "image/tech-network-wave-bg",
+  "type": "image",
+  "category": "backgrounds",
+  "name": "Vertical Network Wave Background",
+  "description": "Dark 9:16 abstract harmonic data-wave and constellation mesh background in FrilLab #1186CE and #FFCD49 with a quiet central zone.",
+  "version": "0.1.0",
+  "status": "draft",
+  "assetLicense": null,
+  "assetLicenseFiles": [],
+  "codeLicense": "MIT",
+  "aiAssisted": true,
+  "creationMethods": [
+    "ai-assisted",
+    "procedural"
+  ],
+  "tags": [
+    "abstract",
+    "background",
+    "frillab",
+    "mesh",
+    "network",
+    "svg",
+    "technology",
+    "vertical",
+    "wave"
+  ],
+  "themes": [
+    "security",
+    "technology"
+  ],
+  "useCases": [
+    "background",
+    "compositing",
+    "video"
+  ],
+  "capabilities": [
+    "scalable-vector"
+  ],
+  "sourcing": {
+    "record": "docs/collections/security-tech-media-sourcing.md",
+    "decision": "create",
+    "checkedDate": "2026-12-21",
+    "localSearch": "Checked all 9 existing FrilAssets packages; existing backgrounds are warm editorial/wedding silk rather than dark 9:16 security/technology visuals.",
+    "externalEvaluation": "Queried Openverse API (license=cc0) and Wikimedia Commons MediaWiki API on 2026-12-21; direct HTTP verification of kenney.nl returned HTTP 403 and is recorded as unavailable. Evaluated CC0 candidates are landscape raster photographs, square badge icons, or unrelated SVGs lacking 9:16 safe-zone framing and deterministic procedural editability.",
+    "accessLimitations": [
+      "Direct automated HTTP inspection of https://kenney.nl/assets/game-icons and https://kenney.nl/support returned HTTP 403 on 2026-12-21."
+    ],
+    "evaluatedCandidates": [
+      {
+        "source": "Openverse",
+        "url": "https://stocksnap.io/photo/technology-network-PN7RVGLUUD",
+        "creator": "HD Wallpapers",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "gap": "3000x2000 landscape raster JPEG; lacks 9:16 vertical safe-zone composition, procedural SVG editability, and FrilLab palette."
+      }
+    ]
+  },
+  "provenance": [
+    {
+      "type": "procedural-python-svg",
+      "tool": "Python 3 standard library",
+      "script": "generate.py",
+      "thirdPartyContent": false,
+      "notes": "Deterministically generated 1080x1920 static SVG using Python standard library math and vector geometry in FrilLab brand colors (#1186CE, #FFCD49). No third-party imagery, fonts, or external assets."
+    }
+  ],
+  "generation": {
+    "tool": "Python 3 standard library (generate.py)",
+    "model": null,
+    "prompt": null,
+    "editingSteps": [
+      "Executed python3 generate.py to deterministically emit image.svg.",
+      "Validated static SVG hygiene (no scripts, event handlers, foreignObject, or external URLs) and rasterized to PNG via rsvg-convert for visual inspection."
+    ],
+    "notes": "Eligible for CC0-1.0 designation after authorized maintainer rights review."
+  },
+  "creationResources": {
+    "publicPrompt": false,
+    "publicFiles": [
+      "generate.py",
+      "image.svg"
+    ],
+    "instructions": "Run `python3 generate.py` inside the package directory to deterministically regenerate image.svg with no external dependencies.",
+    "reviewed": false
+  },
+  "files": {
+    "generator": "generate.py",
+    "deliverables": [
+      "image.svg"
+    ]
+  },
+  "integrity": {
+    "generate.py": {
+      "sha256": "3784159c2bcfccc6fcc6ca797b74f89566a0f9bc4fbc200625d8c8c176be2d9a",
+      "size": 5423
+    },
+    "image.svg": {
+      "sha256": "637addc4bc0385def7b4985b33518cf5476773fd5cff3ffa99c9e7802da7d3aa",
+      "size": 12195
+    }
+  },
+  "specifications": {
+    "format": "SVG",
+    "mimeType": "image/svg+xml",
+    "viewBox": "0 0 1080 1920",
+    "width": 1080,
+    "height": 1920,
+    "aspectRatio": "9:16",
+    "hasAlpha": false,
+    "brandColors": [
+      "#1186CE",
+      "#FFCD49"
+    ],
+    "safeArea": "Central vertical reading band x=88..992, y=360..1460 kept low-contrast for headlines and captions.",
+    "selfContainedSvg": true,
+    "scriptFree": true
+  },
+  "dependencies": [],
+  "validation": {
+    "visualReview": true,
+    "technicalReview": true,
+    "rightsReview": false,
+    "notes": [
+      "Deterministically regenerated via python3 generate.py and rasterized via rsvg-convert (540x960 preview check).",
+      "Visually inspected standalone render and HUD frame composite over dark background.",
+      "Verified static self-contained SVG with zero scripts, event handlers, or external URLs.",
+      "Draft status retained pending maintainer rights sign-off for CC0-1.0 release."
+    ]
+  },
+  "publication": {
+    "urls": []
+  }
+}

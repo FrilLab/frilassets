@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "id": "image/tech-grid-vertical-bg",
+  "type": "image",
+  "category": "backgrounds",
+  "name": "Vertical Technology Grid Background",
+  "description": "Dark 9:16 abstract technology grid background with architectural circuit traces, FrilLab #1186CE/#FFCD49 glows, and an uncluttered central reading area.",
+  "version": "0.1.0",
+  "status": "draft",
+  "assetLicense": null,
+  "assetLicenseFiles": [],
+  "codeLicense": "MIT",
+  "aiAssisted": true,
+  "creationMethods": [
+    "ai-assisted",
+    "procedural"
+  ],
+  "tags": [
+    "abstract",
+    "background",
+    "circuit",
+    "frillab",
+    "grid",
+    "svg",
+    "technology",
+    "vertical"
+  ],
+  "themes": [
+    "security",
+    "technology"
+  ],
+  "useCases": [
+    "background",
+    "compositing",
+    "video"
+  ],
+  "capabilities": [
+    "scalable-vector"
+  ],
+  "sourcing": {
+    "record": "docs/collections/security-tech-media-sourcing.md",
+    "decision": "create",
+    "checkedDate": "2026-12-21",
+    "localSearch": "Checked all 9 existing FrilAssets packages; existing backgrounds are warm editorial/wedding silk rather than dark 9:16 security/technology visuals.",
+    "externalEvaluation": "Queried Openverse API (license=cc0) and Wikimedia Commons MediaWiki API on 2026-12-21; direct HTTP verification of kenney.nl returned HTTP 403 and is recorded as unavailable. Evaluated CC0 candidates are landscape raster photographs, square badge icons, or unrelated SVGs lacking 9:16 safe-zone framing and deterministic procedural editability.",
+    "accessLimitations": [
+      "Direct automated HTTP inspection of https://kenney.nl/assets/game-icons and https://kenney.nl/support returned HTTP 403 on 2026-12-21."
+    ],
+    "evaluatedCandidates": [
+      {
+        "source": "Openverse",
+        "url": "https://www.rawpixel.com/image/3303113/free-photo-image-spiral-abstract-architecture",
+        "creator": "Rawpixel (unlisted)",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "gap": "6016x4016 landscape architectural JPEG; Openverse CC0 query 'dark abstract technology grid' returned 0 results."
+      },
+      {
+        "source": "Openverse / Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/w/index.php?curid=107315870",
+        "creator": "HumanBodyPiloter5",
+        "license": "CC0-1.0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en/",
+        "gap": "Top CC0 SVG match for 'circuit background' is a Formula One racetrack map rather than a vertical technology grid."
+      }
+    ]
+  },
+  "provenance": [
+    {
+      "type": "procedural-python-svg",
+      "tool": "Python 3 standard library",
+      "script": "generate.py",
+      "thirdPartyContent": false,
+      "notes": "Deterministically generated 1080x1920 static SVG using Python standard library math and vector geometry in FrilLab brand colors (#1186CE, #FFCD49). No third-party imagery, fonts, or external assets."
+    }
+  ],
+  "generation": {
+    "tool": "Python 3 standard library (generate.py)",
+    "model": null,
+    "prompt": null,
+    "editingSteps": [
+      "Executed python3 generate.py to deterministically emit image.svg.",
+      "Validated static SVG hygiene (no scripts, event handlers, foreignObject, or external URLs) and rasterized to PNG via rsvg-convert for visual inspection."
+    ],
+    "notes": "Eligible for CC0-1.0 designation after authorized maintainer rights review."
+  },
+  "creationResources": {
+    "publicPrompt": false,
+    "publicFiles": [
+      "generate.py",
+      "image.svg"
+    ],
+    "instructions": "Run `python3 generate.py` inside the package directory to deterministically regenerate image.svg with no external dependencies.",
+    "reviewed": false
+  },
+  "files": {
+    "generator": "generate.py",
+    "deliverables": [
+      "image.svg"
+    ]
+  },
+  "integrity": {
+    "generate.py": {
+      "sha256": "8609cb7d03a8ef0e09db8ee69580fc5f4b7196eca9009ed6d89af99b253c4ab2",
+      "size": 5585
+    },
+    "image.svg": {
+      "sha256": "0bbe6ac58745da8fcd5639fc090dad899b3bf01b324f2246df7a6ed2938e984c",
+      "size": 4899
+    }
+  },
+  "specifications": {
+    "format": "SVG",
+    "mimeType": "image/svg+xml",
+    "viewBox": "0 0 1080 1920",
+    "width": 1080,
+    "height": 1920,
+    "aspectRatio": "9:16",
+    "hasAlpha": false,
+    "brandColors": [
+      "#1186CE",
+      "#FFCD49"
+    ],
+    "safeArea": "Central vertical reading band x=88..992, y=360..1460 kept low-contrast for headlines and captions.",
+    "selfContainedSvg": true,
+    "scriptFree": true
+  },
+  "dependencies": [],
+  "validation": {
+    "visualReview": true,
+    "technicalReview": true,
+    "rightsReview": false,
+    "notes": [
+      "Deterministically regenerated via python3 generate.py and rasterized via rsvg-convert (540x960 preview check).",
+      "Visually inspected standalone render and HUD frame composite over dark background.",
+      "Verified static self-contained SVG with zero scripts, event handlers, or external URLs.",
+      "Draft status retained pending maintainer rights sign-off for CC0-1.0 release."
+    ]
+  },
+  "publication": {
+    "urls": []
+  }
+}

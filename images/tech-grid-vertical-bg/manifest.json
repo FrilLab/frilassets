@@ -38,10 +38,32 @@
     "scalable-vector"
   ],
   "sourcing": {
+    "record": "docs/collections/security-tech-media-sourcing.md",
     "decision": "create",
     "checkedDate": "2026-12-21",
     "localSearch": "Checked all 9 existing FrilAssets packages; existing backgrounds are warm editorial/wedding silk rather than dark 9:16 security/technology visuals.",
-    "externalEvaluation": "Reviewed Openverse and Wikimedia Commons for CC0 9:16 dark abstract technology SVG backgrounds. No cohesive CC0 vertical vector graphics with FrilLab #1186CE/#FFCD49 brand styling and uncluttered central typography safe zones were found; deterministic Python SVG generation ensures full provenance and reproducibility."
+    "externalEvaluation": "Queried Openverse API (license=cc0) and Wikimedia Commons MediaWiki API on 2026-12-21; direct HTTP verification of kenney.nl returned HTTP 403 and is recorded as unavailable. Evaluated CC0 candidates are landscape raster photographs, square badge icons, or unrelated SVGs lacking 9:16 safe-zone framing and deterministic procedural editability.",
+    "accessLimitations": [
+      "Direct automated HTTP inspection of https://kenney.nl/assets/game-icons and https://kenney.nl/support returned HTTP 403 on 2026-12-21."
+    ],
+    "evaluatedCandidates": [
+      {
+        "source": "Openverse",
+        "url": "https://www.rawpixel.com/image/3303113/free-photo-image-spiral-abstract-architecture",
+        "creator": "Rawpixel (unlisted)",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "gap": "6016x4016 landscape architectural JPEG; Openverse CC0 query 'dark abstract technology grid' returned 0 results."
+      },
+      {
+        "source": "Openverse / Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/w/index.php?curid=107315870",
+        "creator": "HumanBodyPiloter5",
+        "license": "CC0-1.0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en/",
+        "gap": "Top CC0 SVG match for 'circuit background' is a Formula One racetrack map rather than a vertical technology grid."
+      }
+    ]
   },
   "provenance": [
     {

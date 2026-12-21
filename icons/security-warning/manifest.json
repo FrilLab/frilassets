@@ -38,10 +38,24 @@
     "transparent-background"
   ],
   "sourcing": {
+    "record": "docs/collections/security-tech-media-sourcing.md",
     "decision": "create",
     "checkedDate": "2026-12-21",
     "localSearch": "Checked all 9 existing FrilAssets packages (assets/, images/, sprites/, textures/); no security, infrastructure, or technical SVG icons exist.",
-    "externalEvaluation": "Reviewed Wikimedia Commons (Category:Server icons, Category:SVG cloud icons), Openverse CC0 vector search, and Kenney CC0 asset packs. No unified CC0 vector set provides all eight consistent security/technology icons in the FrilLab #1186CE/#FFCD49 duotone visual system without mixed styling or attribution constraints."
+    "externalEvaluation": "Queried Wikimedia Commons MediaWiki API and Openverse API (license=cc0) on 2026-12-21; direct HTTP verification of kenney.nl returned HTTP 403 and is recorded as unavailable rather than cleared. Evaluated CC0 candidates have incompatible flat-cartoon or monochrome silhouette styles and incomplete coverage across the 8 required subjects.",
+    "accessLimitations": [
+      "Direct automated HTTP inspection of https://kenney.nl/assets/game-icons and https://kenney.nl/support returned HTTP 403 on 2026-12-21."
+    ],
+    "evaluatedCandidates": [
+      {
+        "source": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/File:Paomedia_small-n-flat_sign-warning.svg",
+        "creator": "paomedia",
+        "license": "CC0-1.0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "gap": "Solid yellow/black road-sign triangle; inconsistent with FrilLab dark-slate duotone iconography."
+      }
+    ]
   },
   "provenance": [
     {

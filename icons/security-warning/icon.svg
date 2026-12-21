@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Security Warning">
+  <title>Security Warning</title>
+  <path d="M28.6 11.4C30.1 8.8 33.9 8.8 35.4 11.4L55.2 46.8C56.7 49.4 54.8 52.7 51.8 52.7H12.2C9.2 52.7 7.3 49.4 8.8 46.8L28.6 11.4Z" fill="#FFCD49" fill-opacity="0.18" stroke="#FFCD49" stroke-width="2.75" stroke-linejoin="round"/>
+  <path d="M32 16.5L49.5 47.7H14.5L32 16.5Z" fill="none" stroke="#1186CE" stroke-width="1.5" stroke-opacity="0.65" stroke-linejoin="round"/>
+  <path d="M32 24.5V37" stroke="#FFCD49" stroke-width="3.2" stroke-linecap="round"/>
+  <circle cx="32" cy="43.5" r="2.2" fill="#FFCD49"/>
+  <path d="M12 16L8 12M52 16L56 12" stroke="#1186CE" stroke-width="2.2" stroke-linecap="round"/>
+</svg>

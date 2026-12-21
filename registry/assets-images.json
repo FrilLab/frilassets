@@ -111,6 +111,201 @@
         "overlay"
       ],
       "version": "0.1.0"
+    },
+    {
+      "aliases": [],
+      "assetLicense": null,
+      "capabilities": [
+        "scalable-vector"
+      ],
+      "category": "illustrations",
+      "collections": [
+        "security-tech-media"
+      ],
+      "creationMethods": [
+        "ai-assisted",
+        "procedural"
+      ],
+      "creationResources": {
+        "publicFiles": [
+          "generate.py",
+          "image.svg"
+        ]
+      },
+      "description": "Dark 9:16 security telemetry radar illustration with concentric scan rings, blue sweep sector, and FrilLab gold alert blips.",
+      "id": "image/security-radar-backdrop",
+      "manifest": "images/security-radar-backdrop/manifest.json",
+      "name": "Security Radar Backdrop",
+      "preview": "images/security-radar-backdrop/image.svg",
+      "status": "draft",
+      "tags": [
+        "abstract",
+        "backdrop",
+        "cybersecurity",
+        "frillab",
+        "radar",
+        "security",
+        "svg",
+        "technology",
+        "vertical"
+      ],
+      "themes": [
+        "security",
+        "technology"
+      ],
+      "type": "image",
+      "useCases": [
+        "background",
+        "compositing",
+        "video"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [],
+      "assetLicense": null,
+      "capabilities": [
+        "scalable-vector"
+      ],
+      "category": "backgrounds",
+      "collections": [
+        "security-tech-media"
+      ],
+      "creationMethods": [
+        "ai-assisted",
+        "procedural"
+      ],
+      "creationResources": {
+        "publicFiles": [
+          "generate.py",
+          "image.svg"
+        ]
+      },
+      "description": "Dark 9:16 abstract technology grid background with architectural circuit traces, FrilLab #1186CE/#FFCD49 glows, and an uncluttered central reading area.",
+      "id": "image/tech-grid-vertical-bg",
+      "manifest": "images/tech-grid-vertical-bg/manifest.json",
+      "name": "Vertical Technology Grid Background",
+      "preview": "images/tech-grid-vertical-bg/image.svg",
+      "status": "draft",
+      "tags": [
+        "abstract",
+        "background",
+        "circuit",
+        "frillab",
+        "grid",
+        "svg",
+        "technology",
+        "vertical"
+      ],
+      "themes": [
+        "security",
+        "technology"
+      ],
+      "type": "image",
+      "useCases": [
+        "background",
+        "compositing",
+        "video"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [],
+      "assetLicense": null,
+      "capabilities": [
+        "scalable-vector",
+        "transparent-background"
+      ],
+      "category": "frames",
+      "collections": [
+        "security-tech-media"
+      ],
+      "creationMethods": [
+        "ai-assisted",
+        "procedural"
+      ],
+      "creationResources": {
+        "publicFiles": [
+          "generate.py",
+          "image.svg"
+        ]
+      },
+      "description": "Transparent-center 9:16 technical HUD corner brackets, telemetry rails, and FrilLab #1186CE/#FFCD49 hairline accents for video compositing.",
+      "id": "image/tech-hud-frame-vertical",
+      "manifest": "images/tech-hud-frame-vertical/manifest.json",
+      "name": "Vertical Technical HUD Frame",
+      "preview": "images/tech-hud-frame-vertical/image.svg",
+      "status": "draft",
+      "tags": [
+        "compositing",
+        "frame",
+        "frillab",
+        "hud",
+        "overlay",
+        "svg",
+        "technology",
+        "vertical"
+      ],
+      "themes": [
+        "security",
+        "technology"
+      ],
+      "type": "image",
+      "useCases": [
+        "background",
+        "compositing",
+        "video"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [],
+      "assetLicense": null,
+      "capabilities": [
+        "scalable-vector"
+      ],
+      "category": "backgrounds",
+      "collections": [
+        "security-tech-media"
+      ],
+      "creationMethods": [
+        "ai-assisted",
+        "procedural"
+      ],
+      "creationResources": {
+        "publicFiles": [
+          "generate.py",
+          "image.svg"
+        ]
+      },
+      "description": "Dark 9:16 abstract harmonic data-wave and constellation mesh background in FrilLab #1186CE and #FFCD49 with a quiet central zone.",
+      "id": "image/tech-network-wave-bg",
+      "manifest": "images/tech-network-wave-bg/manifest.json",
+      "name": "Vertical Network Wave Background",
+      "preview": "images/tech-network-wave-bg/image.svg",
+      "status": "draft",
+      "tags": [
+        "abstract",
+        "background",
+        "frillab",
+        "mesh",
+        "network",
+        "svg",
+        "technology",
+        "vertical",
+        "wave"
+      ],
+      "themes": [
+        "security",
+        "technology"
+      ],
+      "type": "image",
+      "useCases": [
+        "background",
+        "compositing",
+        "video"
+      ],
+      "version": "0.1.0"
     }
   ],
   "schemaVersion": 1

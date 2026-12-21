@@ -66,3 +66,15 @@ Tested the existing GLB from a clean Git archive in an isolated, unpublished Reg
 - In the same clean consumer, `friladd add frilcraft/envelope-reveal` resolved Craft's active official provider at revision `a5e57a4cda0a12c4dcce906ea98d20a94f1346a5`. A production Vite 8.3.0 build rendered that installed component alongside the installed GLB using React 19.2.0, Tailwind CSS 4.3.0 and Three.js 0.186.1.
 - Chrome 159.0.8154.34 rendered all 2,134 triangles with no uncaught page errors. The run verified all three named meshes, the flap pivot and card UVs. The component's `onOpenChange` callback drove flap rotation, card translation and a replacement material with a canvas texture. Closing restored the baseline. Browser readback measured 44,704 visible pixels initially and 48,414 after opening. Screenshots were inspected locally.
 - The consumer owns the Three.js view and callback. This run covered the self-contained GLB and desktop software WebGL. It did not exercise a native Craft GLB renderer, external textures, mobile, or official FrilAssets discovery.
+
+## Issue #16 qualification verification (2026-12-21)
+
+Re-verified the tracked package bytes and metadata against the Issue #16 acceptance checklist without modifying `model.glb`, `manifest.json` (`status: "draft"`, `assetLicense: null`, `rightsReview: false`), or existing asset ID (`wedding/wedding-envelope`):
+
+- **Binary integrity**: `model.glb` is `58,480` bytes with SHA-256 `bab195344f4124c46e969f9f50463c222290364f9da556bb3f3a363f898e2496` (exact match to `manifest.json`).
+- **glTF 2.0 container check**: Valid `glTF` v2 binary header and length; zero external buffer or image URIs (`external_uris: []`).
+- **Named nodes & pivots**: Verified `Envelope_Body` (origin `[0, 0, 0]`), `Envelope_Flap` (pivot `[0, 0.11039, -0.00245]`, X-axis rotation `-11.5°`), and `Letter_Card` (origin `[0, 0.0905, -0.0001]`, `TEXCOORD_0` planar UVs).
+- **Materials & attributes**: Verified single-primitive meshes with `Mat_Envelope` (`COLOR_0` vertex colors) and `Mat_Letter_Card`.
+- **Provenance audit**: Confirmed `generate.py` constructs all geometry and materials procedurally via Blender Python (`bpy`/`bmesh`) with no third-party meshes, textures, or fonts.
+- **Remaining release gate**: Requires explicit authorized maintainer rights sign-off to record reviewer/date, set `validation.rightsReview = true`, `assetLicense = "CC0-1.0"`, `assetLicenseFiles = ["model.glb"]`, and promote `status = "released"` before official FrilRegistry admission.
+

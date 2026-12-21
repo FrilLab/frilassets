@@ -1,0 +1,19 @@
+{
+  "id": "security-tech-media",
+  "name": "Security & Technology Media",
+  "description": "Reusable FrilLab-branded vector icons and 9:16 vertical abstract technology graphics for security briefings, developer updates, and vertical video.",
+  "members": [
+    "icon/cloud-infrastructure",
+    "icon/security-shield",
+    "icon/security-warning",
+    "icon/server-rack",
+    "icon/software-package",
+    "icon/system-update",
+    "icon/terminal-console",
+    "icon/vulnerability-patch",
+    "image/security-radar-backdrop",
+    "image/tech-grid-vertical-bg",
+    "image/tech-hud-frame-vertical",
+    "image/tech-network-wave-bg"
+  ]
+}

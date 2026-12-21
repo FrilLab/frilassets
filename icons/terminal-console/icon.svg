@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Terminal Console">
+  <title>Terminal Console</title>
+  <rect x="8" y="11" width="48" height="42" rx="5" fill="#1186CE" fill-opacity="0.16" stroke="#1186CE" stroke-width="2.75"/>
+  <path d="M8 21.5H56" stroke="#1186CE" stroke-width="2.2"/>
+  <circle cx="15" cy="16.2" r="1.9" fill="#FFCD49"/>
+  <circle cx="21.5" cy="16.2" r="1.9" fill="#1186CE"/>
+  <circle cx="28" cy="16.2" r="1.9" fill="#1186CE" fill-opacity="0.55"/>
+  <path d="M17.5 31.5L25.5 37.5L17.5 43.5" fill="none" stroke="#1186CE" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M31 43.5H44.5" stroke="#FFCD49" stroke-width="3" stroke-linecap="round"/>
+</svg>

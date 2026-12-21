@@ -1,4 +1,382 @@
 {
-  "assets": [],
+  "assets": [
+    {
+      "aliases": [],
+      "assetLicense": null,
+      "capabilities": [
+        "scalable-vector",
+        "transparent-background"
+      ],
+      "category": "interface",
+      "collections": [
+        "security-tech-media"
+      ],
+      "creationMethods": [
+        "ai-generated"
+      ],
+      "creationResources": {
+        "publicFiles": [
+          "icon.svg"
+        ]
+      },
+      "description": "Duotone cloud computing icon with uplink arrow and connected distribution nodes in FrilLab blue and gold.",
+      "id": "icon/cloud-infrastructure",
+      "manifest": "icons/cloud-infrastructure/manifest.json",
+      "name": "Cloud Infrastructure Icon",
+      "preview": "icons/cloud-infrastructure/icon.svg",
+      "status": "draft",
+      "tags": [
+        "cloud",
+        "frillab",
+        "icon",
+        "infrastructure",
+        "network",
+        "svg",
+        "technology",
+        "uplink"
+      ],
+      "themes": [
+        "security",
+        "technology"
+      ],
+      "type": "icon",
+      "useCases": [
+        "interface",
+        "presentation",
+        "video"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [],
+      "assetLicense": null,
+      "capabilities": [
+        "scalable-vector",
+        "transparent-background"
+      ],
+      "category": "interface",
+      "collections": [
+        "security-tech-media"
+      ],
+      "creationMethods": [
+        "ai-generated"
+      ],
+      "creationResources": {
+        "publicFiles": [
+          "icon.svg"
+        ]
+      },
+      "description": "Duotone security shield icon with keyhole focal accent in FrilLab blue (#1186CE) and gold (#FFCD49).",
+      "id": "icon/security-shield",
+      "manifest": "icons/security-shield/manifest.json",
+      "name": "Security Shield Icon",
+      "preview": "icons/security-shield/icon.svg",
+      "status": "draft",
+      "tags": [
+        "cybersecurity",
+        "frillab",
+        "icon",
+        "protection",
+        "security",
+        "shield",
+        "svg",
+        "technology"
+      ],
+      "themes": [
+        "security",
+        "technology"
+      ],
+      "type": "icon",
+      "useCases": [
+        "interface",
+        "presentation",
+        "video"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [],
+      "assetLicense": null,
+      "capabilities": [
+        "scalable-vector",
+        "transparent-background"
+      ],
+      "category": "interface",
+      "collections": [
+        "security-tech-media"
+      ],
+      "creationMethods": [
+        "ai-generated"
+      ],
+      "creationResources": {
+        "publicFiles": [
+          "icon.svg"
+        ]
+      },
+      "description": "High-visibility security alert triangle icon with exclamation mark and technical framing in FrilLab gold and blue.",
+      "id": "icon/security-warning",
+      "manifest": "icons/security-warning/manifest.json",
+      "name": "Security Warning Icon",
+      "preview": "icons/security-warning/icon.svg",
+      "status": "draft",
+      "tags": [
+        "advisory",
+        "alert",
+        "frillab",
+        "icon",
+        "security",
+        "svg",
+        "technology",
+        "warning"
+      ],
+      "themes": [
+        "security",
+        "technology"
+      ],
+      "type": "icon",
+      "useCases": [
+        "interface",
+        "presentation",
+        "video"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [],
+      "assetLicense": null,
+      "capabilities": [
+        "scalable-vector",
+        "transparent-background"
+      ],
+      "category": "interface",
+      "collections": [
+        "security-tech-media"
+      ],
+      "creationMethods": [
+        "ai-generated"
+      ],
+      "creationResources": {
+        "publicFiles": [
+          "icon.svg"
+        ]
+      },
+      "description": "Three-unit datacenter server rack icon with active telemetry status indicators in FrilLab blue and gold.",
+      "id": "icon/server-rack",
+      "manifest": "icons/server-rack/manifest.json",
+      "name": "Server Rack Icon",
+      "preview": "icons/server-rack/icon.svg",
+      "status": "draft",
+      "tags": [
+        "datacenter",
+        "frillab",
+        "hardware",
+        "icon",
+        "infrastructure",
+        "server",
+        "svg",
+        "technology"
+      ],
+      "themes": [
+        "security",
+        "technology"
+      ],
+      "type": "icon",
+      "useCases": [
+        "interface",
+        "presentation",
+        "video"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [],
+      "assetLicense": null,
+      "capabilities": [
+        "scalable-vector",
+        "transparent-background"
+      ],
+      "category": "interface",
+      "collections": [
+        "security-tech-media"
+      ],
+      "creationMethods": [
+        "ai-generated"
+      ],
+      "creationResources": {
+        "publicFiles": [
+          "icon.svg"
+        ]
+      },
+      "description": "Isometric software dependency package cube icon with gold version seal in FrilLab brand colors.",
+      "id": "icon/software-package",
+      "manifest": "icons/software-package/manifest.json",
+      "name": "Software Package Icon",
+      "preview": "icons/software-package/icon.svg",
+      "status": "draft",
+      "tags": [
+        "dependency",
+        "frillab",
+        "icon",
+        "module",
+        "package",
+        "software",
+        "svg",
+        "technology"
+      ],
+      "themes": [
+        "security",
+        "technology"
+      ],
+      "type": "icon",
+      "useCases": [
+        "interface",
+        "presentation",
+        "video"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [],
+      "assetLicense": null,
+      "capabilities": [
+        "scalable-vector",
+        "transparent-background"
+      ],
+      "category": "interface",
+      "collections": [
+        "security-tech-media"
+      ],
+      "creationMethods": [
+        "ai-generated"
+      ],
+      "creationResources": {
+        "publicFiles": [
+          "icon.svg"
+        ]
+      },
+      "description": "Circular synchronization arrows with upward upgrade chevron representing software patching and updates.",
+      "id": "icon/system-update",
+      "manifest": "icons/system-update/manifest.json",
+      "name": "System Update Icon",
+      "preview": "icons/system-update/icon.svg",
+      "status": "draft",
+      "tags": [
+        "frillab",
+        "icon",
+        "patch",
+        "release",
+        "svg",
+        "sync",
+        "technology",
+        "update"
+      ],
+      "themes": [
+        "security",
+        "technology"
+      ],
+      "type": "icon",
+      "useCases": [
+        "interface",
+        "presentation",
+        "video"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [],
+      "assetLicense": null,
+      "capabilities": [
+        "scalable-vector",
+        "transparent-background"
+      ],
+      "category": "interface",
+      "collections": [
+        "security-tech-media"
+      ],
+      "creationMethods": [
+        "ai-generated"
+      ],
+      "creationResources": {
+        "publicFiles": [
+          "icon.svg"
+        ]
+      },
+      "description": "Developer command-line terminal window icon with prompt chevron and active gold cursor.",
+      "id": "icon/terminal-console",
+      "manifest": "icons/terminal-console/manifest.json",
+      "name": "Terminal Console Icon",
+      "preview": "icons/terminal-console/icon.svg",
+      "status": "draft",
+      "tags": [
+        "cli",
+        "console",
+        "developer",
+        "frillab",
+        "icon",
+        "svg",
+        "technology",
+        "terminal"
+      ],
+      "themes": [
+        "security",
+        "technology"
+      ],
+      "type": "icon",
+      "useCases": [
+        "interface",
+        "presentation",
+        "video"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [],
+      "assetLicense": null,
+      "capabilities": [
+        "scalable-vector",
+        "transparent-background"
+      ],
+      "category": "interface",
+      "collections": [
+        "security-tech-media"
+      ],
+      "creationMethods": [
+        "ai-generated"
+      ],
+      "creationResources": {
+        "publicFiles": [
+          "icon.svg"
+        ]
+      },
+      "description": "Verified security padlock icon with gold checkmark and side circuit pins representing a patched vulnerability.",
+      "id": "icon/vulnerability-patch",
+      "manifest": "icons/vulnerability-patch/manifest.json",
+      "name": "Vulnerability Patch Icon",
+      "preview": "icons/vulnerability-patch/icon.svg",
+      "status": "draft",
+      "tags": [
+        "fix",
+        "frillab",
+        "icon",
+        "lock",
+        "patch",
+        "security",
+        "svg",
+        "technology",
+        "vulnerability"
+      ],
+      "themes": [
+        "security",
+        "technology"
+      ],
+      "type": "icon",
+      "useCases": [
+        "interface",
+        "presentation",
+        "video"
+      ],
+      "version": "0.1.0"
+    }
+  ],
   "schemaVersion": 1
 }

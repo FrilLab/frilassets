@@ -24,6 +24,10 @@
   "assetLicense": null,
   "codeLicense": "MIT",
   "aiAssisted": true,
+  "creationMethods": [
+    "ai-assisted",
+    "procedural"
+  ],
   "provenance": [
     {
       "type": "procedural-blender-python",
@@ -38,7 +42,16 @@
     "source": "model.blend",
     "glb": "model.glb",
     "preview": "preview.webp",
-    "notes": "notes.md"
+    "notes": "notes.md",
+    "blenderValidator": "validate_blender.py",
+    "threeJsValidator": "validate_threejs.mjs"
+  },
+  "specifications": {
+    "motion": {
+      "flapRotationXDegrees": {"rest": -11.5, "min": -130, "max": 90},
+      "cardOffsetYMeters": {"min": -0.038, "max": 0.1},
+      "notes": "Lower Letter_Card by at least 0.03 m before rotating the flap above 2 degrees. The rigid flap does not close flat."
+    }
   },
   "parts": [
     {

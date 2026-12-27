@@ -83,6 +83,8 @@ python3 scripts/build_registry.py --check
 npx --yes friladd@0.2.3 registry verify --registry ./registry.json
 ```
 
+To test a model package through the FrilAdd install lifecycle before release, run `scripts/qualify_candidate.py`. It works on a temporary copy and never changes the package's status.
+
 Generated outputs include:
 
 - `registry/assets.json` and `registry/assets-<type-plural>.json` for repository catalog and search tooling.
@@ -97,4 +99,4 @@ The following Git-pinned admission path remains unchanged during the transition.
 
 Use FrilRegistry's [official provider submission form](https://github.com/FrilLab/frilregistry/issues/new?template=registry-submission.yml) and **Prepare official provider PR** workflow. Registration uses provider ID `frilassets`, repository `https://github.com/FrilLab/frilassets`, and manifest path `registry.json`. Submit the first default-branch commit containing a released payload, the SHA-256 of the committed registry bytes, and the repository-relative license evidence. The exact endpoint is `https://raw.githubusercontent.com/FrilLab/frilassets/<commit>/registry.json`.
 
-The proposed first payload is `assets/wedding/wedding-envelope/model.glb`. Its [manifest](../assets/wedding/wedding-envelope/manifest.json) records the artifact digest, size, provenance, and review status. The binary uses self-contained procedural geometry and materials and requires no scripts, packages or external downloads during installation. See the [qualification notes](../assets/wedding/wedding-envelope/notes.md) for the FrilAdd and Craft consumer evidence. FrilRegistry verifies the submitted pin and produces the proposal for authorized human review and activation.
+The proposed first payload is `assets/wedding/wedding-envelope/model.glb`. Its [manifest](../assets/wedding/wedding-envelope/manifest.json) records the artifact digest, size, provenance, and review status. The binary uses self-contained procedural geometry and materials and requires no scripts, packages or external downloads during installation. See the [qualification notes](../assets/wedding/wedding-envelope/notes.md) for the FrilAdd and Craft consumer evidence, and the [release candidate record](releases/wedding-envelope-0.1.0.md) for open approvals and submission values. FrilRegistry verifies the submitted pin and produces the proposal for authorized human review and activation.

@@ -76,7 +76,7 @@ async function checkEnvelopeGate() {
   await assert.rejects(client.json("POST", `assets/${ENVELOPE}/publish`, approval), /422/);
   assert.equal((await fetch(`${server.origin}/api/assets/${ENVELOPE}`)).status, 404);
   step(`Wedding Envelope is blocked as imported: ${asset.blockers.join(" ")}`);
-  await client.json("PATCH", `assets/${ENVELOPE}`, { assetLicense: "CC0-1.0", creationMethods: ["procedural"] });
+  await client.json("PATCH", `assets/${ENVELOPE}`, { assetLicense: "CC0-1.0" });
 }
 
 async function checkAccessibility(page, name) {

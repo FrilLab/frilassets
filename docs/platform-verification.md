@@ -8,7 +8,7 @@ Checks used the real Workers runtime with local D1 and R2 storage, HTTPS with a 
 
 | Area | Evidence |
 | --- | --- |
-| Import | All 21 packages, 25,406,063 bytes. Every file was downloaded again and matched, and every manifest field round-tripped. Nothing became public |
+| Import | All 21 packages, 25,419,848 bytes. Every file was downloaded again and matched, and every manifest field round-tripped. Nothing became public |
 | Access control | Every admin route refuses missing tokens. Wrong signature, algorithm, key, expiry, audience, issuer and email are refused, as are cross-site changes and local keys outside local development |
 | Uploads | Wrong bytes, checksums, paths, types and sizes are refused and leave nothing stored. Simultaneous uploads stay within the budget |
 | Release | Approval is tied to one revision. Storage failure, interruption and four simultaneous releases expose nothing partial and lose nothing. Retiring one version cannot hide another that is released at the same moment |
@@ -23,11 +23,11 @@ FrilAdd was built from unmodified v0.2.3 source with one extra build feature, be
 
 ### Wedding Envelope pilot
 
-The platform refused to publish the envelope as imported: its manifest names no license and does not say how it was made. That is the correct result.
+The platform refused to publish the envelope as imported: its manifest names no license, because the rights review is still open. That is the correct result.
 
 The rest of the pilot used test values and a note reading "TEST ONLY" in temporary storage, which was then deleted. It proves the workflow. **It does not approve the asset or clear its rights.** The installed GLB matched the repository file exactly.
 
-A separate review of the envelope found that its flap cannot close flat without cutting into the pocket. That review is in [PR #34](https://github.com/FrilLab/frilassets/pull/34), which was closed without merging. Mention the limitation if the envelope is released.
+A separate review of the envelope found that its flap cannot close flat without cutting into the pocket. See the [release record](releases/wedding-envelope-0.1.0.md). Mention the limitation if the envelope is released.
 
 ## Implemented, not verified on hosted infrastructure
 

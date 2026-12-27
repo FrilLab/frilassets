@@ -76,13 +76,6 @@ async function handleAdmin(request: Request, env: Env, path: string): Promise<Re
     return json((await env.DB.prepare("SELECT id, name, description FROM collections ORDER BY name").all()).results);
   }
   if (path === "collections" && method === "POST") return json(await saveCollection(env, actor, request));
-  if (path === "blobs" && method === "GET") {
-    // Inventory for backups, ordered so a cursor can resume it.
-    const rows = await env.DB.prepare("SELECT bucket, sha256, size FROM blobs WHERE bucket || '/' || sha256 > ? ORDER BY bucket, sha256 LIMIT 500")
-      .bind(url.searchParams.get("after") ?? "")
-      .all();
-    return json(rows.results);
-  }
   const blob = /^blobs\/(private|public)\/([0-9a-f]{64})$/.exec(path);
   if (blob && method === "GET") {
     const object = await bucketOf(env, blob[1] as "private" | "public").get(blobKey(blob[2]));

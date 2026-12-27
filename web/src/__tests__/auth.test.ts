@@ -13,7 +13,7 @@ it("requires a valid token on every admin route", async () => {
   for (const [method, url] of [
     ["GET", "session"], ["GET", "assets"], ["POST", "assets"], ["GET", "assets/image/a"], ["PATCH", "assets/image/a"],
     ["DELETE", "assets/image/a"], ["PUT", "assets/image/a/files/x.png"], ["POST", "assets/image/a/publish"],
-    ["POST", "assets/image/a/status"], ["GET", "files/image/a/1.0.0/x.png"], ["GET", "blobs"], ["POST", "reconcile"], ["GET", "unknown"],
+    ["POST", "assets/image/a/status"], ["GET", "files/image/a/1.0.0/x.png"], ["GET", `blobs/private/${"0".repeat(64)}`], ["POST", "reconcile"], ["GET", "unknown"],
   ]) {
     const response = await h.fetch(`/api/admin/${url}`, { method, headers: { Origin: ORIGIN } });
     expect(response.status, `${method} ${url}`).toBe(401);

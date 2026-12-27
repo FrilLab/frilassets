@@ -325,16 +325,21 @@ export async function startVersion(env: Env, actor: string, id: string, request:
   const versions = await env.DB.prepare("SELECT version FROM asset_versions WHERE asset_id = ?").bind(id).all<{ version: string }>();
   if (!versions.results.some((entry) => entry.version === row.version)) throw new HttpError(409, `Version ${row.version} is still a draft`);
   if (versions.results.some((entry) => entry.version === version)) throw new HttpError(409, `Version ${version} already exists`);
+  const now = new Date().toISOString();
   await env.DB.batch([
+    // Aborts everything below if another version was started meanwhile.
+    env.DB.prepare("UPDATE assets SET revision = CASE WHEN version = ?1 THEN revision + 1 ELSE 0 END, version = ?2, updated_at = ?3 WHERE id = ?4").bind(
+      row.version, version, now, id
+    ),
     env.DB.prepare(
       `INSERT INTO asset_files (asset_id, version, path, role, is_public, bucket, sha256, size, mime, details_json, created_at)
        SELECT asset_id, ?1, path, role, is_public, bucket, sha256, size, mime, details_json, ?2
        FROM asset_files WHERE asset_id = ?3 AND version = ?4 AND role <> 'manifest'`
-    ).bind(version, new Date().toISOString(), id, row.version),
-    env.DB.prepare("UPDATE assets SET version = ?, revision = revision + 1, updated_at = ? WHERE id = ? AND version = ?")
-      .bind(version, new Date().toISOString(), id, row.version),
+    ).bind(version, now, id, row.version),
     audit(env, actor, "start version", id, { version, from: row.version }),
-  ]);
+  ]).catch((error: unknown) => {
+    throw isConstraintError(error) ? new HttpError(409, "Another version was started meanwhile. Reload and try again.") : error;
+  });
   return adminAsset(env, id);
 }
 

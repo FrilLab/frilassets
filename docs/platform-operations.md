@@ -63,7 +63,7 @@ On the free Workers and D1 plans, requests fail at the daily limit and are not b
 
 ### Backup
 
-A backup contains private originals. Never commit or share it. Get the token with `cloudflared access token --app=https://<host>`.
+A backup contains private originals. Never commit or share it. If someone publishes or replaces files during a backup, it stops with an error. Delete the directory and run it again. Get the token with `cloudflared access token --app=https://<host>`.
 
 ```bash
 FRILASSETS_TOKEN=<token> npm run backup -- save <directory> --url https://<host> -- --remote --env production

@@ -7,6 +7,7 @@ import { execFile } from "node:child_process";
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
+import { DatabaseSync } from "node:sqlite";
 import { parseArgs, promisify } from "node:util";
 import { createClient } from "./lib/api.mjs";
 
@@ -51,20 +52,31 @@ if (command === "save") {
   if (fs.existsSync(inventoryFile)) throw new Error(`${root} already contains a backup`);
   const client = createClient(values.url, process.env.FRILASSETS_TOKEN);
   fs.mkdirSync(root, { recursive: true, mode: 0o700 });
-  // The database comes first: objects are never changed, so everything it refers to is still there.
   await wrangler("d1", "export", "DB", "--output", databaseFile);
+  // The exported database decides which objects are needed, so changes made during the backup cannot go unnoticed.
+  const database = new DatabaseSync(":memory:");
+  database.exec(fs.readFileSync(databaseFile, "utf8"));
+  const needed = database.prepare(
+    `SELECT bucket, sha256, size,
+       EXISTS (SELECT 1 FROM asset_files f WHERE f.bucket = blobs.bucket AND f.sha256 = blobs.sha256)
+       OR (bucket = 'public' AND EXISTS (SELECT 1 FROM registry_snapshots s WHERE s.id = blobs.sha256)) AS used
+     FROM blobs`
+  ).all();
+  database.close();
   const blobs = [];
-  for (let after = ""; ;) {
-    const page = await client.json("GET", `blobs?after=${encodeURIComponent(after)}`);
-    if (page.length === 0) break;
-    blobs.push(...page);
-    after = `${page.at(-1).bucket}/${page.at(-1).sha256}`;
-  }
-  await eachBlob(blobs, async (blob) => {
-    const bytes = await client.bytes(`blobs/${blob.bucket}/${blob.sha256}`);
+  await eachBlob(needed, async ({ used, ...blob }) => {
+    const response = await client.request("GET", `blobs/${blob.bucket}/${blob.sha256}`);
+    if (response.status === 404) {
+      // An unfinished or replaced upload is not part of any asset.
+      if (!used) return;
+      throw new Error("The platform changed during the backup. Delete this directory and run the backup again.");
+    }
+    if (!response.ok) throw new Error(`Object ${blob.bucket}/${blob.sha256}: ${response.status}`);
+    const bytes = Buffer.from(await response.arrayBuffer());
     check(blob, bytes);
     fs.mkdirSync(path.dirname(objectFile(blob)), { recursive: true });
     fs.writeFileSync(objectFile(blob), bytes);
+    blobs.push(blob);
   });
   // Written last, so an incomplete backup is never mistaken for a finished one.
   fs.writeFileSync(inventoryFile, JSON.stringify(blobs, null, 2));

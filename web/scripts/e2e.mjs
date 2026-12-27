@@ -269,6 +269,16 @@ async function recoveryDrill() {
   } finally {
     restored.stop();
   }
+  // Same situation as a change between the export and the downloads: an older database, and an object that is gone.
+  await client.json("DELETE", "assets/sprite/particle-rose-petal/files/source/original.jpg");
+  const incomplete = path.join(work, "incomplete");
+  await assert.rejects(
+    run(process.execPath, [script, "save", incomplete, "--url", server.origin, "--config", second.config], { env }),
+    /changed during the backup/
+  );
+  assert.ok(!fs.existsSync(path.join(incomplete, "inventory.json")), "a failed backup must not look complete");
+  await assert.rejects(run(process.execPath, [script, "restore", incomplete, "--config", second.config], { env }));
+  step("Backup refuses to finish when a needed object disappeared meanwhile");
 }
 
 let failed = false;

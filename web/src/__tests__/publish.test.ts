@@ -203,6 +203,21 @@ it("does not hide a new release when an older version is retired at the same mom
   expect(await get<AssetDetail>(`/api/assets/${id}`)).toMatchObject({ version: "2.0.0" });
 });
 
+it("starts only one of two new versions requested at the same moment, without leftovers", async () => {
+  const id = "image/two-drafts";
+  await h.draft(id);
+  await h.upload(id, "image.png", png("two-drafts"));
+  await h.publish(id);
+  const results = await Promise.allSettled(["1.1.0", "1.2.0"].map((version) => h.admin("POST", `assets/${id}/versions`, { version }, 201)));
+  expect(results.map((result) => result.status).sort()).toEqual(["fulfilled", "rejected"]);
+  const { manifest } = await h.admin("GET", `assets/${id}`);
+  const { results: rows } = await h.env.DB.prepare("SELECT DISTINCT version FROM asset_files WHERE asset_id = ? ORDER BY version").bind(id).all();
+  expect(rows).toEqual([{ version: "1.0.0" }, { version: manifest.version }]);
+  // The refused version can still be used later.
+  await h.publish(id);
+  await h.admin("POST", `assets/${id}/versions`, { version: manifest.version === "1.1.0" ? "1.2.0" : "1.1.0" }, 201);
+});
+
 it("publishes identical bytes once, however many assets use them", async () => {
   for (const id of ["image/same-a", "image/same-b"]) {
     await h.draft(id);

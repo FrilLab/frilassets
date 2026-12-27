@@ -6,9 +6,9 @@ FrilAssets primarily highlights **AI-generated**, **AI-assisted**, and **procedu
 
 ## Hosted platform and web application
 
-See [hosted asset platform architecture](docs/hosted-asset-platform.md) for the accepted direction, data ownership, security, release compatibility, migration, and implementation sequence.
+[`web/`](web/README.md) contains the public asset catalog and the maintainer area. It runs locally and is **not deployed yet**. Read the [architecture](docs/hosted-asset-platform.md), the [operations guide](docs/platform-operations.md) and the [verification record](docs/platform-verification.md).
 
-The web application (`web/`) implements the public asset catalog and private admin foundation using **React, Vite, TypeScript, shadcn/ui, Tailwind CSS, Cloudflare Workers Static Assets, D1, and R2**. Git-based packages remain authoritative for legacy authoring assets until migration is verified. See the [public catalog](registry/public/assets.json) for currently released Git catalog entries.
+Git packages remain authoritative until a documented cutover. See the [public catalog](registry/public/assets.json) for currently released Git catalog entries.
 
 ## Authoring layout
 

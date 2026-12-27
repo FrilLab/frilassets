@@ -1,167 +1,169 @@
-import { inferMimeType, isPortablePath } from "../shared/taxonomy";
+import { extension, isImagePath } from "../shared/taxonomy";
+import type { FileDetails } from "../shared/types";
+import { HttpError } from "./http";
 
-export interface BinaryInspection {
-  detectedFormat: "png" | "glb" | "webp" | "jpeg" | "text" | "binary";
-  mimeType: string;
-  sizeBytes: number;
-  sha256: string;
-  width: number | null;
-  height: number | null;
-  hasAlpha: boolean | null;
+export const MAX_UPLOAD_BYTES = 50 * 1024 * 1024;
+const MAX_SVG_BYTES = 1024 * 1024;
+const MAX_GLTF_JSON_BYTES = 8 * 1024 * 1024;
+const MAX_PIXELS_PER_SIDE = 16384;
+
+/** Reads part of a stored object, so large files never sit in Worker memory. */
+export type RangeReader = (offset: number, length: number) => Promise<Uint8Array>;
+
+const ascii = (bytes: Uint8Array, start: number, end: number) => String.fromCharCode(...bytes.subarray(start, end));
+const viewOf = (bytes: Uint8Array) => new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+
+function fail(message: string): never {
+  throw new HttpError(422, message);
 }
 
-const PNG_MAGIC = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];
-const MAX_UPLOAD_BYTES = 100 * 1024 * 1024; // 100 MiB FrilAdd per-file ceiling
-
-export async function sha256Hex(bytes: Uint8Array): Promise<string> {
-  const copy = new Uint8Array(bytes.byteLength);
-  copy.set(bytes);
-  const digest = await crypto.subtle.digest("SHA-256", copy);
-  return Array.from(new Uint8Array(digest))
-    .map((b) => b.toString(16).padStart(2, "0"))
-    .join("");
-}
-
-export function isPngBytes(bytes: Uint8Array): boolean {
-  if (bytes.length < 24) return false;
-  return PNG_MAGIC.every((val, idx) => bytes[idx] === val);
-}
-
-export function inspectPngIhdr(bytes: Uint8Array): { width: number; height: number; hasAlpha: boolean } {
-  if (!isPngBytes(bytes)) {
-    throw new Error("Invalid PNG magic header");
+function dimensions(width: number, height: number): { width: number; height: number } {
+  if (!(width > 0 && height > 0 && width <= MAX_PIXELS_PER_SIDE && height <= MAX_PIXELS_PER_SIDE)) {
+    fail(`Unsupported image dimensions: ${width} × ${height}`);
   }
-  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
-  const ihdrLen = view.getUint32(8, false);
-  const chunkType = String.fromCharCode(bytes[12], bytes[13], bytes[14], bytes[15]);
-  if (chunkType !== "IHDR" || ihdrLen < 13) {
-    throw new Error("Missing PNG IHDR chunk");
+  return { width, height };
+}
+
+async function inspectPng(read: RangeReader, size: number): Promise<FileDetails> {
+  const head = await read(0, 64 * 1024);
+  const tail = await read(Math.max(0, size - 12), 12);
+  if (size < 45 || ascii(head, 1, 4) !== "PNG" || head[0] !== 0x89 || ascii(head, 12, 16) !== "IHDR" || ascii(tail, 4, 8) !== "IEND") {
+    fail("This is not a complete PNG file");
   }
-  const width = view.getUint32(16, false);
-  const height = view.getUint32(20, false);
-  const colorType = bytes[25];
-  if (width === 0 || height === 0 || width > 16384 || height > 16384) {
-    throw new Error(`Unsupported PNG dimensions: ${width}x${height}`);
+  const view = viewOf(head);
+  let hasAlpha = head[25] === 4 || head[25] === 6;
+  for (let offset = 8; !hasAlpha && offset + 8 <= head.length; offset += 12 + view.getUint32(offset)) {
+    const chunk = ascii(head, offset + 4, offset + 8);
+    if (chunk === "tRNS") hasAlpha = true;
+    if (chunk === "IDAT") break;
+  }
+  return { ...dimensions(view.getUint32(16), view.getUint32(20)), hasAlpha };
+}
+
+async function inspectJpeg(read: RangeReader, size: number): Promise<FileDetails> {
+  const head = await read(0, 512 * 1024);
+  const tail = await read(Math.max(0, size - 2), 2);
+  if (head[0] !== 0xff || head[1] !== 0xd8 || tail[0] !== 0xff || tail[1] !== 0xd9) fail("This is not a complete JPEG file");
+  const view = viewOf(head);
+  for (let offset = 2; offset + 9 < head.length && head[offset] === 0xff; ) {
+    const marker = head[offset + 1];
+    if (marker >= 0xc0 && marker <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(marker)) {
+      return { ...dimensions(view.getUint16(offset + 7), view.getUint16(offset + 5)), hasAlpha: false };
+    }
+    offset += 2 + view.getUint16(offset + 2);
+  }
+  return fail("Could not read the JPEG dimensions");
+}
+
+async function inspectWebp(read: RangeReader, size: number): Promise<FileDetails> {
+  const head = await read(0, 64);
+  if (head.length < 30 || ascii(head, 0, 4) !== "RIFF" || ascii(head, 8, 12) !== "WEBP" || viewOf(head).getUint32(4, true) + 8 !== size) {
+    fail("This is not a complete WebP file");
+  }
+  const view = viewOf(head);
+  const uint24 = (offset: number) => view.getUint16(offset, true) | (head[offset + 2] << 16);
+  switch (ascii(head, 12, 16)) {
+    case "VP8X":
+      return { ...dimensions(uint24(24) + 1, uint24(27) + 1), hasAlpha: (head[20] & 0x10) !== 0 };
+    case "VP8L": {
+      const bits = view.getUint32(21, true);
+      return { ...dimensions((bits & 0x3fff) + 1, ((bits >>> 14) & 0x3fff) + 1), hasAlpha: ((bits >>> 28) & 1) === 1 };
+    }
+    case "VP8 ":
+      return { ...dimensions(view.getUint16(26, true) & 0x3fff, view.getUint16(28, true) & 0x3fff), hasAlpha: false };
+    default:
+      return fail("Unsupported WebP variant");
+  }
+}
+
+/** Conservative allowlist-style check: static artwork only, nothing active or external. */
+export function inspectSvg(text: string): FileDetails {
+  const source = text.replace(/<!--[\s\S]*?-->/g, "");
+  if (!/^\uFEFF?\s*(?:<\?xml[^>]*\?>\s*)?<svg[\s>]/.test(source) || !/<\/svg>\s*$/.test(source)) fail("This is not an SVG file");
+  const banned: [RegExp, string][] = [
+    [/<!(?:DOCTYPE|ENTITY)/i, "document type declarations"],
+    [/<\?(?!xml\s)/i, "processing instructions"],
+    [/<\s*(?:[\w-]+:)?(?:script|foreignObject|iframe|embed|object|audio|video|handler|set|animate\w*)\b/i, "active content"],
+    [/[\s"'/]on[a-z]+\s*=/i, "event handlers"],
+    [/(?:javascript|vbscript)\s*:/i, "script links"],
+    [/@import|url\(\s*["']?\s*(?!#)/i, "external styles"],
+    [/\b(?:href|src)\s*=\s*(?!["'])/i, "unquoted references"],
+    [/\b(?:href|src)\s*=\s*["']\s*(?!#|data:image\/(?:png|jpeg|webp);)/i, "external references"],
+    [/&(?!(?:amp|lt|gt|quot|apos|#\d+|#x[\da-f]+);)/i, "custom entities"],
+    [/\b(?:href|src|style)\s*=\s*["'][^"']*&#/i, "encoded references"],
+  ];
+  for (const [pattern, label] of banned) if (pattern.test(source)) fail(`SVG files cannot contain ${label}`);
+  const root = /<svg[^>]*>/.exec(source)?.[0] ?? "";
+  const box = /\bviewBox\s*=\s*["']\s*[-\d.]+[\s,]+[-\d.]+[\s,]+([\d.]+)[\s,]+([\d.]+)/.exec(root);
+  const attribute = (name: string) => Number(new RegExp(`\\s${name}\\s*=\\s*["']([\\d.]+)(?:px)?["']`).exec(root)?.[1]);
+  const width = attribute("width") || Number(box?.[1]);
+  const height = attribute("height") || Number(box?.[2]);
+  if (!width || !height) fail("Add a viewBox or a width and height to the SVG");
+  return { ...dimensions(width, height), hasAlpha: true };
+}
+
+interface Gltf {
+  asset?: { version?: string };
+  buffers?: { uri?: string }[];
+  images?: { uri?: string }[];
+  meshes?: { primitives?: { indices?: number; mode?: number; attributes?: Record<string, number> }[] }[];
+  accessors?: { count?: number }[];
+  materials?: unknown[];
+  animations?: unknown[];
+}
+
+async function inspectGlb(read: RangeReader, size: number): Promise<FileDetails> {
+  const head = await read(0, 20);
+  if (head.length < 20 || ascii(head, 0, 4) !== "glTF" || ascii(head, 16, 20) !== "JSON") fail("This is not a GLB file");
+  const view = viewOf(head);
+  const length = view.getUint32(12, true);
+  if (view.getUint32(4, true) !== 2 || view.getUint32(8, true) !== size || length === 0 || length > size - 20) {
+    fail("The GLB file is damaged or incomplete");
+  }
+  if (length > MAX_GLTF_JSON_BYTES) fail("The GLB scene description is too large");
+  let gltf: Gltf;
+  try {
+    gltf = JSON.parse(new TextDecoder("utf-8", { fatal: true, ignoreBOM: false }).decode(await read(20, length))) as Gltf;
+  } catch {
+    return fail("The GLB scene description is not valid JSON");
+  }
+  if (gltf.asset?.version !== "2.0") fail("Only glTF 2.0 models are supported");
+  const primitives = (gltf.meshes ?? []).flatMap((mesh) => mesh.primitives ?? []);
+  if (primitives.length === 0) fail("The GLB file has no meshes");
+  let triangles = 0;
+  for (const primitive of primitives) {
+    const accessor = gltf.accessors?.[primitive.indices ?? primitive.attributes?.POSITION ?? -1];
+    if (typeof accessor?.count !== "number") fail("The GLB geometry is damaged");
+    if ((primitive.mode ?? 4) === 4) triangles += Math.floor(accessor.count / 3);
   }
   return {
-    width,
-    height,
-    hasAlpha: colorType === 4 || colorType === 6,
+    meshes: gltf.meshes?.length ?? 0,
+    triangles,
+    materials: gltf.materials?.length ?? 0,
+    animations: gltf.animations?.length ?? 0,
+    requires: [...(gltf.buffers ?? []), ...(gltf.images ?? [])]
+      .map((resource) => resource.uri)
+      .filter((uri): uri is string => typeof uri === "string" && !uri.startsWith("data:")),
   };
 }
 
-export function inspectGlbContainer(bytes: Uint8Array): void {
-  if (bytes.length < 20) {
-    throw new Error("GLB file too small");
+/** Check real bytes against the claimed file type and return measured facts. */
+export async function inspectFile(path: string, size: number, read: RangeReader): Promise<FileDetails> {
+  switch (extension(path)) {
+    case ".png":
+      return inspectPng(read, size);
+    case ".jpg":
+    case ".jpeg":
+      return inspectJpeg(read, size);
+    case ".webp":
+      return inspectWebp(read, size);
+    case ".glb":
+      return inspectGlb(read, size);
+    case ".svg":
+      if (size > MAX_SVG_BYTES) fail("SVG files can be up to 1 MB");
+      return inspectSvg(new TextDecoder().decode(await read(0, size)));
+    default:
+      if (isImagePath(path)) fail("Unsupported image format");
+      return {};
   }
-  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
-  const magic = String.fromCharCode(bytes[0], bytes[1], bytes[2], bytes[3]);
-  const version = view.getUint32(4, true);
-  const totalLength = view.getUint32(8, true);
-  const jsonChunkLen = view.getUint32(12, true);
-  const jsonChunkType = String.fromCharCode(bytes[16], bytes[17], bytes[18], bytes[19]);
-  if (magic !== "glTF" || version !== 2 || totalLength !== bytes.length || jsonChunkType !== "JSON" || jsonChunkLen === 0 || jsonChunkLen > totalLength - 20) {
-    throw new Error("Invalid GLB v2 container header");
-  }
-}
-
-export function isJpegBytes(bytes: Uint8Array): boolean {
-  return bytes.length >= 3 && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff;
-}
-
-export function isWebpBytes(bytes: Uint8Array): boolean {
-  if (bytes.length < 12) return false;
-  const riff = String.fromCharCode(bytes[0], bytes[1], bytes[2], bytes[3]);
-  const webp = String.fromCharCode(bytes[8], bytes[9], bytes[10], bytes[11]);
-  return riff === "RIFF" && webp === "WEBP";
-}
-
-export async function inspectUploadedBinary(
-  path: string,
-  bytes: Uint8Array,
-  role: "runtime" | "preview" | "creation_resource" | "source"
-): Promise<BinaryInspection> {
-  if (!isPortablePath(path)) {
-    throw new Error(`Nonportable path: ${path}`);
-  }
-  if (bytes.length === 0 || bytes.length > MAX_UPLOAD_BYTES) {
-    throw new Error(`File size out of bounds (1..${MAX_UPLOAD_BYTES} bytes)`);
-  }
-
-  const lower = path.toLowerCase();
-  const sha256 = await sha256Hex(bytes);
-
-  if (lower.endsWith(".png")) {
-    const ihdr = inspectPngIhdr(bytes);
-    return {
-      detectedFormat: "png",
-      mimeType: "image/png",
-      sizeBytes: bytes.length,
-      sha256,
-      width: ihdr.width,
-      height: ihdr.height,
-      hasAlpha: ihdr.hasAlpha,
-    };
-  }
-
-  if (lower.endsWith(".glb")) {
-    inspectGlbContainer(bytes);
-    return {
-      detectedFormat: "glb",
-      mimeType: "model/gltf-binary",
-      sizeBytes: bytes.length,
-      sha256,
-      width: null,
-      height: null,
-      hasAlpha: null,
-    };
-  }
-
-  if (lower.endsWith(".webp")) {
-    if (!isWebpBytes(bytes)) {
-      throw new Error("File claims .webp extension without WEBP RIFF header");
-    }
-    return {
-      detectedFormat: "webp",
-      mimeType: "image/webp",
-      sizeBytes: bytes.length,
-      sha256,
-      width: null,
-      height: null,
-      hasAlpha: null,
-    };
-  }
-
-  if (lower.endsWith(".jpg") || lower.endsWith(".jpeg")) {
-    if (!isJpegBytes(bytes)) {
-      throw new Error("File claims JPEG extension without JPEG header");
-    }
-    if (role === "runtime") {
-      throw new Error("Pilot runtime upload enforces verified PNG or GLB deliverables");
-    }
-    return {
-      detectedFormat: "jpeg",
-      mimeType: "image/jpeg",
-      sizeBytes: bytes.length,
-      sha256,
-      width: null,
-      height: null,
-      hasAlpha: null,
-    };
-  }
-
-  if (role === "runtime" && !lower.endsWith(".json")) {
-    throw new Error(`Unsupported runtime file extension: ${path}`);
-  }
-
-  // Creation resources and source files (.py, .mjs, .md, .svg, .json, .blend)
-  return {
-    detectedFormat: lower.endsWith(".py") || lower.endsWith(".mjs") || lower.endsWith(".md") || lower.endsWith(".json") || lower.endsWith(".svg") ? "text" : "binary",
-    mimeType: inferMimeType(path),
-    sizeBytes: bytes.length,
-    sha256,
-    width: null,
-    height: null,
-    hasAlpha: null,
-  };
 }

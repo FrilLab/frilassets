@@ -24,5 +24,10 @@ export default tseslint.config(
       ...reactHooks.configs.recommended.rules,
       "react-refresh/only-export-components": ["warn", { allowConstantExport: true }],
     },
+  },
+  {
+    extends: [js.configs.recommended],
+    files: ["scripts/**/*.mjs"],
+    languageOptions: { ecmaVersion: 2024, globals: { ...globals.node, WebSocket: "readonly" } },
   }
 );

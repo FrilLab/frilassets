@@ -4,15 +4,16 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "dev:worker": "wrangler dev",
+    "dev": "npm run build && wrangler dev --config wrangler.jsonc",
+    "dev:token": "node scripts/dev-token.mjs",
     "build": "vite build",
-    "preview": "wrangler dev --remote=false",
     "typecheck": "tsc -b --noEmit",
     "lint": "eslint .",
     "test": "vitest run",
-    "db:migrate:local": "wrangler d1 migrations apply frilassets-db --local",
-    "seed:local": "node scripts/seed-local.mjs"
+    "db:migrate:local": "wrangler d1 migrations apply DB --local --config wrangler.jsonc",
+    "import": "node scripts/import-packages.mjs",
+    "backup": "node scripts/backup.mjs",
+    "test:e2e": "node scripts/e2e.mjs"
   },
   "dependencies": {
     "@radix-ui/react-slot": "^1.2.3",

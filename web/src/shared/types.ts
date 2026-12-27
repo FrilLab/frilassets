@@ -1,104 +1,109 @@
-import type { AssetStatus, AssetType, CreationMethod, FileRole } from "./taxonomy";
+import type { Manifest } from "./manifest";
+import type { AssetType, FacetKey, FileRole } from "./taxonomy";
 
-export interface AssetFileRecord {
-  id: string;
-  assetId: string;
-  version: string;
-  role: FileRole;
+/** Facts read from the stored bytes, never from the client. */
+export interface FileDetails {
+  width?: number;
+  height?: number;
+  hasAlpha?: boolean;
+  meshes?: number;
+  triangles?: number;
+  materials?: number;
+  animations?: number;
+  /** External files a GLB needs at runtime. */
+  requires?: string[];
+}
+
+export interface AssetFile {
   path: string;
-  mimeType: string;
-  sizeBytes: number;
+  role: FileRole | "manifest";
+  isPublic: boolean;
+  size: number;
   sha256: string;
-  width: number | null;
-  height: number | null;
-  hasAlpha: boolean | null;
-  isPublicDownload: boolean;
-  downloadUrl: string;
-}
-
-export interface GenerationMetadata {
-  tool?: string | null;
-  model?: string | null;
-  prompt?: string | null;
-  editingSteps?: string[];
-  notes?: string | null;
-}
-
-export interface CreationResourcesMetadata {
-  publicPrompt?: boolean;
-  publicFiles?: string[];
-  instructions?: string | null;
-  reviewed?: boolean;
-}
-
-export interface ValidationState {
-  visualReview?: boolean;
-  technicalReview?: boolean;
-  glbLoad?: boolean;
-  rightsReview?: boolean;
-  notes?: string[];
-  [key: string]: unknown;
+  mime: string;
+  details: FileDetails;
+  url: string;
 }
 
 export interface AssetSummary {
   id: string;
-  slug: string;
   type: AssetType;
   category: string;
   name: string;
   description: string;
   version: string;
-  status: AssetStatus;
-  isPublic: boolean;
-  assetLicense: string | null;
-  codeLicense: string | null;
-  creationMethods: CreationMethod[];
-  hasCreationResources: boolean;
-  hasPublicPrompt: boolean;
-  tags: string[];
-  themes: string[];
-  useCases: string[];
-  capabilities: string[];
-  collections: string[];
-  previewUrl: string | null;
-  primaryFormat: string | null;
-  primarySizeBytes: number | null;
-  dimensionsLabel: string | null;
-  updatedAt: string;
+  license: string;
+  format: string;
+  size: number;
+  hasAlpha: boolean;
+  previewUrl: string;
 }
 
-export interface AssetDetail extends AssetSummary {
-  generation: GenerationMetadata | null;
-  creationResources: CreationResourcesMetadata | null;
-  specifications: Record<string, unknown>;
-  provenance: Record<string, unknown>[];
-  sourcing: Record<string, unknown> | null;
-  validation: ValidationState;
-  runtimeFiles: AssetFileRecord[];
-  creationResourceFiles: AssetFileRecord[];
-  sourceFiles: AssetFileRecord[];
+export interface VersionInfo {
+  version: string;
+  status: "released" | "retired" | "revoked";
+  publishedAt: string;
 }
 
-export interface CatalogResponse {
-  mode: "public-released" | "local-dev-preview" | "admin";
+export interface AssetDetail extends AssetSummary, Record<FacetKey, string[]> {
+  status: "draft" | VersionInfo["status"];
+  licenseNoticeUrl: string | null;
+  collections: { id: string; name: string }[];
+  manifest: Manifest;
+  files: AssetFile[];
+  versions: VersionInfo[];
+  /** Relative URL of the immutable registry snapshot that contains this version. */
+  registryPath: string | null;
+}
+
+export interface CatalogPage {
   assets: AssetSummary[];
   total: number;
   page: number;
   pageSize: number;
-  facets: {
-    types: string[];
-    categories: string[];
-    creationMethods: string[];
-    tags: string[];
-  };
+  types: { value: AssetType; count: number }[];
+  collections: { id: string; name: string }[];
 }
 
 export interface StorageStats {
-  totalBytes: number;
   privateBytes: number;
   publicBytes: number;
-  maxStorageBytes: number;
-  utilizationFraction: number;
-  objectCount: number;
-  uploadsBlocked: boolean;
+  maxBytes: number;
+  objects: number;
+}
+
+export interface AdminAssetSummary {
+  id: string;
+  name: string;
+  type: AssetType;
+  version: string;
+  status: AssetDetail["status"];
+  publishedVersion: string | null;
+  updatedAt: string;
+}
+
+export interface AdminVersion extends VersionInfo {
+  reviewer: string;
+  note: string;
+  reason: string | null;
+}
+
+export interface AdminAsset {
+  revision: number;
+  /** Reasons the current draft cannot be published yet. */
+  blockers: string[];
+  /** Private preview of the page visitors would see. */
+  preview: AssetDetail;
+  /** The full working manifest, including fields that are never published. */
+  manifest: Manifest;
+  /** Every file of the working version, private ones included. */
+  files: AssetFile[];
+  versions: AdminVersion[];
+  events: { actor: string; action: string; details: Record<string, unknown>; at: string }[];
+}
+
+export interface Session {
+  email: string;
+  environment: string;
+  storage: StorageStats;
 }

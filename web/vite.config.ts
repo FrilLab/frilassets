@@ -20,6 +20,8 @@ export default defineConfig(({ mode }) => ({
   },
   build: {
     outDir: "dist",
+    // "/assets/" belongs to the public asset pages.
+    assetsDir: "static",
     emptyOutDir: true,
   },
 }));

@@ -1,538 +1,203 @@
-import { isValidAssetId } from "../shared/taxonomy";
-import type {
-  AssetDetail,
-  AssetFileRecord,
-  AssetSummary,
-  CatalogResponse,
-  CreationResourcesMetadata,
-  GenerationMetadata,
-  ValidationState,
-} from "../shared/types";
+import { type Manifest } from "../shared/manifest";
+import { FACETS, extension, isImagePath, type AssetType, type FacetKey } from "../shared/taxonomy";
+import type { AssetDetail, AssetFile, AssetSummary, CatalogPage, FileDetails, VersionInfo } from "../shared/types";
 import type { Env } from "./env";
+import { HttpError } from "./http";
+import type { BucketName } from "./storage";
 
-export interface AssetRow {
-  id: string;
-  slug: string;
-  type: string;
-  category: string;
-  name: string;
-  description: string;
-  current_version: string;
-  status: string;
-  is_public: number;
-  asset_license: string | null;
-  code_license: string | null;
-  ai_assisted: number;
-  creation_methods_json: string;
-  generation_json: string | null;
-  creation_resources_json: string | null;
-  specifications_json: string;
-  provenance_json: string;
-  sourcing_json: string | null;
-  validation_json: string;
-  preview_file_id: string | null;
-  created_at: string;
-  updated_at: string;
-}
-
-export interface AssetFileRow {
-  id: string;
+export interface FileRow {
   asset_id: string;
   version: string;
-  role: string;
   path: string;
-  r2_bucket: string;
-  r2_key: string;
-  mime_type: string;
-  size_bytes: number;
+  role: AssetFile["role"];
+  is_public: number;
+  bucket: BucketName;
   sha256: string;
-  width: number | null;
-  height: number | null;
-  has_alpha: number | null;
-  is_public_download: number;
-  created_at: string;
+  size: number;
+  mime: string;
+  details_json: string;
 }
 
-interface TagRow {
-  asset_id: string;
-  tag: string;
-  facet: string;
-}
+export const PUBLIC_FILES = "/files/";
 
-interface CollectionRow {
-  asset_id: string;
-  collection_id: string;
-}
+export const fileRecord = (file: FileRow, urlPrefix: string): AssetFile => ({
+  path: file.path,
+  role: file.role,
+  isPublic: file.is_public === 1,
+  size: file.size,
+  sha256: file.sha256,
+  mime: file.mime,
+  details: JSON.parse(file.details_json) as FileDetails,
+  url: `${urlPrefix}${file.asset_id}/${encodeURIComponent(file.version)}/${file.path}`,
+});
 
-function safeJsonParse<T>(raw: string | null, fallback: T): T {
-  if (!raw) return fallback;
-  try {
-    return JSON.parse(raw) as T;
-  } catch {
-    return fallback;
-  }
-}
-
-function dedupeLogicalFiles(files: AssetFileRow[]): AssetFileRow[] {
-  const byKey = new Map<string, AssetFileRow>();
-  for (const file of files) {
-    const key = `${file.version}:${file.role}:${file.path}`;
-    const existing = byKey.get(key);
-    if (!existing) {
-      byKey.set(key, file);
-      continue;
-    }
-    // Prefer active public copy for downloads, otherwise prefer private staging copy.
-    const preferIncoming =
-      (file.r2_bucket === "public" && file.is_public_download === 1) ||
-      (file.r2_bucket === "private" && !(existing.r2_bucket === "public" && existing.is_public_download === 1));
-    if (preferIncoming) {
-      byKey.set(key, file);
-    }
-  }
-  return Array.from(byKey.values());
-}
-
-export function buildFileDownloadUrl(
-  file: Pick<AssetFileRow, "id" | "r2_bucket" | "asset_id" | "version" | "path">,
-  mode: "public" | "dev-preview" | "admin"
-): string {
-  if (file.r2_bucket === "public" && mode === "public") {
-    return `/api/files/public/${encodeURIComponent(file.id)}`;
-  }
-  if (mode === "dev-preview") {
-    return `/api/dev-preview/files/${encodeURIComponent(file.id)}`;
-  }
-  return `/api/files/private/${encodeURIComponent(file.id)}`;
-}
-
-function mapFileRecord(file: AssetFileRow, mode: "public" | "dev-preview" | "admin"): AssetFileRecord {
+function summarize(manifest: Manifest, files: AssetFile[]): AssetSummary {
+  const runtime = files.filter((file) => file.role === "runtime");
+  const primary = runtime.find((file) => file.path.endsWith(".glb") || isImagePath(file.path)) ?? runtime[0];
+  const preview = files.find((file) => file.role === "preview") ?? runtime.find((file) => isImagePath(file.path));
   return {
-    id: file.id,
-    assetId: file.asset_id,
-    version: file.version,
-    role: file.role as AssetFileRecord["role"],
-    path: file.path,
-    mimeType: file.mime_type,
-    sizeBytes: file.size_bytes,
-    sha256: file.sha256,
-    width: file.width,
-    height: file.height,
-    hasAlpha: file.has_alpha === null ? null : file.has_alpha === 1,
-    isPublicDownload: file.is_public_download === 1,
-    downloadUrl: buildFileDownloadUrl(file, mode),
+    id: manifest.id,
+    type: manifest.type,
+    category: manifest.category,
+    name: manifest.name,
+    description: manifest.description,
+    version: manifest.version,
+    license: manifest.assetLicense ?? "",
+    format: primary ? extension(primary.path).slice(1).toUpperCase() : "",
+    size: runtime.reduce((total, file) => total + file.size, 0),
+    hasAlpha: preview?.details.hasAlpha === true,
+    previewUrl: preview?.url ?? "",
   };
 }
 
-function formatDimensionsLabel(
-  files: AssetFileRow[],
-  specs: Record<string, unknown>
-): string | null {
-  const withDims = files.find((f) => f.width && f.height);
-  if (withDims && withDims.width && withDims.height) {
-    return `${withDims.width} × ${withDims.height} px`;
-  }
-  const w = typeof specs.width === "number" ? specs.width : null;
-  const h = typeof specs.height === "number" ? specs.height : null;
-  if (w && h) {
-    return `${w} × ${h} px`;
-  }
-  const tris = typeof specs.triangleCount === "number" ? specs.triangleCount : null;
-  if (tris) {
-    return `${tris.toLocaleString("en-US")} tris`;
-  }
-  return null;
-}
-
-function inferPrimaryFormat(files: AssetFileRow[], specs: Record<string, unknown>): string | null {
-  const runtime = files.find((f) => f.role === "runtime");
-  if (runtime) {
-    const ext = runtime.path.split(".").pop()?.toUpperCase();
-    return ext ?? runtime.mime_type;
-  }
-  return typeof specs.format === "string" ? specs.format : null;
-}
-
-export async function queryCatalog(
-  env: Env,
-  params: URLSearchParams,
-  mode: "public-released" | "local-dev-preview" | "admin"
-): Promise<CatalogResponse> {
-  const includeDrafts = mode !== "public-released";
-  const q = (params.get("q") ?? "").trim().toLowerCase();
-  const typeFilter = (params.get("type") ?? "").trim().toLowerCase();
-  const categoryFilter = (params.get("category") ?? "").trim().toLowerCase();
-  const methodFilter = (params.get("creationMethod") ?? "").trim().toLowerCase();
-  const hasResourcesFilter = params.get("hasResources");
-  const tagFilter = (params.get("tag") ?? "").trim().toLowerCase();
-  const collectionFilter = (params.get("collection") ?? "").trim().toLowerCase();
-  const page = Math.max(1, Number.parseInt(params.get("page") ?? "1", 10) || 1);
-  const pageSize = Math.min(48, Math.max(1, Number.parseInt(params.get("pageSize") ?? "24", 10) || 24));
-
-  const whereClause = includeDrafts ? "1=1" : "status = 'released' AND is_public = 1";
-  const rowsResult = await env.DB.prepare(
-    `SELECT * FROM assets WHERE ${whereClause} ORDER BY id ASC`
-  ).all<AssetRow>();
-  const rows = rowsResult.results ?? [];
-
-  const fileWhere = includeDrafts ? "1=1" : "r2_bucket = 'public' AND is_public_download = 1";
-  const [filesRes, tagsRes, colsRes] = await Promise.all([
-    env.DB.prepare(`SELECT * FROM asset_files WHERE ${fileWhere} ORDER BY path ASC`).all<AssetFileRow>(),
-    env.DB.prepare("SELECT asset_id, tag, facet FROM asset_tags ORDER BY tag ASC").all<TagRow>(),
-    env.DB.prepare("SELECT asset_id, collection_id FROM collection_assets ORDER BY collection_id ASC").all<CollectionRow>(),
-  ]);
-
-  const filesByAsset = new Map<string, AssetFileRow[]>();
-  for (const file of filesRes.results ?? []) {
-    const list = filesByAsset.get(file.asset_id) ?? [];
-    list.push(file);
-    filesByAsset.set(file.asset_id, list);
-  }
-
-  const tagsByAsset = new Map<string, { tags: string[]; themes: string[]; useCases: string[]; capabilities: string[] }>();
-  for (const row of tagsRes.results ?? []) {
-    const entry = tagsByAsset.get(row.asset_id) ?? { tags: [], themes: [], useCases: [], capabilities: [] };
-    if (row.facet === "tag") entry.tags.push(row.tag);
-    else if (row.facet === "theme") entry.themes.push(row.tag);
-    else if (row.facet === "use_case") entry.useCases.push(row.tag);
-    else if (row.facet === "capability") entry.capabilities.push(row.tag);
-    tagsByAsset.set(row.asset_id, entry);
-  }
-
-  const colsByAsset = new Map<string, string[]>();
-  for (const row of colsRes.results ?? []) {
-    const list = colsByAsset.get(row.asset_id) ?? [];
-    list.push(row.collection_id);
-    colsByAsset.set(row.asset_id, list);
-  }
-
-  const fileUrlMode = mode === "public-released" ? "public" : mode === "local-dev-preview" ? "dev-preview" : "admin";
-
-  const summaries: AssetSummary[] = rows.map((row) => {
-    const versionFiles = (filesByAsset.get(row.id) ?? []).filter((f) => f.version === row.current_version);
-    const files = includeDrafts ? dedupeLogicalFiles(versionFiles) : versionFiles;
-    const facetTags = tagsByAsset.get(row.id) ?? { tags: [], themes: [], useCases: [], capabilities: [] };
-    const creationMethods = safeJsonParse<AssetSummary["creationMethods"]>(row.creation_methods_json, []);
-    const generation = safeJsonParse<GenerationMetadata | null>(row.generation_json, null);
-    const creationResources = safeJsonParse<CreationResourcesMetadata | null>(row.creation_resources_json, null);
-    const specs = safeJsonParse<Record<string, unknown>>(row.specifications_json, {});
-
-    const resourceFiles = files.filter((f) => f.role === "creation_resource" && (includeDrafts || f.is_public_download === 1));
-    const publicPromptAllowed = Boolean(
-      generation?.prompt &&
-        (includeDrafts
-          ? creationResources?.publicPrompt !== false
-          : creationResources?.reviewed === true && creationResources?.publicPrompt === true)
-    );
-    const hasCreationResources =
-      resourceFiles.length > 0 ||
-      publicPromptAllowed ||
-      Boolean(creationResources?.instructions && (includeDrafts || creationResources?.reviewed === true));
-
-    const previewFile =
-      files.find((f) => f.id === row.preview_file_id) ??
-      files.find((f) => f.role === "preview") ??
-      files.find((f) => f.role === "runtime" && /\.(png|webp|jpg|jpeg|svg)$/i.test(f.path));
-
-    const runtimePrimary = files.find((f) => f.role === "runtime");
-
-    return {
-      id: row.id,
-      slug: row.slug,
-      type: row.type as AssetSummary["type"],
-      category: row.category,
-      name: row.name,
-      description: row.description,
-      version: row.current_version,
-      status: row.status as AssetSummary["status"],
-      isPublic: row.is_public === 1,
-      assetLicense: row.asset_license,
-      codeLicense: row.code_license,
-      creationMethods,
-      hasCreationResources,
-      hasPublicPrompt: publicPromptAllowed,
-      tags: facetTags.tags,
-      themes: facetTags.themes,
-      useCases: facetTags.useCases,
-      capabilities: facetTags.capabilities,
-      collections: colsByAsset.get(row.id) ?? [],
-      previewUrl: previewFile ? buildFileDownloadUrl(previewFile, fileUrlMode) : null,
-      primaryFormat: inferPrimaryFormat(files, specs),
-      primarySizeBytes: runtimePrimary?.size_bytes ?? null,
-      dimensionsLabel: formatDimensionsLabel(files, specs),
-      updatedAt: row.updated_at,
-    };
-  });
-
-  const facetTypes = Array.from(new Set(summaries.map((a) => a.type))).sort();
-  const facetCategories = Array.from(new Set(summaries.map((a) => a.category))).sort();
-  const facetMethods = Array.from(new Set(summaries.flatMap((a) => a.creationMethods))).sort();
-  const facetTags = Array.from(new Set(summaries.flatMap((a) => a.tags))).sort();
-
-  const filtered = summaries.filter((asset) => {
-    if (typeFilter && asset.type.toLowerCase() !== typeFilter) return false;
-    if (categoryFilter && asset.category.toLowerCase() !== categoryFilter) return false;
-    if (methodFilter && !asset.creationMethods.some((m) => m.toLowerCase() === methodFilter)) return false;
-    if (hasResourcesFilter === "true" && !asset.hasCreationResources) return false;
-    if (hasResourcesFilter === "false" && asset.hasCreationResources) return false;
-    if (tagFilter && !asset.tags.some((t) => t.toLowerCase() === tagFilter)) return false;
-    if (collectionFilter && !asset.collections.some((c) => c.toLowerCase() === collectionFilter)) return false;
-    if (q) {
-      const haystack = [
-        asset.id,
-        asset.name,
-        asset.description,
-        asset.type,
-        asset.category,
-        ...asset.tags,
-        ...asset.themes,
-        ...asset.useCases,
-        ...asset.creationMethods,
-      ]
-        .join(" ")
-        .toLowerCase();
-      if (!haystack.includes(q)) return false;
-    }
-    return true;
-  });
-
-  const start = (page - 1) * pageSize;
+/** The page a visitor sees. The admin preview uses the same function with private file URLs. */
+export function buildDetail(input: {
+  manifest: Manifest;
+  files: FileRow[];
+  status: AssetDetail["status"];
+  versions: VersionInfo[];
+  collections: AssetDetail["collections"];
+  registryId: string | null;
+  urlPrefix: string;
+}): AssetDetail {
+  const { manifest } = input;
+  const files = input.files.filter((file) => file.is_public === 1).map((file) => fileRecord(file, input.urlPrefix));
+  const facets = Object.fromEntries((Object.keys(FACETS) as FacetKey[]).map((key) => [key, (manifest[key] as string[] | undefined) ?? []]));
   return {
-    mode,
-    assets: filtered.slice(start, start + pageSize),
-    total: filtered.length,
+    ...summarize(manifest, files),
+    ...(facets as Record<FacetKey, string[]>),
+    status: input.status,
+    licenseNoticeUrl: files.find((file) => file.path === manifest.licenseNotice)?.url ?? null,
+    collections: input.collections,
+    manifest,
+    files,
+    versions: input.versions.map(({ version, status, publishedAt }) => ({ version, status, publishedAt })),
+    registryPath: input.registryId ? `/registry/${input.registryId}/registry.json` : null,
+  };
+}
+
+const words = (text: string) => text.normalize("NFKC").toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
+
+/** Rebuild the search rows of one asset from its published version, or remove them. */
+export function catalogStatements(
+  env: Env,
+  id: string,
+  release: { manifest: Manifest; files: FileRow[]; publishedAt: string } | null
+): D1PreparedStatement[] {
+  const remove = env.DB.prepare("DELETE FROM catalog WHERE asset_id = ?").bind(id);
+  if (!release) return [remove];
+  const { manifest } = release;
+  const summary = summarize(manifest, release.files.filter((file) => file.is_public === 1).map((file) => fileRecord(file, PUBLIC_FILES)));
+  const tags = Object.keys(FACETS).flatMap((key) => (manifest[key] as string[] | undefined) ?? []);
+  const text = [id, manifest.name, manifest.description, manifest.type, manifest.category, ...tags, ...(manifest.creationMethods ?? [])];
+  const rows = [
+    ...[...new Set(words(text.join(" ")))].slice(0, 200).map((value) => ({ kind: "word", value: value.slice(0, 64) })),
+    ...[...new Set(tags)].map((value) => ({ kind: "tag", value })),
+  ];
+  return [
+    remove,
+    env.DB.prepare("INSERT INTO catalog (asset_id, version, type, category, summary_json, published_at) VALUES (?, ?, ?, ?, ?, ?)").bind(
+      id, manifest.version, manifest.type, manifest.category, JSON.stringify(summary), release.publishedAt
+    ),
+    env.DB.prepare(
+      "INSERT OR IGNORE INTO catalog_terms (kind, value, asset_id) SELECT value ->> 'kind', value ->> 'value', ? FROM json_each(?)"
+    ).bind(id, JSON.stringify(rows)),
+  ];
+}
+
+const MAX_PAGE_SIZE = 48;
+
+export async function queryCatalog(env: Env, params: URLSearchParams): Promise<CatalogPage> {
+  const conditions: string[] = [];
+  const values: string[] = [];
+  const filter = (name: string, sql: string) => {
+    const value = params.get(name)?.trim().toLowerCase().slice(0, 64);
+    if (!value) return;
+    conditions.push(sql);
+    values.push(value);
+  };
+  filter("type", "c.type = ?");
+  filter("category", "c.category = ?");
+  filter("tag", "c.asset_id IN (SELECT asset_id FROM catalog_terms WHERE kind = 'tag' AND value = ?)");
+  filter("collection", "c.asset_id IN (SELECT asset_id FROM collection_assets WHERE collection_id = ?)");
+  // Every search word must match the start of an indexed word.
+  for (const word of [...new Set(words((params.get("q") ?? "").slice(0, 100)))].slice(0, 6)) {
+    conditions.push("c.asset_id IN (SELECT asset_id FROM catalog_terms WHERE kind = 'word' AND value >= ? AND value < ?)");
+    values.push(word, `${word}\u{10FFFF}`);
+  }
+  const where = conditions.length > 0 ? `WHERE ${conditions.join(" AND ")}` : "";
+  const integer = (name: string, fallback: number, max: number) => {
+    const value = Number(params.get(name));
+    return Number.isSafeInteger(value) && value > 0 ? Math.min(value, max) : fallback;
+  };
+  const page = integer("page", 1, 1000);
+  const pageSize = integer("pageSize", 24, MAX_PAGE_SIZE);
+  const [rows, count, types, collections] = await env.DB.batch([
+    env.DB.prepare(`SELECT c.summary_json FROM catalog c ${where} ORDER BY c.published_at DESC, c.asset_id LIMIT ? OFFSET ?`).bind(
+      ...values, pageSize, (page - 1) * pageSize
+    ),
+    env.DB.prepare(`SELECT COUNT(*) AS total FROM catalog c ${where}`).bind(...values),
+    env.DB.prepare("SELECT type AS value, COUNT(*) AS count FROM catalog GROUP BY type ORDER BY type"),
+    env.DB.prepare(
+      `SELECT id, name FROM collections c
+       WHERE EXISTS (SELECT 1 FROM collection_assets m JOIN catalog k ON k.asset_id = m.asset_id WHERE m.collection_id = c.id) ORDER BY name`
+    ),
+  ]);
+  return {
+    assets: (rows.results as { summary_json: string }[]).map((row) => JSON.parse(row.summary_json) as AssetSummary),
+    total: (count.results[0] as { total: number }).total,
     page,
     pageSize,
-    facets: {
-      types: facetTypes,
-      categories: facetCategories,
-      creationMethods: facetMethods,
-      tags: facetTags,
-    },
+    types: types.results as { value: AssetType; count: number }[],
+    collections: collections.results as AssetDetail["collections"],
   };
 }
 
-export async function getAssetDetailById(
-  env: Env,
-  assetId: string,
-  mode: "public-released" | "local-dev-preview" | "admin"
-): Promise<AssetDetail | null> {
-  if (!isValidAssetId(assetId)) {
-    return null;
-  }
-  const includeDrafts = mode !== "public-released";
-  const whereClause = includeDrafts ? "id = ?" : "id = ? AND status = 'released' AND is_public = 1";
-  const row = await env.DB.prepare(`SELECT * FROM assets WHERE ${whereClause}`).bind(assetId).first<AssetRow>();
-  if (!row) {
-    return null;
-  }
-
-  const fileWhere = includeDrafts
-    ? "asset_id = ? AND version = ?"
-    : "asset_id = ? AND version = ? AND r2_bucket = 'public' AND is_public_download = 1";
-  const [filesRes, tagsRes, colsRes] = await Promise.all([
-    env.DB.prepare(`SELECT * FROM asset_files WHERE ${fileWhere} ORDER BY role ASC, path ASC`)
-      .bind(row.id, row.current_version)
-      .all<AssetFileRow>(),
-    env.DB.prepare("SELECT asset_id, tag, facet FROM asset_tags WHERE asset_id = ? ORDER BY tag ASC")
-      .bind(row.id)
-      .all<TagRow>(),
-    env.DB.prepare("SELECT asset_id, collection_id FROM collection_assets WHERE asset_id = ? ORDER BY collection_id ASC")
-      .bind(row.id)
-      .all<CollectionRow>(),
+export async function publicDetail(env: Env, id: string, version?: string | null): Promise<AssetDetail | null> {
+  const [versions, collections, release, files] = await env.DB.batch([
+    env.DB.prepare(
+      "SELECT version, status, published_at AS publishedAt FROM asset_versions WHERE asset_id = ? AND status = 'released' ORDER BY published_at DESC"
+    ).bind(id),
+    env.DB.prepare(
+      "SELECT c.id, c.name FROM collections c JOIN collection_assets m ON m.collection_id = c.id WHERE m.asset_id = ? ORDER BY c.name"
+    ).bind(id),
+    env.DB.prepare(
+      `SELECT v.manifest_json, v.registry_id FROM asset_versions v JOIN catalog c ON c.asset_id = v.asset_id
+       WHERE v.asset_id = ?1 AND v.status = 'released' AND v.version = COALESCE(?2, c.version)`
+    ).bind(id, version || null),
+    env.DB.prepare(
+      `SELECT f.* FROM asset_files f JOIN catalog c ON c.asset_id = f.asset_id
+       WHERE f.asset_id = ?1 AND f.version = COALESCE(?2, c.version) AND f.is_public = 1 ORDER BY f.path`
+    ).bind(id, version || null),
   ]);
-
-  const rawFiles = filesRes.results ?? [];
-  const files = includeDrafts ? dedupeLogicalFiles(rawFiles) : rawFiles;
-  const tags: string[] = [];
-  const themes: string[] = [];
-  const useCases: string[] = [];
-  const capabilities: string[] = [];
-  for (const tagRow of tagsRes.results ?? []) {
-    if (tagRow.facet === "tag") tags.push(tagRow.tag);
-    else if (tagRow.facet === "theme") themes.push(tagRow.tag);
-    else if (tagRow.facet === "use_case") useCases.push(tagRow.tag);
-    else if (tagRow.facet === "capability") capabilities.push(tagRow.tag);
-  }
-
-  const creationMethods = safeJsonParse<AssetDetail["creationMethods"]>(row.creation_methods_json, []);
-  const rawGeneration = safeJsonParse<GenerationMetadata | null>(row.generation_json, null);
-  const rawCreationResources = safeJsonParse<CreationResourcesMetadata | null>(row.creation_resources_json, null);
-  const specs = safeJsonParse<Record<string, unknown>>(row.specifications_json, {});
-  const provenance = safeJsonParse<Record<string, unknown>[]>(row.provenance_json, []);
-  const sourcing = safeJsonParse<Record<string, unknown> | null>(row.sourcing_json, null);
-  const validation = safeJsonParse<ValidationState>(row.validation_json, {});
-
-  const fileUrlMode = mode === "public-released" ? "public" : mode === "local-dev-preview" ? "dev-preview" : "admin";
-
-  const runtimeFiles = files.filter((f) => f.role === "runtime").map((f) => mapFileRecord(f, fileUrlMode));
-  const creationResourceFiles = files
-    .filter((f) => f.role === "creation_resource" && (includeDrafts || f.is_public_download === 1))
-    .map((f) => mapFileRecord(f, fileUrlMode));
-  const sourceFiles = includeDrafts
-    ? files.filter((f) => f.role === "source").map((f) => mapFileRecord(f, fileUrlMode))
-    : [];
-
-  // Filter out unreviewed prompts/instructions from strict public routes.
-  const canExposePrompt = Boolean(
-    rawGeneration?.prompt &&
-      (includeDrafts
-        ? rawCreationResources?.publicPrompt !== false
-        : rawCreationResources?.reviewed === true && rawCreationResources?.publicPrompt === true)
-  );
-  const canExposeInstructions = Boolean(
-    rawCreationResources?.instructions && (includeDrafts || rawCreationResources?.reviewed === true)
-  );
-
-  const sanitizedGeneration: GenerationMetadata | null = rawGeneration
-    ? {
-        tool: rawGeneration.tool ?? null,
-        model: rawGeneration.model ?? null,
-        prompt: canExposePrompt ? rawGeneration.prompt ?? null : null,
-        editingSteps: canExposeInstructions || includeDrafts ? rawGeneration.editingSteps : undefined,
-        notes: includeDrafts || rawCreationResources?.reviewed === true ? rawGeneration.notes ?? null : null,
-      }
-    : null;
-
-  const sanitizedResources: CreationResourcesMetadata | null = rawCreationResources
-    ? {
-        publicPrompt: canExposePrompt,
-        publicFiles: creationResourceFiles.map((f) => f.path),
-        instructions: canExposeInstructions ? rawCreationResources.instructions ?? null : null,
-        reviewed: rawCreationResources.reviewed ?? false,
-      }
-    : null;
-
-  const hasCreationResources =
-    creationResourceFiles.length > 0 || canExposePrompt || canExposeInstructions;
-
-  const previewFile =
-    files.find((f) => f.id === row.preview_file_id) ??
-    files.find((f) => f.role === "preview") ??
-    files.find((f) => f.role === "runtime" && /\.(png|webp|jpg|jpeg|svg)$/i.test(f.path));
-
-  // Scrub private local paths from provenance on public routes.
-  const sanitizedProvenance = includeDrafts
-    ? provenance
-    : provenance.map((entry) => {
-        const clone = { ...entry };
-        delete clone.localArchivePath;
-        return clone;
-      });
-
-  return {
-    id: row.id,
-    slug: row.slug,
-    type: row.type as AssetDetail["type"],
-    category: row.category,
-    name: row.name,
-    description: row.description,
-    version: row.current_version,
-    status: row.status as AssetDetail["status"],
-    isPublic: row.is_public === 1,
-    assetLicense: row.asset_license,
-    codeLicense: row.code_license,
-    creationMethods,
-    hasCreationResources,
-    hasPublicPrompt: canExposePrompt,
-    tags,
-    themes,
-    useCases,
-    capabilities,
-    collections: (colsRes.results ?? []).map((c) => c.collection_id),
-    previewUrl: previewFile ? buildFileDownloadUrl(previewFile, fileUrlMode) : null,
-    primaryFormat: inferPrimaryFormat(files, specs),
-    primarySizeBytes: runtimeFiles[0]?.sizeBytes ?? null,
-    dimensionsLabel: formatDimensionsLabel(files, specs),
-    updatedAt: row.updated_at,
-    generation: sanitizedGeneration,
-    creationResources: sanitizedResources,
-    specifications: specs,
-    provenance: sanitizedProvenance,
-    sourcing: includeDrafts ? sourcing : null,
-    validation,
-    runtimeFiles,
-    creationResourceFiles,
-    sourceFiles,
-  };
+  const row = release.results[0] as { manifest_json: string; registry_id: string } | undefined;
+  if (!row) return null;
+  return buildDetail({
+    manifest: JSON.parse(row.manifest_json) as Manifest,
+    files: files.results as FileRow[],
+    status: "released",
+    versions: versions.results as VersionInfo[],
+    collections: collections.results as AssetDetail["collections"],
+    registryId: row.registry_id,
+    urlPrefix: PUBLIC_FILES,
+  });
 }
 
-export async function buildLiveRegistryV2(env: Env): Promise<Record<string, unknown>> {
-  const releasedAssets = await env.DB.prepare(
-    "SELECT * FROM assets WHERE status = 'released' AND is_public = 1 ORDER BY id ASC"
-  ).all<AssetRow>();
+/** Split `type/slug/version/path` from a file URL. */
+export function parseFilePath(path: string): { id: string; version: string; path: string } | null {
+  const [type, slug, version, ...rest] = path.split("/");
+  return type && slug && version && rest.length > 0 ? { id: `${type}/${slug}`, version, path: rest.join("/") } : null;
+}
 
-  const rows = releasedAssets.results ?? [];
-  if (rows.length > 1000) {
-    throw new Error("FrilAdd v2 registry exceeds 1,000 items limit");
-  }
-
-  const filesRes = await env.DB.prepare(
-    "SELECT * FROM asset_files WHERE r2_bucket = 'public' AND is_public_download = 1 AND role = 'runtime' ORDER BY path ASC"
-  ).all<AssetFileRow>();
-  const tagsRes = await env.DB.prepare(
-    "SELECT asset_id, tag, facet FROM asset_tags WHERE facet = 'tag' ORDER BY tag ASC"
-  ).all<TagRow>();
-
-  const filesByAsset = new Map<string, AssetFileRow[]>();
-  for (const f of filesRes.results ?? []) {
-    const list = filesByAsset.get(f.asset_id) ?? [];
-    list.push(f);
-    filesByAsset.set(f.asset_id, list);
-  }
-  const tagsByAsset = new Map<string, string[]>();
-  for (const t of tagsRes.results ?? []) {
-    const list = tagsByAsset.get(t.asset_id) ?? [];
-    list.push(t.tag);
-    tagsByAsset.set(t.asset_id, list);
-  }
-
-  const kindMap: Record<string, string> = {
-    model: "asset",
-    icon: "image",
-    sprite: "image",
-    material: "material",
-    texture: "texture",
-    image: "image",
-    effect: "other",
-    environment: "environment",
-    audio: "other",
-  };
-
-  const items = rows.map((asset) => {
-    const runtimeFiles = (filesByAsset.get(asset.id) ?? []).filter(
-      (f) => f.version === asset.current_version
-    );
-    const frilId = asset.id.replace("/", ".");
-    const tags = tagsByAsset.get(asset.id) ?? [];
-    return {
-      id: frilId,
-      version: asset.current_version,
-      kind: kindMap[asset.type] ?? "other",
-      description: asset.description,
-      ...(tags.length > 0 ? { tags } : {}),
-      license: {
-        id: asset.asset_license ?? "CC0-1.0",
-      },
-      files: runtimeFiles.map((f) => ({
-        sha256: f.sha256,
-        size: f.size_bytes,
-        source: `api/files/public/${encodeURIComponent(f.id)}`,
-        target: `public/frilassets/${asset.id}/${f.path}`,
-      })),
-    };
-  });
-
-  const payload = {
-    schemaVersion: 2,
-    id: "frilassets",
-    name: "frilassets",
-    items,
-  };
-
-  const encoded = new TextEncoder().encode(JSON.stringify(payload, null, 2));
-  if (encoded.byteLength > 1024 * 1024) {
-    throw new Error("FrilAdd v2 registry exceeds 1 MiB limit");
-  }
-  return payload;
+/** Published files stay available for exact restores, including retired versions but not revoked ones. */
+export async function publicFile(env: Env, target: { id: string; version: string; path: string }): Promise<FileRow> {
+  const row = await env.DB.prepare(
+    `SELECT f.*, v.status FROM asset_files f JOIN asset_versions v ON v.asset_id = f.asset_id AND v.version = f.version
+     WHERE f.asset_id = ? AND f.version = ? AND f.path = ? AND f.is_public = 1 AND f.bucket = 'public'`
+  )
+    .bind(target.id, target.version, target.path)
+    .first<FileRow & { status: VersionInfo["status"] }>();
+  if (!row) throw new HttpError(404, "File not found");
+  if (row.status === "revoked") throw new HttpError(410, "This version was withdrawn");
+  return row;
 }

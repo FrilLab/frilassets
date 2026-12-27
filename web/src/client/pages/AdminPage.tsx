@@ -1,564 +1,232 @@
-import { Lock, Plus, ShieldCheck, Upload } from "lucide-react";
-import { useCallback, useEffect, useState } from "react";
-import { formatBytes } from "@/client/lib/utils";
-import {
-  ASSET_TYPES,
-  CATEGORIES_BY_TYPE,
-  CREATION_METHODS,
-  type AssetType,
-  type CreationMethod,
-  type FileRole,
-} from "@/shared/taxonomy";
-import type { AssetDetail, AssetSummary, CatalogResponse, StorageStats } from "@/shared/types";
-import { Badge } from "../components/ui/badge";
+import { FolderUp, Plus } from "lucide-react";
+import { useCallback, useEffect, useState, type FormEvent } from "react";
+import { CATEGORIES_BY_TYPE, SUPPORTED_TYPES, type SupportedType } from "@/shared/taxonomy";
+import type { AdminAsset, AdminAssetSummary, Session } from "@/shared/types";
+import { AssetEditor } from "../components/AssetEditor";
+import { Field } from "../components/Field";
+import { Link } from "../components/Link";
 import { Button } from "../components/ui/button";
-import { Card, CardContent, CardHeader } from "../components/ui/card";
 import { Input } from "../components/ui/input";
 import { Select } from "../components/ui/select";
+import { importFolder, send } from "../lib/admin";
+import { api } from "../lib/api";
+import { navigate } from "../lib/router";
+import { formatBytes, label } from "../lib/utils";
 
-export function AdminPage() {
-  const [token, setToken] = useState(() => sessionStorage.getItem("frilassets_admin_jwt") ?? "");
-  const [session, setSession] = useState<{ email: string; environment: string } | null>(null);
-  const [storage, setStorage] = useState<StorageStats | null>(null);
-  const [assets, setAssets] = useState<AssetSummary[]>([]);
-  const [selectedAsset, setSelectedAsset] = useState<AssetDetail | null>(null);
-  const [statusMsg, setStatusMsg] = useState<string | null>(null);
-  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+const isLocal = location.hostname === "localhost" || location.hostname === "127.0.0.1";
 
-  // Draft creation state
-  const [newId, setNewId] = useState("image/");
-  const [newType, setNewType] = useState<AssetType>("image");
-  const [newCategory, setNewCategory] = useState("backgrounds");
-  const [newName, setNewName] = useState("");
-  const [newDesc, setNewDesc] = useState("");
-  const [newMethod, setNewMethod] = useState<CreationMethod>("ai-generated");
-  const [newPrompt, setNewPrompt] = useState("");
-
-  // Upload state
-  const [uploadRole, setUploadRole] = useState<FileRole>("runtime");
-  const [uploadPath, setUploadPath] = useState("image.png");
-  const [uploadFile, setUploadFile] = useState<File | null>(null);
-  const [nextVersion, setNextVersion] = useState("");
-
-  const authHeaders = useCallback(
-    (extra?: HeadersInit): HeadersInit => ({
-      ...(token ? { Authorization: `Bearer ${token}` } : {}),
-      ...extra,
-    }),
-    [token]
+/** Local development has no Cloudflare Access, so the test token is stored where Access would put it. */
+function LocalSignIn({ onDone }: { onDone: () => void }) {
+  const [token, setToken] = useState("");
+  return (
+    <form
+      className="flex w-full max-w-md gap-2"
+      onSubmit={(event) => {
+        event.preventDefault();
+        document.cookie = `CF_Authorization=${token.trim()}; path=/; SameSite=Strict`;
+        onDone();
+      }}
+    >
+      <Input type="password" required value={token} onChange={(event) => setToken(event.target.value)} placeholder="Token from npm run dev:token" aria-label="Local admin token" />
+      <Button type="submit">Sign in</Button>
+    </form>
   );
+}
 
-  const loadWorkspace = useCallback(async () => {
-    setErrorMsg(null);
-    const res = await fetch("/api/admin/session", { headers: authHeaders() });
-    if (!res.ok) {
-      setSession(null);
-      const err = (await res.json().catch(() => ({ error: "Unauthorized" }))) as { error?: string };
-      setErrorMsg(err.error ?? `Authentication failed (${res.status})`);
-      return;
+function NewAsset() {
+  const [type, setType] = useState<SupportedType>("image");
+  const [status, setStatus] = useState("");
+  const create = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const form = new FormData(event.currentTarget);
+    const name = String(form.get("name"));
+    const slug = name.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    if (!slug) return setStatus("Use at least one Latin letter or number in the name.");
+    try {
+      const { preview } = await send("POST", "assets", { id: `${type}/${slug}`, type, version: "0.1.0", ...Object.fromEntries(form) });
+      navigate(`/admin/${preview.id}`);
+    } catch (error) {
+      setStatus((error as Error).message);
     }
-    const data = (await res.json()) as {
-      email: string;
-      environment: string;
-      storage: StorageStats;
-    };
-    setSession({ email: data.email, environment: data.environment });
-    setStorage(data.storage);
-
-    const listRes = await fetch("/api/admin/assets?pageSize=48", { headers: authHeaders() });
-    if (listRes.ok) {
-      const listData = (await listRes.json()) as CatalogResponse;
-      setAssets(listData.assets);
-    }
-  }, [authHeaders]);
-
-  useEffect(() => {
-    if (token) {
-      loadWorkspace().catch(() => undefined);
-    }
-  }, [token, loadWorkspace]);
-
-  const handleSignIn = async (e: React.FormEvent) => {
-    e.preventDefault();
-    sessionStorage.setItem("frilassets_admin_jwt", token.trim());
-    await loadWorkspace();
   };
-
-  const selectAdminAsset = async (id: string) => {
-    setErrorMsg(null);
-    const res = await fetch(`/api/admin/assets/${id}`, { headers: authHeaders() });
-    if (!res.ok) {
-      setErrorMsg(`Unable to load ${id}`);
-      return;
+  const importPackage = async (files: File[]) => {
+    try {
+      navigate(`/admin/${await importFolder(files, setStatus)}`);
+    } catch (error) {
+      setStatus((error as Error).message);
     }
-    const data = (await res.json()) as { asset: AssetDetail };
-    setSelectedAsset(data.asset);
   };
-
-  const handleCreateDraft = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setErrorMsg(null);
-    setStatusMsg(null);
-    const res = await fetch("/api/admin/assets", {
-      method: "POST",
-      headers: authHeaders({ "Content-Type": "application/json" }),
-      body: JSON.stringify({
-        id: newId,
-        type: newType,
-        category: newCategory,
-        name: newName,
-        description: newDesc,
-        creationMethods: [newMethod],
-        generation: newPrompt.trim() ? { prompt: newPrompt.trim() } : undefined,
-        creationResources: {
-          publicPrompt: Boolean(newPrompt.trim()),
-          publicFiles: [],
-          reviewed: false,
-        },
-      }),
-    });
-    const data = (await res.json()) as { asset?: AssetDetail; error?: string };
-    if (!res.ok) {
-      setErrorMsg(data.error ?? "Failed to create draft");
-      return;
-    }
-    setStatusMsg(`Created draft ${data.asset?.id}`);
-    setNewName("");
-    setNewDesc("");
-    setNewPrompt("");
-    await loadWorkspace();
-    if (data.asset) setSelectedAsset(data.asset);
-  };
-
-  const handleUpload = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!selectedAsset || !uploadFile) return;
-    setErrorMsg(null);
-    setStatusMsg(null);
-
-    const form = new FormData();
-    form.append("file", uploadFile);
-    form.append("path", uploadPath);
-    form.append("role", uploadRole);
-
-    const res = await fetch(`/api/admin/assets/${selectedAsset.id}/files`, {
-      method: "POST",
-      headers: authHeaders(),
-      body: form,
-    });
-    const data = (await res.json()) as { asset?: AssetDetail; error?: string };
-    if (!res.ok) {
-      setErrorMsg(data.error ?? "Upload failed");
-      return;
-    }
-    setStatusMsg(`Uploaded ${uploadPath} (${uploadRole}) to private staging`);
-    setUploadFile(null);
-    if (data.asset) setSelectedAsset(data.asset);
-    await loadWorkspace();
-  };
-
-  const toggleValidation = async (field: "visualReview" | "technicalReview" | "rightsReview") => {
-    if (!selectedAsset) return;
-    const nextVal = !(selectedAsset.validation?.[field] === true);
-    const res = await fetch(`/api/admin/assets/${selectedAsset.id}`, {
-      method: "PATCH",
-      headers: authHeaders({ "Content-Type": "application/json" }),
-      body: JSON.stringify({
-        validation: {
-          ...selectedAsset.validation,
-          [field]: nextVal,
-        },
-      }),
-    });
-    const data = (await res.json()) as { asset?: AssetDetail; error?: string };
-    if (!res.ok) {
-      setErrorMsg(data.error ?? "Update failed");
-      return;
-    }
-    if (data.asset) setSelectedAsset(data.asset);
-  };
-
-  const setLicense = async (license: string | null) => {
-    if (!selectedAsset) return;
-    const res = await fetch(`/api/admin/assets/${selectedAsset.id}`, {
-      method: "PATCH",
-      headers: authHeaders({ "Content-Type": "application/json" }),
-      body: JSON.stringify({ assetLicense: license }),
-    });
-    const data = (await res.json()) as { asset?: AssetDetail; error?: string };
-    if (!res.ok) {
-      setErrorMsg(data.error ?? "Failed to update license");
-      return;
-    }
-    if (data.asset) setSelectedAsset(data.asset);
-    await loadWorkspace();
-  };
-
-  const handlePublish = async () => {
-    if (!selectedAsset) return;
-    setErrorMsg(null);
-    setStatusMsg(null);
-    const res = await fetch(`/api/admin/assets/${selectedAsset.id}/publish`, {
-      method: "POST",
-      headers: authHeaders(),
-    });
-    const data = (await res.json()) as { asset?: AssetDetail; error?: string };
-    if (!res.ok) {
-      setErrorMsg(data.error ?? "Publish failed");
-      return;
-    }
-    setStatusMsg(`Published ${selectedAsset.id} v${selectedAsset.version}`);
-    if (data.asset) setSelectedAsset(data.asset);
-    await loadWorkspace();
-  };
-
-  const handleStartDraftVersion = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!selectedAsset || !nextVersion.trim()) return;
-    setErrorMsg(null);
-    setStatusMsg(null);
-    const res = await fetch(`/api/admin/assets/${selectedAsset.id}/versions`, {
-      method: "POST",
-      headers: authHeaders({ "Content-Type": "application/json" }),
-      body: JSON.stringify({ version: nextVersion.trim() }),
-    });
-    const data = (await res.json()) as { asset?: AssetDetail; error?: string };
-    if (!res.ok) {
-      setErrorMsg(data.error ?? "Failed to start new draft version");
-      return;
-    }
-    setStatusMsg(`Started draft v${nextVersion.trim()} for ${selectedAsset.id}`);
-    setNextVersion("");
-    if (data.asset) setSelectedAsset(data.asset);
-    await loadWorkspace();
-  };
-
-  const handleRevoke = async () => {
-    if (!selectedAsset) return;
-    setErrorMsg(null);
-    setStatusMsg(null);
-    const res = await fetch(`/api/admin/assets/${selectedAsset.id}/revoke`, {
-      method: "POST",
-      headers: authHeaders(),
-    });
-    const data = (await res.json()) as { asset?: AssetDetail; error?: string };
-    if (!res.ok) {
-      setErrorMsg(data.error ?? "Revoke failed");
-      return;
-    }
-    setStatusMsg(`Revoked ${selectedAsset.id}`);
-    if (data.asset) setSelectedAsset(data.asset);
-    await loadWorkspace();
-  };
-
-  if (!session) {
-    return (
-      <Card className="mx-auto max-w-lg">
-        <CardHeader>
-          <div className="flex items-center gap-2 text-[#1186CE]">
-            <Lock className="h-5 w-5" />
-            <h1 className="text-lg font-bold text-slate-900">Private Maintainer Console</h1>
-          </div>
-          <p className="text-sm text-slate-600">
-            Protected by Cloudflare Access RS256 JWT verification. Public requests to admin or private draft storage are rejected.
-          </p>
-        </CardHeader>
-        <CardContent>
-          <form onSubmit={handleSignIn} className="space-y-3">
-            <label className="block text-xs font-medium text-slate-700">
-              Access JWT Assertion
-              <Input
-                type="password"
-                value={token}
-                onChange={(e) => setToken(e.target.value)}
-                placeholder="Paste signed RS256 JWT…"
-                className="mt-1 font-mono"
+  return (
+    <details className="rounded-lg border">
+      <summary className="flex h-12 list-none items-center gap-2 px-4 font-medium">
+        <Plus className="size-4" aria-hidden /> New asset
+      </summary>
+      <form onSubmit={(event) => void create(event)} className="grid gap-4 border-t p-4 sm:grid-cols-2">
+        <Field label="Name">
+          <Input name="name" required maxLength={120} />
+        </Field>
+        <div className="grid grid-cols-2 gap-4">
+          <Field label="Type">
+            <Select value={type} onChange={(event) => setType(event.target.value as SupportedType)}>
+              {SUPPORTED_TYPES.map((value) => (
+                <option key={value} value={value}>
+                  {label(value)}
+                </option>
+              ))}
+            </Select>
+          </Field>
+          <Field label="Category">
+            <Select name="category" key={type}>
+              {CATEGORIES_BY_TYPE[type].map((value) => (
+                <option key={value} value={value}>
+                  {label(value)}
+                </option>
+              ))}
+            </Select>
+          </Field>
+        </div>
+        <Field label="Description" className="sm:col-span-2">
+          <Input name="description" required maxLength={1024} />
+        </Field>
+        <div className="flex flex-wrap items-center gap-3 sm:col-span-2">
+          <Button type="submit">Create draft</Button>
+          <Button asChild variant="outline">
+            <label className="cursor-pointer has-focus-visible:outline-2">
+              <FolderUp /> Import package folder
+              <input
+                type="file"
+                className="sr-only"
+                ref={(input) => input?.setAttribute("webkitdirectory", "")}
+                onChange={(event) => void importPackage([...(event.target.files ?? [])])}
               />
             </label>
-            {errorMsg && <p className="text-xs text-red-700">{errorMsg}</p>}
-            <Button type="submit" className="w-full">
-              Verify &amp; Enter Admin
-            </Button>
-          </form>
-        </CardContent>
-      </Card>
-    );
-  }
-
-  return (
-    <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-slate-200 bg-white p-5">
-        <div>
-          <h1 className="text-xl font-bold text-slate-900">Admin Staging &amp; Release Console</h1>
-          <p className="text-xs text-slate-600">
-            Signed in as <span className="font-medium text-slate-900">{session.email}</span> · Environment:{" "}
-            <span className="font-mono">{session.environment}</span>
+          </Button>
+          <p role="status" className="text-sm">
+            {status}
           </p>
         </div>
-        {storage && (
-          <div className="rounded-lg border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs">
-            <span className="font-medium text-slate-800">
-              Storage Guardrail: {formatBytes(storage.totalBytes)} / {formatBytes(storage.maxStorageBytes)}
-            </span>
-            <span className="ml-2 text-slate-500">
-              ({storage.objectCount} objects · Private {formatBytes(storage.privateBytes)} · Public{" "}
-              {formatBytes(storage.publicBytes)})
-            </span>
-          </div>
-        )}
+      </form>
+    </details>
+  );
+}
+
+function AssetList({ session }: { session: Session }) {
+  const [query, setQuery] = useState("");
+  const [page, setPage] = useState(1);
+  const [list, setList] = useState<{ assets: AdminAssetSummary[]; total: number }>();
+  const [error, setError] = useState("");
+  useEffect(() => {
+    const controller = new AbortController();
+    const timer = setTimeout(() => {
+      api<{ assets: AdminAssetSummary[]; total: number }>(`/api/admin/assets?q=${encodeURIComponent(query)}&page=${page}`, { signal: controller.signal })
+        .then((result) => {
+          setList(result);
+          setError("");
+        })
+        .catch((cause: Error) => {
+          if (!controller.signal.aborted) setError(cause.message);
+        });
+    }, 200);
+    return () => {
+      clearTimeout(timer);
+      controller.abort();
+    };
+  }, [query, page]);
+  const { privateBytes, publicBytes, maxBytes } = session.storage;
+  return (
+    <div className="space-y-4">
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <h1 className="text-2xl font-semibold">Assets</h1>
+        <p className="text-sm text-muted">
+          {formatBytes(privateBytes + publicBytes)} of {formatBytes(maxBytes)} used
+        </p>
       </div>
-
-      {statusMsg && <div className="rounded-lg border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-900">{statusMsg}</div>}
-      {errorMsg && <div className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-800">{errorMsg}</div>}
-
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        <div className="space-y-4 lg:col-span-5">
-          <Card>
-            <CardHeader>
-              <h2 className="flex items-center gap-2 text-base font-semibold">
-                <Plus className="h-4 w-4 text-[#1186CE]" />
-                Register Draft Asset
-              </h2>
-            </CardHeader>
-            <CardContent>
-              <form onSubmit={handleCreateDraft} className="space-y-3">
-                <div className="grid grid-cols-2 gap-2">
-                  <Select
-                    value={newType}
-                    onChange={(e) => {
-                      const t = e.target.value as AssetType;
-                      setNewType(t);
-                      setNewCategory(CATEGORIES_BY_TYPE[t][0]);
-                      setNewId(`${t}/`);
-                    }}
-                  >
-                    {ASSET_TYPES.map((t) => (
-                      <option key={t} value={t}>
-                        {t}
-                      </option>
-                    ))}
-                  </Select>
-                  <Select value={newCategory} onChange={(e) => setNewCategory(e.target.value)}>
-                    {CATEGORIES_BY_TYPE[newType].map((c) => (
-                      <option key={c} value={c}>
-                        {c}
-                      </option>
-                    ))}
-                  </Select>
-                </div>
-                <Input
-                  value={newId}
-                  onChange={(e) => setNewId(e.target.value)}
-                  placeholder="image/example-slug"
-                  required
-                />
-                <Input
-                  value={newName}
-                  onChange={(e) => setNewName(e.target.value)}
-                  placeholder="Asset display name"
-                  required
-                />
-                <Input
-                  value={newDesc}
-                  onChange={(e) => setNewDesc(e.target.value)}
-                  placeholder="Concise asset description"
-                  required
-                />
-                <Select
-                  value={newMethod}
-                  onChange={(e) => setNewMethod(e.target.value as CreationMethod)}
-                >
-                  {CREATION_METHODS.map((m) => (
-                    <option key={m} value={m}>
-                      {m}
-                    </option>
-                  ))}
-                </Select>
-                <Input
-                  value={newPrompt}
-                  onChange={(e) => setNewPrompt(e.target.value)}
-                  placeholder="Original prompt (optional)"
-                />
-                <Button type="submit" className="w-full">
-                  Create Draft in D1
-                </Button>
-              </form>
-            </CardContent>
-          </Card>
-
-          <Card>
-            <CardHeader>
-              <h2 className="text-base font-semibold">Staged &amp; Released Assets ({assets.length})</h2>
-            </CardHeader>
-            <CardContent className="max-h-[420px] divide-y divide-slate-100 overflow-y-auto">
-              {assets.map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => selectAdminAsset(item.id)}
-                  className="flex w-full items-center justify-between py-2.5 text-left text-sm hover:bg-slate-50 cursor-pointer"
-                >
-                  <div>
-                    <p className="font-medium text-slate-900">{item.name}</p>
-                    <p className="font-mono text-xs text-slate-500">{item.id}</p>
-                  </div>
-                  <Badge variant={item.status === "released" ? "success" : "warning"}>{item.status}</Badge>
-                </button>
-              ))}
-            </CardContent>
-          </Card>
+      <NewAsset />
+      <Input
+        type="search"
+        value={query}
+        onChange={(event) => {
+          setQuery(event.target.value);
+          setPage(1);
+        }}
+        placeholder="Search assets"
+        aria-label="Search assets"
+      />
+      {error && <p role="alert">{error}</p>}
+      {list?.total === 0 && <p className="py-10 text-center text-muted">{query ? "No matching assets" : "No assets yet"}</p>}
+      {list && list.total > 0 && (
+        <ul className="divide-y rounded-lg border">
+          {list.assets.map((asset) => (
+            <li key={asset.id}>
+              <Link href={`/admin/${asset.id}`} className="flex items-center gap-4 px-4 py-3 hover:bg-surface">
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate font-medium">{asset.name}</span>
+                  <span className="block truncate text-sm text-muted">{asset.id}</span>
+                </span>
+                <span className="text-right text-sm">
+                  {label(asset.status)} {asset.version}
+                  {asset.publishedVersion && asset.publishedVersion !== asset.version && (
+                    <span className="block text-muted">{asset.publishedVersion} is public</span>
+                  )}
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
+      {list && list.total > 50 && (
+        <div className="flex justify-center gap-3">
+          <Button variant="outline" disabled={page === 1} onClick={() => setPage(page - 1)}>
+            Previous
+          </Button>
+          <Button variant="outline" disabled={page * 50 >= list.total} onClick={() => setPage(page + 1)}>
+            Next
+          </Button>
         </div>
-
-        <div className="lg:col-span-7">
-          {selectedAsset ? (
-            <Card>
-              <CardHeader className="border-b border-slate-100 pb-4">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <p className="font-mono text-xs text-slate-500">{selectedAsset.id}</p>
-                    <h2 className="text-lg font-bold text-slate-900">{selectedAsset.name}</h2>
-                  </div>
-                  <Badge variant={selectedAsset.status === "released" ? "success" : "warning"}>
-                    {selectedAsset.status}
-                  </Badge>
-                </div>
-              </CardHeader>
-              <CardContent className="space-y-5 pt-4">
-                {selectedAsset.status !== "draft" && (
-                  <form
-                    onSubmit={handleStartDraftVersion}
-                    className="flex flex-col gap-2 rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs text-amber-950 sm:flex-row sm:items-center sm:justify-between"
-                  >
-                    <span>
-                      Version <strong>v{selectedAsset.version}</strong> is immutable ({selectedAsset.status}). Start a new draft version to upload replacement files.
-                    </span>
-                    <div className="flex items-center gap-2">
-                      <Input
-                        value={nextVersion}
-                        onChange={(e) => setNextVersion(e.target.value)}
-                        placeholder="0.2.0"
-                        className="h-8 w-24 font-mono"
-                        required
-                      />
-                      <Button type="submit" size="sm" variant="accent">
-                        New Draft
-                      </Button>
-                    </div>
-                  </form>
-                )}
-
-                <form onSubmit={handleUpload} className="space-y-3 rounded-lg border border-slate-200 bg-slate-50 p-4">
-                  <h3 className="flex items-center gap-2 text-sm font-semibold text-slate-900">
-                    <Upload className="h-4 w-4 text-[#1186CE]" />
-                    Upload Validated File to Private Staging
-                  </h3>
-                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
-                    <Select
-                      value={uploadRole}
-                      onChange={(e) => setUploadRole(e.target.value as FileRole)}
-                      disabled={selectedAsset.status !== "draft"}
-                    >
-                      <option value="runtime">runtime</option>
-                      <option value="preview">preview</option>
-                      <option value="creation_resource">creation_resource</option>
-                      <option value="source">source</option>
-                    </Select>
-                    <Input
-                      value={uploadPath}
-                      onChange={(e) => setUploadPath(e.target.value)}
-                      placeholder="image.png"
-                      disabled={selectedAsset.status !== "draft"}
-                      required
-                    />
-                    <Input
-                      type="file"
-                      onChange={(e) => setUploadFile(e.target.files?.[0] ?? null)}
-                      disabled={selectedAsset.status !== "draft"}
-                      required
-                    />
-                  </div>
-                  <Button type="submit" size="sm" disabled={selectedAsset.status !== "draft"}>
-                    Upload &amp; Verify Header/SHA-256
-                  </Button>
-                </form>
-
-                <div className="space-y-2 rounded-lg border border-slate-200 p-4">
-                  <h3 className="flex items-center gap-2 text-sm font-semibold text-slate-900">
-                    <ShieldCheck className="h-4 w-4 text-[#1186CE]" />
-                    Review &amp; Publication Gate
-                  </h3>
-                  <div className="flex flex-wrap gap-2">
-                    <Button
-                      type="button"
-                      size="sm"
-                      variant={selectedAsset.validation.visualReview ? "default" : "outline"}
-                      onClick={() => toggleValidation("visualReview")}
-                    >
-                      Visual Review: {selectedAsset.validation.visualReview ? "Approved" : "Pending"}
-                    </Button>
-                    <Button
-                      type="button"
-                      size="sm"
-                      variant={
-                        selectedAsset.validation.technicalReview || selectedAsset.validation.glbLoad
-                          ? "default"
-                          : "outline"
-                      }
-                      onClick={() => toggleValidation("technicalReview")}
-                    >
-                      Technical Review:{" "}
-                      {selectedAsset.validation.technicalReview || selectedAsset.validation.glbLoad
-                        ? "Approved"
-                        : "Pending"}
-                    </Button>
-                    <Button
-                      type="button"
-                      size="sm"
-                      variant={selectedAsset.validation.rightsReview ? "default" : "outline"}
-                      onClick={() => toggleValidation("rightsReview")}
-                    >
-                      Rights Review: {selectedAsset.validation.rightsReview ? "Approved" : "Pending"}
-                    </Button>
-                  </div>
-
-                  <div className="flex flex-wrap items-center gap-2 pt-2">
-                    <span className="text-xs text-slate-600">License:</span>
-                    <Button
-                      type="button"
-                      size="sm"
-                      variant={selectedAsset.assetLicense === "CC0-1.0" ? "accent" : "outline"}
-                      onClick={() => setLicense("CC0-1.0")}
-                    >
-                      CC0-1.0
-                    </Button>
-                    <Button
-                      type="button"
-                      size="sm"
-                      variant={selectedAsset.assetLicense === null ? "default" : "outline"}
-                      onClick={() => setLicense(null)}
-                    >
-                      Unassigned (null)
-                    </Button>
-                  </div>
-
-                  <div className="flex flex-wrap gap-2 border-t border-slate-100 pt-3">
-                    <Button type="button" onClick={handlePublish}>
-                      Publish Immutable v{selectedAsset.version}
-                    </Button>
-                    <Button type="button" variant="destructive" onClick={handleRevoke}>
-                      Revoke Public Release
-                    </Button>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-          ) : (
-            <div className="rounded-xl border border-dashed border-slate-300 bg-white p-10 text-center text-sm text-slate-500">
-              Select an asset on the left to inspect staged files, review gates, or publish.
-            </div>
-          )}
-        </div>
-      </div>
+      )}
     </div>
   );
+}
+
+function EditPage({ id }: { id: string }) {
+  const [asset, setAsset] = useState<AdminAsset>();
+  const [error, setError] = useState("");
+  const load = useCallback(() => {
+    api<AdminAsset>(`/api/admin/assets/${id}`).then(setAsset, (cause: Error) => setError(cause.message));
+  }, [id]);
+  useEffect(load, [load]);
+  if (asset) return <AssetEditor key={asset.manifest.version} asset={asset} onChange={setAsset} onReload={load} />;
+  return <p role="alert">{error}</p>;
+}
+
+export default function AdminPage({ id }: { id: string }) {
+  const [session, setSession] = useState<Session>();
+  const [error, setError] = useState("");
+  const load = useCallback(() => {
+    api<Session>("/api/admin/session").then(
+      (result) => {
+        setSession(result);
+        setError("");
+      },
+      (cause: Error) => setError(cause.message)
+    );
+  }, []);
+  // Reload on return to the list, so the storage figure is current.
+  useEffect(load, [load, id]);
+  useEffect(() => {
+    document.title = "Admin · FrilAssets";
+  }, []);
+  if (error) {
+    return (
+      <div className="flex flex-col items-center gap-4 py-24">
+        <h1 className="text-xl font-semibold">Maintainer sign-in</h1>
+        <p role="alert" className="text-muted">
+          {error}
+        </p>
+        {isLocal ? <LocalSignIn onDone={load} /> : <Button onClick={() => location.reload()}>Sign in again</Button>}
+      </div>
+    );
+  }
+  if (!session) return null;
+  return id ? <EditPage key={id} id={id} /> : <AssetList session={session} />;
 }

@@ -1,4 +1,8 @@
-import type { AuthContext, Env } from "./env";
+import type { Env } from "./env";
+
+export interface AuthContext {
+  email: string;
+}
 
 interface JwtHeader {
   alg?: string;
@@ -11,8 +15,6 @@ interface JwtClaims {
   aud?: string | string[];
   exp?: number;
   nbf?: number;
-  iat?: number;
-  sub?: string;
   email?: string;
 }
 
@@ -45,9 +47,12 @@ function parseAdminEmails(raw: string | undefined): Set<string> {
   );
 }
 
+/** Key IDs come from unverified tokens, so an unknown one may refresh the key set at most once a minute. */
+const JWKS_MIN_REFRESH_MS = 60 * 1000;
+
 async function resolveSigningKeys(env: Env, kid?: string): Promise<JsonWebKey[]> {
-  // Never accept local test keys in production.
-  if (env.ENVIRONMENT !== "production" && env.LOCAL_ACCESS_JWK) {
+  // Local test keys work only in local development, never in a deployed environment.
+  if (env.ENVIRONMENT === "local-dev" && env.LOCAL_ACCESS_JWK) {
     const parsed = JSON.parse(env.LOCAL_ACCESS_JWK) as JsonWebKey | { keys: JsonWebKey[] };
     const list = "keys" in parsed && Array.isArray(parsed.keys) ? parsed.keys : [parsed as JsonWebKey];
     return kid ? list.filter((k) => !("kid" in k) || (k as JsonWebKey & { kid?: string }).kid === kid) : list;
@@ -61,7 +66,8 @@ async function resolveSigningKeys(env: Env, kid?: string): Promise<JsonWebKey[]>
   const cached = jwksCache.get(jwksUrl);
   const now = Date.now();
   let keys: JsonWebKey[];
-  if (cached && now - cached.fetchedAt < JWKS_TTL_MS) {
+  const hasKey = cached?.keys.some((k) => (k as JsonWebKey & { kid?: string }).kid === kid);
+  if (cached && now - cached.fetchedAt < (hasKey ? JWKS_TTL_MS : JWKS_MIN_REFRESH_MS)) {
     keys = cached.keys;
   } else {
     const response = await fetch(jwksUrl, { headers: { accept: "application/json" } });
@@ -75,7 +81,7 @@ async function resolveSigningKeys(env: Env, kid?: string): Promise<JsonWebKey[]>
   return kid ? keys.filter((k) => (k as JsonWebKey & { kid?: string }).kid === kid) : keys;
 }
 
-export function extractBearerOrAccessJwt(request: Request): string | null {
+function extractJwt(request: Request, env: Env): string | null {
   const cfHeader = request.headers.get("Cf-Access-Jwt-Assertion");
   if (cfHeader && cfHeader.trim()) {
     return cfHeader.trim();
@@ -85,22 +91,24 @@ export function extractBearerOrAccessJwt(request: Request): string | null {
     const token = authHeader.slice(7).trim();
     return token || null;
   }
+  // Stands in for Cloudflare Access, which turns this cookie into the header above.
+  if (env.ENVIRONMENT === "local-dev") {
+    return /(?:^|;\s*)CF_Authorization=([\w.-]+)/.exec(request.headers.get("Cookie") ?? "")?.[1] ?? null;
+  }
   return null;
 }
 
 export async function verifyAdminRequest(request: Request, env: Env): Promise<AuthContext | Response> {
-  // Enforce Origin / CSRF check on state-changing requests.
-  if (request.method !== "GET" && request.method !== "HEAD" && request.method !== "OPTIONS") {
+  // Access attaches its header from a cookie, so browsers must prove the request came from this
+  // site. Command-line clients send their own credential header instead of an Origin.
+  if (request.method !== "GET" && request.method !== "HEAD") {
     const origin = request.headers.get("Origin");
-    if (origin) {
-      const requestOrigin = new URL(request.url).origin;
-      if (origin !== requestOrigin) {
-        return Response.json({ error: "Cross-origin mutation rejected" }, { status: 403 });
-      }
+    if (origin ? origin !== new URL(request.url).origin : !request.headers.has("Authorization")) {
+      return Response.json({ error: "Cross-origin request rejected" }, { status: 403 });
     }
   }
 
-  const token = extractBearerOrAccessJwt(request);
+  const token = extractJwt(request, env);
   if (!token) {
     return Response.json({ error: "Authentication required" }, { status: 401 });
   }
@@ -145,7 +153,12 @@ export async function verifyAdminRequest(request: Request, env: Env): Promise<Au
   }
 
   const signingInput = new TextEncoder().encode(`${encodedHeader}.${encodedPayload}`);
-  const signature = decodeBase64UrlBytes(encodedSignature);
+  let signature: Uint8Array;
+  try {
+    signature = decodeBase64UrlBytes(encodedSignature);
+  } catch {
+    return Response.json({ error: "Invalid JWT encoding" }, { status: 401 });
+  }
   let signatureValid = false;
   for (const jwk of candidateKeys) {
     try {
@@ -189,7 +202,7 @@ export async function verifyAdminRequest(request: Request, env: Env): Promise<Au
     if (claims.iss !== expectedIssuer) {
       return Response.json({ error: "Invalid JWT issuer" }, { status: 403 });
     }
-  } else if (env.ENVIRONMENT === "production") {
+  } else if (env.ENVIRONMENT !== "local-dev") {
     return Response.json({ error: "Access issuer not configured" }, { status: 503 });
   }
 
@@ -198,17 +211,5 @@ export async function verifyAdminRequest(request: Request, env: Env): Promise<Au
     return Response.json({ error: "Forbidden admin identity" }, { status: 403 });
   }
 
-  return {
-    email,
-    subject: claims.sub ?? email,
-    issuer: claims.iss ?? "local-access",
-  };
-}
-
-export function isLocalDraftPreviewAllowed(request: Request, env: Env): boolean {
-  if (env.ENVIRONMENT !== "local-dev" || env.ENABLE_LOCAL_DRAFT_PREVIEW !== "true") {
-    return false;
-  }
-  const hostname = new URL(request.url).hostname.toLowerCase();
-  return hostname === "localhost" || hostname === "127.0.0.1";
+  return { email };
 }

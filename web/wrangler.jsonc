@@ -6,19 +6,18 @@
   "assets": {
     "directory": "dist/client",
     "binding": "ASSETS",
-    "not_found_handling": "single-page-application",
+    "not_found_handling": "none",
+    // The Worker renders every page, so only built files bypass it.
     "run_worker_first": [
-      "/api/*",
-      "/registry.json"
+      "/*",
+      "!/static/*",
+      "!/favicon.svg"
     ]
   },
+  // CF_ACCESS_TEAM_DOMAIN, CF_ACCESS_AUD and ADMIN_EMAILS are set per environment with "wrangler secret put".
   "vars": {
     "ENVIRONMENT": "local-dev",
-    "ENABLE_LOCAL_DRAFT_PREVIEW": "true",
-    "MAX_STORAGE_BYTES": "8589934592",
-    "CF_ACCESS_TEAM_DOMAIN": "",
-    "CF_ACCESS_AUD": "",
-    "ADMIN_EMAILS": ""
+    "MAX_STORAGE_BYTES": "8589934592"
   },
   "d1_databases": [
     {
@@ -42,8 +41,8 @@
     "preview": {
       "vars": {
         "ENVIRONMENT": "preview",
-        "ENABLE_LOCAL_DRAFT_PREVIEW": "false",
-        "MAX_STORAGE_BYTES": "8589934592"
+        // Preview and production share one account allowance of 10 GB.
+        "MAX_STORAGE_BYTES": "1073741824"
       },
       "d1_databases": [
         {
@@ -65,9 +64,11 @@
       ]
     },
     "production": {
+      // Only the custom domain behind Cloudflare Access may reach this Worker.
+      "workers_dev": false,
+      "preview_urls": false,
       "vars": {
         "ENVIRONMENT": "production",
-        "ENABLE_LOCAL_DRAFT_PREVIEW": "false",
         "MAX_STORAGE_BYTES": "8589934592"
       },
       "d1_databases": [

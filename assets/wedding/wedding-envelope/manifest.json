@@ -5,8 +5,13 @@
   "description": "Paper envelope with a hinged flap and a separate sliding letter.",
   "tags": [
     "envelope",
+    "invitation",
+    "ivory",
     "letter",
-    "paper"
+    "mail",
+    "paper",
+    "stationery",
+    "wedding"
   ],
   "themes": [
     "wedding"
@@ -21,7 +26,11 @@
   "name": "Wedding Envelope",
   "version": "0.1.0",
   "status": "draft",
-  "assetLicense": null,
+  "assetLicense": "CC0-1.0",
+  "assetLicenseFiles": [
+    "model.glb",
+    "preview.webp"
+  ],
   "codeLicense": "MIT",
   "aiAssisted": true,
   "creationMethods": [
@@ -136,7 +145,8 @@
   "validation": {
     "visualReview": true,
     "glbLoad": true,
-    "rightsReview": false,
+    "rightsReview": true,
+    "rightsReviewNotes": "On 2026-12-28 the maintainer chose CC0-1.0 for the files in assetLicenseFiles. The recorded provenance names no third-party content.",
     "manifoldCheck": true,
     "zeroSelfIntersections": true,
     "zeroPartCollisions": true

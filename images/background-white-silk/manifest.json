@@ -7,8 +7,10 @@
   "description": "Portrait-format pearl-white silk background with shallow edge folds and an evenly illuminated quiet center.",
   "version": "0.1.0",
   "status": "draft",
-  "assetLicense": null,
-  "assetLicenseFiles": [],
+  "assetLicense": "CC0-1.0",
+  "assetLicenseFiles": [
+    "image.png"
+  ],
   "codeLicense": "MIT",
   "aiAssisted": true,
   "creationMethods": [
@@ -16,10 +18,14 @@
   ],
   "tags": [
     "background",
+    "cloth",
+    "drapery",
     "fabric",
     "ivory",
     "luxury",
-    "silk"
+    "satin",
+    "silk",
+    "white"
   ],
   "themes": [
     "editorial",
@@ -86,11 +92,11 @@
   "validation": {
     "visualReview": true,
     "technicalReview": true,
-    "rightsReview": false,
+    "rightsReview": true,
+    "rightsReviewNotes": "On 2026-12-28 the maintainer chose CC0-1.0 for the files in assetLicenseFiles. The recorded provenance names no third-party content.",
     "notes": [
       "Verified PNG header and dimensions (768x1376, RGB 8-bit sRGB) via ImageMagick identify.",
-      "Visual inspection confirmed broad outer silk folds, quiet central region, and absence of text, logos, or objects.",
-      "Draft status retained pending rights review."
+      "Visual inspection confirmed broad outer silk folds, quiet central region, and absence of text, logos, or objects."
     ]
   },
   "publication": {

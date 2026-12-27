@@ -1,0 +1,95 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "frilassets",
+  "main": "worker.ts",
+  "compatibility_date": "2026-05-01",
+  // Next.js needs Node.js APIs. Access keys are fetched from the public internet.
+  "compatibility_flags": [
+    "nodejs_compat",
+    "global_fetch_strictly_public"
+  ],
+  // "npm run build" writes both. Files in public/ and _next/static/ are served without starting the Worker.
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS",
+    "html_handling": "none",
+    "not_found_handling": "none"
+  },
+  // CF_ACCESS_TEAM_DOMAIN, CF_ACCESS_AUD and ADMIN_EMAILS are set per environment with "wrangler secret put".
+  "vars": {
+    "ENVIRONMENT": "local-dev",
+    "MAX_STORAGE_BYTES": "8589934592"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "frilassets-local",
+      "database_id": "00000000-0000-0000-0000-000000000001",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "PRIVATE_BUCKET",
+      "bucket_name": "frilassets-private-local"
+    },
+    {
+      "binding": "PUBLIC_BUCKET",
+      "bucket_name": "frilassets-public-local"
+    }
+  ],
+  "env": {
+    "preview": {
+      "vars": {
+        "ENVIRONMENT": "preview",
+        // Preview and production share one account allowance of 10 GB.
+        "MAX_STORAGE_BYTES": "1073741824"
+      },
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "frilassets-preview",
+          "database_id": "UNPROVISIONED_PREVIEW_D1_ID",
+          "migrations_dir": "migrations"
+        }
+      ],
+      "r2_buckets": [
+        {
+          "binding": "PRIVATE_BUCKET",
+          "bucket_name": "frilassets-private-preview"
+        },
+        {
+          "binding": "PUBLIC_BUCKET",
+          "bucket_name": "frilassets-public-preview"
+        }
+      ]
+    },
+    "production": {
+      // Only the custom domain behind Cloudflare Access may reach this Worker.
+      "workers_dev": false,
+      "preview_urls": false,
+      "vars": {
+        "ENVIRONMENT": "production",
+        "MAX_STORAGE_BYTES": "8589934592"
+      },
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "frilassets-prod",
+          "database_id": "UNPROVISIONED_PROD_D1_ID",
+          "migrations_dir": "migrations"
+        }
+      ],
+      "r2_buckets": [
+        {
+          "binding": "PRIVATE_BUCKET",
+          "bucket_name": "frilassets-private-prod"
+        },
+        {
+          "binding": "PUBLIC_BUCKET",
+          "bucket_name": "frilassets-public-prod"
+        }
+      ]
+    }
+  }
+}

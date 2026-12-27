@@ -1,0 +1,8 @@
+{
+  "id": "editorial",
+  "name": "Editorial & Print",
+  "description": "Paper, frames and publications for magazines, portfolios and product previews.",
+  "match": [
+    "editorial"
+  ]
+}

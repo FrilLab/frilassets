@@ -2,7 +2,7 @@
 
 Issue: [#16](https://github.com/FrilLab/frilassets/issues/16). Checked 2026-12-28.
 
-**Status: technically qualified, not released.** The [manifest](../../assets/wedding/wedding-envelope/manifest.json) is still `draft`, with `assetLicense: null` and `rightsReview: false`. The public registry is empty. Release needs the maintainer decisions below.
+**Status: technically qualified, not released.** The [manifest](../../assets/wedding/wedding-envelope/manifest.json) is still `draft`, and the public registry is empty. On 2026-12-28 the maintainer chose CC0-1.0 for `model.glb` and `preview.webp`. Release still needs the open decisions below.
 
 ## Candidate
 
@@ -116,8 +116,8 @@ After the merge, get the values and test the real URL in an empty directory:
 commit=<merged release commit>
 url="https://raw.githubusercontent.com/FrilLab/frilassets/$commit/registry.json"
 curl -fsS "$url" | shasum -a 256
-npx --yes friladd@0.2.3 add wedding.wedding-envelope --registry "$url" --managed
-npx --yes friladd@0.2.3 status --check
+npx --yes friladd@0.2.4 add wedding.wedding-envelope --registry "$url" --managed
+npx --yes friladd@0.2.4 status --check
 ```
 
 Admission then needs a maintainer approval comment on the exact FrilRegistry PR, passing CI, a manual merge and a manual deployment.

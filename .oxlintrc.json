@@ -1,0 +1,28 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "react", "jsx-a11y", "nextjs", "import"],
+  "categories": { "correctness": "error" },
+  "rules": {
+    "react/rules-of-hooks": "error",
+    "react/exhaustive-deps": "error",
+    "react/react-in-jsx-scope": "off",
+    "typescript/no-explicit-any": "error",
+    "eslint/no-unused-vars": "error",
+    "eslint/no-debugger": "error",
+    "eslint/no-var": "error",
+    "nextjs/no-img-element": "off",
+    "jsx-a11y/prefer-tag-over-role": "off"
+  },
+  "overrides": [
+    {
+      "files": ["src/components/**", "src/features/**", "src/hooks/**"],
+      "rules": {
+        "eslint/no-restricted-imports": [
+          "error",
+          { "patterns": [{ "group": ["@/lib/platform/*", "@/lib/data", "**/platform/*"], "message": "Server code stays out of components. Load data in src/app and pass it as props." }] }
+        ]
+      }
+    }
+  ],
+  "ignorePatterns": [".next/**", ".open-next/**", ".wrangler/**", ".work/**", "node_modules/**", "next-env.d.ts"]
+}

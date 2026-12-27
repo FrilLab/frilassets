@@ -7,8 +7,10 @@
   "description": "Frontal orthographic antique champagne-gold picture frame with botanical engravings and transparent exterior and inner opening.",
   "version": "0.1.0",
   "status": "draft",
-  "assetLicense": null,
-  "assetLicenseFiles": [],
+  "assetLicense": "CC0-1.0",
+  "assetLicenseFiles": [
+    "image.png"
+  ],
   "codeLicense": "MIT",
   "aiAssisted": true,
   "creationMethods": [
@@ -16,10 +18,15 @@
     "ai-assisted"
   ],
   "tags": [
+    "border",
     "classic",
+    "cutout",
+    "decorative",
     "frame",
     "gold",
+    "ornate",
     "overlay",
+    "picture-frame",
     "vintage"
   ],
   "themes": [
@@ -109,12 +116,12 @@
   "validation": {
     "visualReview": true,
     "technicalReview": true,
-    "rightsReview": false,
+    "rightsReview": true,
+    "rightsReviewNotes": "On 2026-12-28 the maintainer chose CC0-1.0 for the files in assetLicenseFiles. The recorded provenance names no third-party content.",
     "notes": [
       "Verified genuine RGBA PNG (896x1200, 72.69% transparent, corner alphas 0, exact center pixel alpha 0).",
       "Verified symmetrical corners and ~14-16% clear padding on all four sides.",
-      "Inspected inner and outer edges on dark (#141820), mid (#808080), and light (#FAF8F4) backgrounds in .work/image/frame-gold-classic/.",
-      "Draft status retained pending rights review."
+      "Inspected inner and outer edges on dark (#141820), mid (#808080), and light (#FAF8F4) backgrounds in .work/image/frame-gold-classic/."
     ]
   },
   "publication": {

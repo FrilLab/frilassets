@@ -2,11 +2,16 @@
   "assets": [
     {
       "aliases": [],
-      "assetLicense": null,
+      "assetLicense": "CC0-1.0",
       "capabilities": [
         "tileable"
       ],
       "category": "surfaces",
+      "collections": [
+        "backgrounds",
+        "editorial",
+        "wedding-stationery"
+      ],
       "creationMethods": [
         "ai-generated",
         "procedural"
@@ -22,10 +27,14 @@
       "status": "draft",
       "tags": [
         "cotton",
+        "fiber",
         "ivory",
         "paper",
+        "seamless",
         "stationery",
-        "texture"
+        "surface",
+        "texture",
+        "tileable"
       ],
       "themes": [
         "editorial",

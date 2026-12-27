@@ -7,8 +7,10 @@
   "description": "Dark 9:16 abstract technology grid background with architectural circuit traces, FrilLab #1186CE/#FFCD49 glows, and an uncluttered central reading area.",
   "version": "0.1.0",
   "status": "draft",
-  "assetLicense": null,
-  "assetLicenseFiles": [],
+  "assetLicense": "CC0-1.0",
+  "assetLicenseFiles": [
+    "image.svg"
+  ],
   "codeLicense": "MIT",
   "aiAssisted": true,
   "creationMethods": [
@@ -21,7 +23,6 @@
     "circuit",
     "frillab",
     "grid",
-    "svg",
     "technology",
     "vertical"
   ],
@@ -129,12 +130,12 @@
   "validation": {
     "visualReview": true,
     "technicalReview": true,
-    "rightsReview": false,
+    "rightsReview": true,
+    "rightsReviewNotes": "On 2026-12-28 the maintainer chose CC0-1.0 for the files in assetLicenseFiles. The recorded provenance names no third-party content.",
     "notes": [
       "Deterministically regenerated via python3 generate.py and rasterized via rsvg-convert (540x960 preview check).",
       "Visually inspected standalone render and HUD frame composite over dark background.",
-      "Verified static self-contained SVG with zero scripts, event handlers, or external URLs.",
-      "Draft status retained pending maintainer rights sign-off for CC0-1.0 release."
+      "Verified static self-contained SVG with zero scripts, event handlers, or external URLs."
     ]
   },
   "publication": {

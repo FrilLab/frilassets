@@ -29,4 +29,4 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '22'
-      - run: npx --yes friladd@0.2.3 registry verify --registry ./registry.json
+      - run: npx --yes friladd@0.2.4 registry verify --registry ./registry.json

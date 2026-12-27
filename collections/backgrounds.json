@@ -1,0 +1,8 @@
+{
+  "id": "backgrounds",
+  "name": "Backgrounds & Surfaces",
+  "description": "Backdrops, textures and overlays for slides, video, print and websites.",
+  "match": [
+    "background"
+  ]
+}

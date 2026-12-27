@@ -1,0 +1,82 @@
+/* Scan the application only. Automatic detection would also read asset packages and documentation. */
+@import "tailwindcss" source(none);
+@source "../**/*.{ts,tsx}";
+
+/* Neutral tokens shared with FrilLab. Brand colors stay in the wordmark and small accents. */
+:root {
+  color-scheme: light dark;
+  --background: light-dark(#fafafa, #151515);
+  --foreground: light-dark(#171717, #f5f5f5);
+  --muted: light-dark(#ededed, #252525);
+  --muted-foreground: light-dark(#575757, #b6b6b6);
+  --border: light-dark(#d4d4d4, #414141);
+  /* Form controls need 3:1 contrast against the page. */
+  --input: light-dark(#858585, #757575);
+  --primary: light-dark(#171717, #f5f5f5);
+  --primary-foreground: light-dark(#fafafa, #171717);
+  --destructive: light-dark(#b91c1c, #f87171);
+  --checker: light-dark(#e4e4e4, #2b2b2b);
+  --brand-fril: light-dark(#1677b8, #1186ce);
+  --brand-assets: light-dark(#eab308, #ffcd49);
+  --radius: 0.5rem;
+}
+
+@theme inline {
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", "Noto Sans KR", "Noto Sans JP", sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-destructive: var(--destructive);
+  --radius-sm: calc(var(--radius) - 0.25rem);
+  --radius-md: calc(var(--radius) - 0.125rem);
+  --radius-lg: var(--radius);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  button:not(:disabled),
+  select,
+  summary {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--foreground);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--foreground);
+    color: var(--background);
+  }
+}
+
+@utility shell {
+  width: min(100% - 2.5rem, 76rem);
+  margin-inline: auto;
+}
+
+@utility checker {
+  background: repeating-conic-gradient(var(--checker) 0 25%, transparent 0 50%) 0 0 / 20px 20px var(--background);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

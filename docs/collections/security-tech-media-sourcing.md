@@ -37,5 +37,5 @@
 - **Imported file scope**: None
 - **Modifications**: N/A
 - **AI assistance**: `true` (AI-assisted SVG markup authoring for the 8 icons; AI-assisted deterministic Python 3 stdlib SVG generators for the 4 vertical graphics).
-- **Rights review**: `false` (draft status retained; eligible for `CC0-1.0` after authorized maintainer review).
+- **Rights review**: `true`. The maintainer chose `CC0-1.0` on 2026-12-28. Draft status is retained until release.
 - **Technical review**: `true` (static SVG safety checks, `rsvg-convert` rasterization inspection on dark/light backgrounds, clean-directory deterministic regeneration for all 4 `generate.py` scripts, `scripts/build_registry.py --check`, and `friladd@0.2.3 registry verify` passed).

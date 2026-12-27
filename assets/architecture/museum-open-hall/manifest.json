@@ -4,21 +4,38 @@
   "category": "architecture",
   "description": "Daylit museum hall with a pitched skylight and exhibition anchors.",
   "tags": [
+    "architecture",
+    "building",
+    "concrete",
+    "exhibition",
     "gallery",
+    "hall",
+    "interior",
     "museum",
+    "room",
     "skylight"
   ],
   "themes": [
-    "contemporary"
+    "contemporary",
+    "minimal"
   ],
   "useCases": [
-    "exhibition"
+    "background",
+    "exhibition",
+    "product-preview"
   ],
   "id": "architecture/museum-open-hall",
   "name": "Open Skylight Museum Hall",
   "version": "0.3.0",
   "status": "draft",
-  "assetLicense": null,
+  "creationMethods": [
+    "procedural"
+  ],
+  "assetLicense": "CC0-1.0",
+  "assetLicenseFiles": [
+    "model.glb",
+    "preview.webp"
+  ],
   "codeLicense": "MIT",
   "aiAssisted": true,
   "provenance": [
@@ -200,7 +217,8 @@
     "glbLoad": true,
     "threejsRuntimeValidation": true,
     "cleanCheckoutReproducibility": true,
-    "rightsReview": false
+    "rightsReview": true,
+    "rightsReviewNotes": "On 2026-12-28 the maintainer chose CC0-1.0 for the files in assetLicenseFiles. The recorded provenance names no third-party content."
   },
   "publication": {
     "sketchfabUrl": null

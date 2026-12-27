@@ -4,8 +4,14 @@
   "category": "publications",
   "description": "Perfect-bound A4 magazine with a six-clip page-turn and cover lifecycle.",
   "tags": [
+    "animated",
+    "book",
+    "editorial",
     "magazine",
+    "mockup",
+    "page-turn",
     "paper",
+    "print",
     "publication"
   ],
   "themes": [
@@ -21,7 +27,14 @@
   "name": "Editorial Magazine",
   "version": "0.1.0",
   "status": "draft",
-  "assetLicense": null,
+  "creationMethods": [
+    "procedural"
+  ],
+  "assetLicense": "CC0-1.0",
+  "assetLicenseFiles": [
+    "model.glb",
+    "preview.webp"
+  ],
   "licenseNotes": "Draft \u2014 unreleased pending human visual, technical, and rights review. Procedural geometry, spectral PBR textures, Elastica skeletal rig, and reference controller authored originally with zero third-party meshes, fonts, or images. Generator, controller, and validation scripts retain the repository MIT license.",
   "codeLicense": "MIT",
   "aiAssisted": true,
@@ -106,8 +119,8 @@
       },
       {
         "path": "notes.md",
-        "sizeBytes": 18567,
-        "sha256": "f8d72b051beb73bb10b56e831c65534ded96013897f79154f3ac4b5fb033e7c9"
+        "sizeBytes": 18542,
+        "sha256": "ff4a92e8eea416b767386ab1b8cc885d2408da72f387bbd0bad69fbe30ed19b9"
       }
     ],
     "authoringDependencies": [
@@ -471,7 +484,8 @@
   "validation": {
     "visualReview": false,
     "glbLoad": true,
-    "rightsReview": false,
+    "rightsReview": true,
+    "rightsReviewNotes": "On 2026-12-28 the maintainer chose CC0-1.0 for the files in assetLicenseFiles. The recorded provenance names no third-party content.",
     "cleanCheckoutReproducible": true,
     "isolatedBlendZeroMissingFiles": true,
     "threeJsGltfLoaderVerified": true,

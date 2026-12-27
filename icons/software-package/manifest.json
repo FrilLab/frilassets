@@ -7,8 +7,10 @@
   "description": "Isometric software dependency package cube icon with gold version seal in FrilLab brand colors.",
   "version": "0.1.0",
   "status": "draft",
-  "assetLicense": null,
-  "assetLicenseFiles": [],
+  "assetLicense": "CC0-1.0",
+  "assetLicenseFiles": [
+    "icon.svg"
+  ],
   "codeLicense": "MIT",
   "aiAssisted": true,
   "creationMethods": [
@@ -21,7 +23,6 @@
     "module",
     "package",
     "software",
-    "svg",
     "technology"
   ],
   "themes": [
@@ -113,11 +114,11 @@
   "validation": {
     "visualReview": true,
     "technicalReview": true,
-    "rightsReview": false,
+    "rightsReview": true,
+    "rightsReviewNotes": "On 2026-12-28 the maintainer chose CC0-1.0 for the files in assetLicenseFiles. The recorded provenance names no third-party content.",
     "notes": [
       "Rendered via rsvg-convert at 24x24 and 256x256 and visually inspected on both dark (#091326) and light (#F4F7FB) backgrounds.",
-      "Verified static self-contained SVG with zero scripts, event handlers, or external URLs.",
-      "Draft status retained pending maintainer rights sign-off for CC0-1.0 release."
+      "Verified static self-contained SVG with zero scripts, event handlers, or external URLs."
     ]
   },
   "publication": {

@@ -7,8 +7,10 @@
   "description": "Photorealistic ivory-white garden rose specimen with stem and two leaves on a transparent background.",
   "version": "0.1.0",
   "status": "draft",
-  "assetLicense": null,
-  "assetLicenseFiles": [],
+  "assetLicense": "CC0-1.0",
+  "assetLicenseFiles": [
+    "image.png"
+  ],
   "codeLicense": "MIT",
   "aiAssisted": true,
   "creationMethods": [
@@ -17,8 +19,11 @@
   ],
   "tags": [
     "botanical",
+    "cutout",
+    "floral",
     "flower",
     "nature",
+    "plant",
     "rose",
     "white"
   ],
@@ -107,12 +112,12 @@
   "validation": {
     "visualReview": true,
     "technicalReview": true,
-    "rightsReview": false,
+    "rightsReview": true,
+    "rightsReviewNotes": "On 2026-12-28 the maintainer chose CC0-1.0 for the files in assetLicenseFiles. The recorded provenance names no third-party content.",
     "notes": [
       "Verified genuine RGBA PNG (1024x1024, 82.23% transparent, 16.82% opaque, corner alphas 0, center alpha 255).",
       "Verified >=11.04% clear padding on all four sides.",
-      "Inspected alpha edge composites against dark (#141820), mid (#808080), and light (#FAF8F4) backgrounds in .work/image/flower-rose-white/.",
-      "Draft status retained pending rights review."
+      "Inspected alpha edge composites against dark (#141820), mid (#808080), and light (#FAF8F4) backgrounds in .work/image/flower-rose-white/."
     ]
   },
   "publication": {

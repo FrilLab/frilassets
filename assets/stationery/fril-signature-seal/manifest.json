@@ -5,7 +5,14 @@
   "description": "Pressed wax seal with a raised emblem and customizable wax finish.",
   "tags": [
     "emblem",
+    "envelope",
+    "invitation",
+    "laurel",
+    "monogram",
+    "red",
     "seal",
+    "stamp",
+    "stationery",
     "wax"
   ],
   "themes": [
@@ -21,8 +28,21 @@
   "name": "Fril Signature Seal",
   "version": "0.1.0",
   "status": "draft",
-  "assetLicense": null,
-  "licenseNotes": "Draft — unreleased pending visual, technical, and rights review. The Fril Signature Emblem (calligraphic F monogram, crossed laurel branches, and four-point star) represents FrilLab brand identity and must not be designated CC0 without explicit brand owner approval. Generator script retains the repository MIT license.",
+  "creationMethods": [
+    "procedural"
+  ],
+  "runtime": [
+    "model.glb",
+    "LICENSE.txt"
+  ],
+  "assetLicense": "CC-BY-4.0",
+  "assetLicenseFiles": [
+    "model.glb",
+    "preview.webp",
+    "LICENSE.txt"
+  ],
+  "licenseNotice": "LICENSE.txt",
+  "licenseNotes": "Not released yet. The Fril Signature Emblem (calligraphic F monogram, crossed laurel branches, and four-point star) represents FrilLab brand identity. On 2026-12-28 the brand owner approved CC-BY-4.0, which requires credit to FrilLab, and rejected CC0. The license does not grant trademark rights. Generator script retains the repository MIT license.",
   "codeLicense": "MIT",
   "aiAssisted": true,
   "sourcing": {
@@ -55,6 +75,7 @@
     }
   ],
   "files": {
+    "license": "LICENSE.txt",
     "generator": "generate.py",
     "source": "model.blend",
     "glb": "model.glb",
@@ -193,7 +214,8 @@
   "validation": {
     "visualReview": true,
     "glbLoad": true,
-    "rightsReview": false,
+    "rightsReview": true,
+    "rightsReviewNotes": "On 2026-12-28 the maintainer chose CC-BY-4.0 for the files in assetLicenseFiles. The recorded provenance names no third-party content. As brand owner, the maintainer approved including the Fril Signature Emblem under this license.",
     "cleanCheckoutReproducible": true,
     "isolatedBlendZeroMissingFiles": true,
     "threeJsGltfLoaderVerified": true,

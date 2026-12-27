@@ -7,8 +7,10 @@
   "description": "Seamless tileable warm-ivory handmade cotton paper base-color texture with natural fibers and delicate grain.",
   "version": "0.1.0",
   "status": "draft",
-  "assetLicense": null,
-  "assetLicenseFiles": [],
+  "assetLicense": "CC0-1.0",
+  "assetLicenseFiles": [
+    "texture.png"
+  ],
   "codeLicense": "MIT",
   "aiAssisted": true,
   "creationMethods": [
@@ -17,10 +19,14 @@
   ],
   "tags": [
     "cotton",
+    "fiber",
     "ivory",
     "paper",
+    "seamless",
     "stationery",
-    "texture"
+    "surface",
+    "texture",
+    "tileable"
   ],
   "themes": [
     "editorial",
@@ -103,11 +109,11 @@
   "validation": {
     "visualReview": true,
     "technicalReview": true,
-    "rightsReview": false,
+    "rightsReview": true,
+    "rightsReviewNotes": "On 2026-12-28 the maintainer chose CC0-1.0 for the files in assetLicenseFiles. The recorded provenance names no third-party content.",
     "notes": [
       "Verified corner illumination uniformity (corner means within <0.9/255 across 1024x1024).",
-      "Generated and visually inspected 3x3 tiled repeat preview in .work/texture/texture-handmade-paper/tiled_3x3_preview.png with no visible horizontal or vertical seams.",
-      "Draft status retained pending rights review."
+      "Generated and visually inspected 3x3 tiled repeat preview in .work/texture/texture-handmade-paper/tiled_3x3_preview.png with no visible horizontal or vertical seams."
     ]
   },
   "publication": {

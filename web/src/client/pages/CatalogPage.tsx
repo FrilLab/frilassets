@@ -1,222 +1,168 @@
-import { Search, SlidersHorizontal, X } from "lucide-react";
-import { useEffect, useState } from "react";
-import { CREATION_METHODS } from "@/shared/taxonomy";
-import type { CatalogResponse } from "@/shared/types";
+import { Search, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import type { CatalogPage as Catalog } from "@/shared/types";
 import { AssetCard } from "../components/AssetCard";
-import { Badge } from "../components/ui/badge";
+import { Link } from "../components/Link";
 import { Button } from "../components/ui/button";
 import { Input } from "../components/ui/input";
 import { Select } from "../components/ui/select";
+import { api, initialData } from "../lib/api";
+import { navigate } from "../lib/router";
+import { cn, label } from "../lib/utils";
 
-interface CatalogPageProps {
-  localDraftPreviewAvailable: boolean;
-  useDevPreview: boolean;
-  onToggleDevPreview: (enabled: boolean) => void;
-  onSelectAsset: (assetId: string) => void;
-}
+const SEARCH_DELAY_MS = 250;
 
-export function CatalogPage({
-  localDraftPreviewAvailable,
-  useDevPreview,
-  onToggleDevPreview,
-  onSelectAsset,
-}: CatalogPageProps) {
-  const [query, setQuery] = useState("");
-  const [typeFilter, setTypeFilter] = useState("");
-  const [categoryFilter, setCategoryFilter] = useState("");
-  const [methodFilter, setMethodFilter] = useState("");
-  const [resourcesFilter, setResourcesFilter] = useState("");
-  const [catalog, setCatalog] = useState<CatalogResponse | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+export function CatalogPage({ params }: { params: URLSearchParams }) {
+  const query = params.toString();
+  const [catalog, setCatalog] = useState<Catalog | undefined>(() => initialData(`/${query && `?${query}`}`).catalog);
+  const [loaded, setLoaded] = useState(catalog ? query : null);
+  const [error, setError] = useState("");
+  const [attempt, setAttempt] = useState(0);
+  const [text, setText] = useState(params.get("q") ?? "");
+  const written = useRef(params.get("q") ?? "");
+
+  /** URL with some filters changed. Changing any filter returns to the first page. */
+  const href = (changes: Record<string, string>) => {
+    const next = new URLSearchParams(query);
+    next.delete("page");
+    for (const [key, value] of Object.entries(changes)) {
+      if (value) next.set(key, value);
+      else next.delete(key);
+    }
+    const search = next.toString();
+    return search ? `/?${search}` : "/";
+  };
+  const hrefRef = useRef(href);
+  useEffect(() => {
+    hrefRef.current = href;
+  });
 
   useEffect(() => {
+    document.title = "FrilAssets · Free reusable digital assets";
+  }, []);
+
+  useEffect(() => {
+    if (loaded === query) return;
     const controller = new AbortController();
-    setLoading(true);
-    setError(null);
-
-    const params = new URLSearchParams();
-    if (query.trim()) params.set("q", query.trim());
-    if (typeFilter) params.set("type", typeFilter);
-    if (categoryFilter) params.set("category", categoryFilter);
-    if (methodFilter) params.set("creationMethod", methodFilter);
-    if (resourcesFilter) params.set("hasResources", resourcesFilter);
-
-    const endpoint = useDevPreview && localDraftPreviewAvailable ? "/api/dev-preview/assets" : "/api/assets";
-    const qs = params.toString();
-
-    fetch(`${endpoint}${qs ? `?${qs}` : ""}`, { signal: controller.signal })
-      .then(async (res) => {
-        if (!res.ok) throw new Error(`Catalog request failed (${res.status})`);
-        return (await res.json()) as CatalogResponse;
+    api<Catalog>(`/api/assets?${query}`, { signal: controller.signal })
+      .then((result) => {
+        setCatalog(result);
+        setLoaded(query);
+        setError("");
       })
-      .then((data) => {
-        setCatalog(data);
-        setLoading(false);
-      })
-      .catch((err) => {
-        if (err instanceof DOMException && err.name === "AbortError") return;
-        setError(err instanceof Error ? err.message : "Unable to load catalog");
-        setLoading(false);
+      .catch((cause: Error) => {
+        if (!controller.signal.aborted) setError(cause.message);
       });
-
     return () => controller.abort();
-  }, [query, typeFilter, categoryFilter, methodFilter, resourcesFilter, useDevPreview, localDraftPreviewAvailable]);
+  }, [query, loaded, attempt]);
 
-  const hasFilters = Boolean(query || typeFilter || categoryFilter || methodFilter || resourcesFilter);
+  // Follow back and forward, without overwriting what is being typed.
+  const urlText = params.get("q") ?? "";
+  useEffect(() => {
+    if (urlText !== written.current) {
+      written.current = urlText;
+      setText(urlText);
+    }
+  }, [urlText]);
+  useEffect(() => {
+    if (text.trim() === written.current) return;
+    const timer = setTimeout(() => {
+      written.current = text.trim();
+      navigate(hrefRef.current({ q: text.trim() }), { replace: true });
+    }, SEARCH_DELAY_MS);
+    return () => clearTimeout(timer);
+  }, [text]);
+
+  const type = params.get("type") ?? "";
+  const tag = params.get("tag");
+  const isFiltered = ["q", "type", "tag", "category", "collection"].some((key) => params.get(key));
+  const pages = catalog ? Math.max(1, Math.ceil(catalog.total / catalog.pageSize)) : 1;
+  const chip = (active: boolean) =>
+    cn("inline-flex h-10 items-center gap-1.5 rounded-full border px-4 text-sm", active ? "border-text bg-text text-bg" : "hover:bg-surface");
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-5 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h1 className="text-xl font-bold tracking-tight text-slate-900">Asset Catalog</h1>
-          <p className="mt-1 text-sm text-slate-600">
-            Reusable 3D models, images, textures, and sprites with verified deliverables and transparent creation resources.
-          </p>
-        </div>
+    <>
+      <h1 className="sr-only">Free reusable digital assets</h1>
+      <search className="relative block">
+        <Search className="pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2 text-muted" aria-hidden />
+        <Input
+          type="search"
+          value={text}
+          maxLength={100}
+          onChange={(event) => setText(event.target.value)}
+          placeholder="Search 3D models, images, textures and icons"
+          aria-label="Search assets"
+          className="h-13 rounded-xl pl-12 text-base sm:text-base"
+        />
+      </search>
 
-        {localDraftPreviewAvailable && (
-          <div className="flex items-center gap-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-950">
-            <span className="font-medium">
-              {useDevPreview ? "Local Dev Draft Preview" : "Public Released View"}
-            </span>
-            <Button
-              type="button"
-              size="sm"
-              variant={useDevPreview ? "accent" : "outline"}
-              onClick={() => onToggleDevPreview(!useDevPreview)}
-            >
-              {useDevPreview ? "Switch to Public Only" : "Show Local Drafts"}
-            </Button>
-          </div>
-        )}
-      </div>
-
-      <div className="rounded-xl border border-slate-200 bg-white p-4">
-        <div className="grid grid-cols-1 gap-3 md:grid-cols-6">
-          <div className="relative md:col-span-2">
-            <Search className="pointer-events-none absolute top-2.5 left-3 h-4 w-4 text-slate-400" />
-            <Input
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search name, tag, material, use case…"
-              className="pl-9"
-              aria-label="Search assets"
-            />
-          </div>
-
-          <Select
-            value={typeFilter}
-            onChange={(e) => {
-              setTypeFilter(e.target.value);
-              setCategoryFilter("");
-            }}
-            aria-label="Filter by type"
-          >
-            <option value="">All types</option>
-            {(catalog?.facets.types ?? ["model", "image", "texture", "sprite"]).map((t) => (
-              <option key={t} value={t}>
-                {t}
-              </option>
+      {catalog && (catalog.types.length > 1 || catalog.collections.length > 0 || tag) && (
+        <div className="mt-4 flex flex-wrap items-center gap-2">
+          {catalog.types.length > 1 &&
+            [{ value: "", count: 0 }, ...catalog.types].map(({ value }) => (
+              <Link key={value} href={href({ type: value })} className={chip(type === value)} aria-current={type === value ? "true" : undefined}>
+                {value ? label(value) : "All"}
+              </Link>
             ))}
-          </Select>
-
-          <Select
-            value={categoryFilter}
-            onChange={(e) => setCategoryFilter(e.target.value)}
-            aria-label="Filter by category"
-          >
-            <option value="">All categories</option>
-            {(catalog?.facets.categories ?? []).map((cat) => (
-              <option key={cat} value={cat}>
-                {cat}
-              </option>
-            ))}
-          </Select>
-
-          <Select
-            value={methodFilter}
-            onChange={(e) => setMethodFilter(e.target.value)}
-            aria-label="Filter by creation method"
-          >
-            <option value="">All creation methods</option>
-            {CREATION_METHODS.map((m) => (
-              <option key={m} value={m}>
-                {m}
-              </option>
-            ))}
-          </Select>
-
-          <Select
-            value={resourcesFilter}
-            onChange={(e) => setResourcesFilter(e.target.value)}
-            aria-label="Filter by creation resources"
-          >
-            <option value="">All resources</option>
-            <option value="true">With creation resources</option>
-            <option value="false">Files only</option>
-          </Select>
-        </div>
-
-        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
-          <div className="flex items-center gap-2">
-            <SlidersHorizontal className="h-3.5 w-3.5" />
-            <span>
-              {loading
-                ? "Loading catalog…"
-                : `${catalog?.total ?? 0} asset${(catalog?.total ?? 0) === 1 ? "" : "s"}`}
-            </span>
-            {catalog?.mode === "local-dev-preview" && (
-              <Badge variant="warning">Localhost draft preview active</Badge>
-            )}
-            {catalog?.mode === "public-released" && (
-              <Badge variant="success">Public released catalog only</Badge>
-            )}
-          </div>
-          {hasFilters && (
-            <Button
-              type="button"
-              variant="ghost"
-              size="sm"
-              onClick={() => {
-                setQuery("");
-                setTypeFilter("");
-                setCategoryFilter("");
-                setMethodFilter("");
-                setResourcesFilter("");
-              }}
-            >
-              <X className="h-3.5 w-3.5" />
-              Clear filters
-            </Button>
+          {tag && (
+            <Link href={href({ tag: "" })} className={chip(true)} aria-label={`Remove tag ${tag}`}>
+              {tag} <X className="size-3.5" aria-hidden />
+            </Link>
+          )}
+          {catalog.collections.length > 0 && (
+            <Select aria-label="Collection" value={params.get("collection") ?? ""} onChange={(event) => navigate(href({ collection: event.target.value }))}>
+              <option value="">All collections</option>
+              {catalog.collections.map((collection) => (
+                <option key={collection.id} value={collection.id}>
+                  {collection.name}
+                </option>
+              ))}
+            </Select>
           )}
         </div>
-      </div>
-
-      {error && (
-        <div className="rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-800">{error}</div>
       )}
 
-      {!loading && catalog && catalog.assets.length === 0 && (
-        <div className="rounded-xl border border-dashed border-slate-300 bg-white p-10 text-center">
-          <p className="font-medium text-slate-900">
-            {catalog.mode === "public-released" && !hasFilters
-              ? "No assets have completed public rights review and release yet."
-              : "No assets match the current filters."}
-          </p>
-          <p className="mt-1 text-sm text-slate-600">
-            {localDraftPreviewAvailable && !useDevPreview
-              ? "Use “Show Local Drafts” above to inspect staged local pilot and 3D assets during development."
-              : "Adjust your search or filter selections."}
-          </p>
+      <p className="sr-only" role="status">
+        {catalog && loaded === query ? `${catalog.total} assets found` : ""}
+      </p>
+      {error && (
+        <div role="alert" className="mt-8 flex items-center gap-4">
+          <p>{error}</p>
+          <Button variant="outline" onClick={() => setAttempt(attempt + 1)}>
+            Try again
+          </Button>
         </div>
       )}
-
-      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {catalog?.assets.map((asset) => (
-          <AssetCard key={asset.id} asset={asset} onSelect={onSelectAsset} />
-        ))}
+      {catalog && !error && catalog.assets.length === 0 && (
+        <div className="py-24 text-center">
+          <p className="text-lg font-medium">{isFiltered ? "No matching assets" : "No assets published yet"}</p>
+          {isFiltered && (
+            <Link href="/" onClick={() => setText("")} className="mt-2 inline-block underline">
+              Show all assets
+            </Link>
+          )}
+        </div>
+      )}
+      <div className="mt-6 grid grid-cols-2 gap-x-4 gap-y-6 md:grid-cols-3 xl:grid-cols-4" aria-busy={loaded !== query}>
+        {catalog?.assets.map((asset, index) => <AssetCard key={asset.id} asset={asset} eager={index < 4} />)}
       </div>
-    </div>
+      {catalog && pages > 1 && (
+        <nav aria-label="Pages" className="mt-10 flex items-center justify-center gap-4 text-sm">
+          {catalog.page > 1 && (
+            <Button asChild variant="outline">
+              <Link href={href({ page: catalog.page > 2 ? String(catalog.page - 1) : "" })}>Previous</Link>
+            </Button>
+          )}
+          <span>
+            Page {catalog.page} of {pages}
+          </span>
+          {catalog.page < pages && (
+            <Button asChild variant="outline">
+              <Link href={href({ page: String(catalog.page + 1) })}>Next</Link>
+            </Button>
+          )}
+        </nav>
+      )}
+    </>
   );
 }

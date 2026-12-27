@@ -1,122 +1,49 @@
-import { Layers, Shield } from "lucide-react";
-import { useEffect, useState } from "react";
-import { Button } from "./components/ui/button";
-import { AdminPage } from "./pages/AdminPage";
-import { AssetDetailPage } from "./pages/AssetDetailPage";
+import { Suspense, lazy } from "react";
+import { Link } from "./components/Link";
+import { useUrl } from "./lib/router";
+import { AssetPage } from "./pages/AssetPage";
 import { CatalogPage } from "./pages/CatalogPage";
 
-type RouteState =
-  | { kind: "catalog" }
-  | { kind: "asset"; assetId: string }
-  | { kind: "admin" };
+const AdminPage = lazy(() => import("./pages/AdminPage"));
 
-function parseRoute(pathname: string): RouteState {
+function Page({ url }: { url: string }) {
+  const { pathname, searchParams } = new URL(url, location.origin);
+  if (pathname === "/") return <CatalogPage params={searchParams} />;
   if (pathname === "/admin" || pathname.startsWith("/admin/")) {
-    return { kind: "admin" };
+    return (
+      <Suspense>
+        <AdminPage id={pathname.slice("/admin/".length)} />
+      </Suspense>
+    );
   }
-  if (pathname.startsWith("/assets/")) {
-    const rest = pathname.slice("/assets/".length).replace(/^\/+|\/+$/g, "");
-    const parts = rest.split("/");
-    if (parts.length === 2 && parts[0] && parts[1]) {
-      return { kind: "asset", assetId: `${decodeURIComponent(parts[0])}/${decodeURIComponent(parts[1])}` };
-    }
-  }
-  return { kind: "catalog" };
+  const id = /^\/assets\/([^/]+\/[^/]+)$/.exec(pathname)?.[1];
+  if (id) return <AssetPage key={url} id={id} version={searchParams.get("version")} />;
+  return <NotFound />;
+}
+
+function NotFound() {
+  return (
+    <div className="py-24 text-center">
+      <h1 className="text-xl font-semibold">Page not found</h1>
+      <Link href="/" className="mt-3 inline-block underline">
+        Browse all assets
+      </Link>
+    </div>
+  );
 }
 
 export function App() {
-  const [route, setRoute] = useState<RouteState>(() => parseRoute(window.location.pathname));
-  const [localDraftPreviewAvailable, setLocalDraftPreviewAvailable] = useState(false);
-  const [useDevPreview, setUseDevPreview] = useState(false);
-
-  useEffect(() => {
-    const onPopState = () => setRoute(parseRoute(window.location.pathname));
-    window.addEventListener("popstate", onPopState);
-    return () => window.removeEventListener("popstate", onPopState);
-  }, []);
-
-  useEffect(() => {
-    fetch("/api/health")
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data: { localDraftPreviewAvailable?: boolean } | null) => {
-        if (data?.localDraftPreviewAvailable) {
-          setLocalDraftPreviewAvailable(true);
-          setUseDevPreview(true);
-        }
-      })
-      .catch(() => undefined);
-  }, []);
-
-  const navigate = (path: string) => {
-    if (window.location.pathname !== path) {
-      window.history.pushState({}, "", path);
-    }
-    setRoute(parseRoute(path));
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
-
+  const url = useUrl();
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900">
-      <header className="border-b border-slate-200 bg-white">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6">
-          <button
-            type="button"
-            onClick={() => navigate("/")}
-            className="flex items-center gap-2.5 text-left cursor-pointer"
-          >
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#1186CE] text-white shadow-xs">
-              <Layers className="h-4 w-4" />
-            </div>
-            <div>
-              <span className="text-base font-bold tracking-tight text-slate-900">
-                Fril<span className="text-[#1186CE]">Assets</span>
-              </span>
-              <span className="ml-2 rounded-sm bg-[#FFCD49] px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-slate-950">
-                Library
-              </span>
-            </div>
-          </button>
-
-          <nav className="flex items-center gap-2">
-            <Button
-              type="button"
-              size="sm"
-              variant={route.kind !== "admin" ? "default" : "ghost"}
-              onClick={() => navigate("/")}
-            >
-              Catalog
-            </Button>
-            <Button
-              type="button"
-              size="sm"
-              variant={route.kind === "admin" ? "default" : "outline"}
-              onClick={() => navigate("/admin")}
-            >
-              <Shield className="h-3.5 w-3.5" />
-              Admin
-            </Button>
-          </nav>
-        </div>
+    <div className="mx-auto max-w-7xl px-4 sm:px-6">
+      <header className="flex h-16 items-center">
+        <Link href="/" className="text-xl font-bold tracking-tight">
+          <span className="text-[var(--fril)]">Fril</span>
+          <span className="text-[var(--assets)]">Assets</span>
+        </Link>
       </header>
-
-      <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
-        {route.kind === "catalog" && (
-          <CatalogPage
-            localDraftPreviewAvailable={localDraftPreviewAvailable}
-            useDevPreview={useDevPreview}
-            onToggleDevPreview={setUseDevPreview}
-            onSelectAsset={(id) => navigate(`/assets/${id}`)}
-          />
-        )}
-        {route.kind === "asset" && (
-          <AssetDetailPage
-            assetId={route.assetId}
-            localDraftPreviewAvailable={localDraftPreviewAvailable}
-            useDevPreview={useDevPreview}
-            onBack={() => navigate("/")}
-          />
-        )}
-        {route.kind === "admin" && <AdminPage />}
+      <main className="pb-16">
+        <Page url={url} />
       </main>
     </div>
   );

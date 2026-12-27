@@ -1,194 +1,155 @@
-import { RotateCcw } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
+import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { Button } from "./ui/button";
 
-interface GlbViewerProps {
-  glbUrl: string;
-  assetName: string;
+function disposeTree(root: THREE.Object3D) {
+  root.traverse((object) => {
+    if (object instanceof THREE.SkinnedMesh) object.skeleton.dispose();
+    if (!(object instanceof THREE.Mesh || object instanceof THREE.Line || object instanceof THREE.Points)) return;
+    (object.geometry as THREE.BufferGeometry).dispose();
+    for (const material of [object.material].flat() as THREE.Material[]) {
+      for (const value of Object.values(material)) {
+        if (value instanceof THREE.Texture) {
+          value.dispose();
+          if (value.image instanceof ImageBitmap) value.image.close();
+        }
+      }
+      material.dispose();
+    }
+  });
 }
 
-export function GlbViewer({ glbUrl, assetName }: GlbViewerProps) {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
-  const [errorText, setErrorText] = useState<string | null>(null);
-  const [meshStats, setMeshStats] = useState<{ meshes: number; triangles: number } | null>(null);
-  const [resetCounter, setResetCounter] = useState(0);
+interface GlbViewerProps {
+  url: string;
+  name: string;
+  poster: ReactNode;
+  onError: () => void;
+}
+
+export default function GlbViewer({ url, name, poster, onError }: GlbViewerProps) {
+  const container = useRef<HTMLDivElement>(null);
+  const reset = useRef<() => void>(undefined);
+  const fail = useRef(onError);
+  const [isReady, setIsReady] = useState(false);
 
   useEffect(() => {
-    const container = containerRef.current;
-    if (!container) return;
-
-    let disposed = false;
-    let animationId = 0;
-
-    setStatus("loading");
-    setErrorText(null);
-
-    const width = container.clientWidth || 640;
-    const height = container.clientHeight || 420;
-
-    const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0xf1f5f9);
-
-    const camera = new THREE.PerspectiveCamera(40, width / height, 0.01, 500);
+    const host = container.current;
+    if (!host) return;
     let renderer: THREE.WebGLRenderer;
     try {
-      renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
-    } catch (err) {
-      setStatus("error");
-      setErrorText(err instanceof Error ? err.message : "WebGL context unavailable");
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    } catch {
+      fail.current();
       return;
     }
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    renderer.setSize(width, height);
-    renderer.outputColorSpace = THREE.SRGBColorSpace;
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.05;
-
-    container.innerHTML = "";
-    container.appendChild(renderer.domElement);
-
+    const abort = new AbortController();
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(35, 1, 0.01, 100);
     const controls = new OrbitControls(camera, renderer.domElement);
-    controls.enableDamping = true;
-    controls.dampingFactor = 0.08;
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    renderer.toneMapping = THREE.NeutralToneMapping;
+    const generator = new THREE.PMREMGenerator(renderer);
+    const room = new RoomEnvironment();
+    const environment = generator.fromScene(room, 0.04);
+    room.dispose();
+    generator.dispose();
+    scene.environment = environment.texture;
+    // Softer surroundings and one key light keep the shape of pale models visible.
+    scene.environmentIntensity = 0.55;
+    const light = new THREE.DirectionalLight(0xffffff, 1.4);
+    light.position.set(-1, 1.5, 1);
+    scene.add(light);
 
-    const hemi = new THREE.HemisphereLight(0xffffff, 0xcbd5e1, 1.35);
-    scene.add(hemi);
-    const key = new THREE.DirectionalLight(0xfffbeb, 1.8);
-    key.position.set(4, 7, 5);
-    scene.add(key);
-    const rim = new THREE.DirectionalLight(0xe0f2fe, 0.9);
-    rim.position.set(-5, 3, -4);
-    scene.add(rim);
-
-    const grid = new THREE.GridHelper(4, 16, 0xcbd5e1, 0xe2e8f0);
-    scene.add(grid);
-
-    const loader = new GLTFLoader();
-    let loadedRoot: THREE.Object3D | null = null;
-
-    loader.load(
-      glbUrl,
-      (gltf) => {
-        if (disposed) return;
-        loadedRoot = gltf.scene;
-        scene.add(loadedRoot);
-
-        const box = new THREE.Box3().setFromObject(loadedRoot);
-        const size = new THREE.Vector3();
-        const center = new THREE.Vector3();
-        box.getSize(size);
-        box.getCenter(center);
-
-        const maxDim = Math.max(size.x, size.y, size.z, 0.05);
-        grid.scale.setScalar(Math.max(1, maxDim * 0.8));
-        grid.position.y = box.min.y;
-
-        const distance = maxDim * 1.85;
-        camera.position.set(center.x + distance * 0.75, center.y + distance * 0.45, center.z + distance * 0.95);
-        camera.near = Math.max(0.001, maxDim * 0.005);
-        camera.far = Math.max(100, maxDim * 50);
-        camera.updateProjectionMatrix();
-        controls.target.copy(center);
-        controls.update();
-
-        let meshes = 0;
-        let triangles = 0;
-        loadedRoot.traverse((obj) => {
-          if ((obj as THREE.Mesh).isMesh) {
-            meshes += 1;
-            const geom = (obj as THREE.Mesh).geometry;
-            if (geom.index) {
-              triangles += Math.floor(geom.index.count / 3);
-            } else if (geom.attributes.position) {
-              triangles += Math.floor(geom.attributes.position.count / 3);
-            }
-          }
-        });
-        setMeshStats({ meshes, triangles });
-        setStatus("ready");
-      },
-      undefined,
-      (err) => {
-        if (disposed) return;
-        setStatus("error");
-        setErrorText(err instanceof Error ? err.message : "Failed to load GLB binary");
-      }
-    );
-
-    const handleResize = () => {
-      if (!container || disposed) return;
-      const w = container.clientWidth || 640;
-      const h = container.clientHeight || 420;
-      camera.aspect = w / h;
+    // Draw only when something changes, so an idle viewer costs nothing.
+    let frame = 0;
+    const draw = () => {
+      frame ||= requestAnimationFrame(() => {
+        frame = 0;
+        renderer.render(scene, camera);
+      });
+    };
+    controls.addEventListener("change", draw);
+    controls.listenToKeyEvents(host);
+    const resize = new ResizeObserver(() => {
+      const { clientWidth, clientHeight } = host;
+      if (!clientWidth || !clientHeight) return;
+      renderer.setSize(clientWidth, clientHeight);
+      camera.aspect = clientWidth / clientHeight;
       camera.updateProjectionMatrix();
-      renderer.setSize(w, h);
-    };
-    window.addEventListener("resize", handleResize);
+      draw();
+    });
 
-    const renderLoop = () => {
-      if (disposed) return;
-      animationId = requestAnimationFrame(renderLoop);
-      controls.update();
-      renderer.render(scene, camera);
+    const load = async () => {
+      const response = await fetch(url, { signal: abort.signal });
+      if (!response.ok) throw new Error(`Model request failed: ${response.status}`);
+      const gltf = await new GLTFLoader().parseAsync(await response.arrayBuffer(), new URL(".", new URL(url, location.href)).href);
+      if (abort.signal.aborted) {
+        disposeTree(gltf.scene);
+        return;
+      }
+      scene.add(gltf.scene);
+      const sphere = new THREE.Box3().setFromObject(gltf.scene).getBoundingSphere(new THREE.Sphere());
+      const radius = sphere.radius || 1;
+      const distance = (radius * 1.1) / Math.sin(THREE.MathUtils.degToRad(camera.fov / 2));
+      camera.near = radius / 100;
+      camera.far = distance * 20;
+      controls.minDistance = radius / 10;
+      controls.maxDistance = distance * 5;
+      reset.current = () => {
+        controls.target.copy(sphere.center);
+        camera.position.set(0.5, 0.4, 1).normalize().multiplyScalar(distance).add(sphere.center);
+        camera.updateProjectionMatrix();
+        controls.update();
+        draw();
+      };
+      host.append(renderer.domElement);
+      resize.observe(host);
+      reset.current();
+      setIsReady(true);
     };
-    renderLoop();
+    load().catch((error: unknown) => {
+      if (abort.signal.aborted) return;
+      console.error(error);
+      fail.current();
+    });
 
     return () => {
-      disposed = true;
-      cancelAnimationFrame(animationId);
-      window.removeEventListener("resize", handleResize);
+      abort.abort();
+      cancelAnimationFrame(frame);
+      resize.disconnect();
       controls.dispose();
-      if (loadedRoot) {
-        loadedRoot.traverse((obj) => {
-          if ((obj as THREE.Mesh).isMesh) {
-            const mesh = obj as THREE.Mesh;
-            mesh.geometry?.dispose();
-            const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
-            for (const mat of mats) {
-              mat?.dispose();
-            }
-          }
-        });
-      }
+      disposeTree(scene);
+      environment.dispose();
       renderer.dispose();
-      container.innerHTML = "";
+      renderer.forceContextLoss();
+      renderer.domElement.remove();
     };
-  }, [glbUrl, resetCounter]);
+  }, [url]);
 
   return (
-    <div className="space-y-2">
-      <div className="relative h-[400px] w-full overflow-hidden rounded-xl border border-slate-200 bg-slate-100">
-        <div
-          ref={containerRef}
-          className="h-full w-full"
-          aria-label={`Interactive 3D preview of ${assetName}`}
-        />
-        {status === "loading" && (
-          <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-slate-100/80 text-sm text-slate-600">
-            Loading 3D GLB model…
-          </div>
-        )}
-        {status === "error" && (
-          <div className="absolute inset-0 flex flex-col items-center justify-center bg-slate-100 p-4 text-center text-sm text-red-700">
-            <p className="font-medium">Unable to render interactive 3D preview</p>
-            <p className="mt-1 text-xs text-slate-600">{errorText}</p>
-          </div>
-        )}
-      </div>
-      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
-        <span>
-          Drag to orbit · Scroll to zoom · Right-drag to pan
-          {meshStats ? ` · ${meshStats.meshes} meshes · ${meshStats.triangles.toLocaleString("en-US")} triangles` : ""}
-        </span>
-        <Button type="button" variant="outline" size="sm" onClick={() => setResetCounter((c) => c + 1)}>
-          <RotateCcw className="h-3.5 w-3.5" />
+    <>
+      <div
+        ref={container}
+        role="img"
+        tabIndex={0}
+        aria-label={`3D view of ${name}. Drag or hold Shift with the arrow keys to rotate. Scroll or pinch to zoom.`}
+        className="absolute inset-0"
+      />
+      {isReady ? (
+        <Button variant="outline" className="absolute right-4 bottom-4" onClick={() => reset.current?.()}>
           Reset view
         </Button>
-      </div>
-    </div>
+      ) : (
+        <>
+          {poster}
+          <p role="status" className="absolute right-4 bottom-4 rounded-md bg-bg px-4 py-2.5 text-sm">
+            Loading 3D…
+          </p>
+        </>
+      )}
+    </>
   );
 }

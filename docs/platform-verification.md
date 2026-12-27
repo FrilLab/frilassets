@@ -11,7 +11,7 @@ Checks used the real Workers runtime with local D1 and R2 storage, HTTPS with a 
 | Import | All 21 packages, 25,406,063 bytes. Every file was downloaded again and matched, and every manifest field round-tripped. Nothing became public |
 | Access control | Every admin route refuses missing tokens. Wrong signature, algorithm, key, expiry, audience, issuer and email are refused, as are cross-site changes and local keys outside local development |
 | Uploads | Wrong bytes, checksums, paths, types and sizes are refused and leave nothing stored. Simultaneous uploads stay within the budget |
-| Release | Approval is tied to one revision. Storage failure, interruption and four simultaneous releases expose nothing partial and lose nothing |
+| Release | Approval is tied to one revision. Storage failure, interruption and four simultaneous releases expose nothing partial and lose nothing. Retiring one version cannot hide another that is released at the same moment |
 | Privacy | Private files, unapproved prompts and sourcing notes do not appear in pages, API responses, manifests or the public bucket |
 | Compatibility | `scripts/build_registry.py` rebuilt identical Registry v2 items from the published packages |
 | FrilAdd 0.2.3 | Verify, search, info, JSON output, dry run, managed install, change detection, conflict protection, exact restore from an old snapshot, and update |

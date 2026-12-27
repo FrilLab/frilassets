@@ -179,6 +179,30 @@ it("serializes concurrent releases so no registry entry is lost", async () => {
   expect(listed).toEqual([...listed].sort());
 });
 
+it("does not hide a new release when an older version is retired at the same moment", async () => {
+  const id = "image/overlap";
+  await h.draft(id);
+  await h.upload(id, "image.png", png("overlap-1"));
+  await h.publish(id);
+  await h.admin("POST", `assets/${id}/versions`, { version: "2.0.0" }, 201);
+  await h.upload(id, "image.png", png("overlap-2"));
+  // Finish the new release while the retirement is storing its registry snapshot.
+  const { head } = h.env.PUBLIC_BUCKET;
+  let interrupted = false;
+  h.env.PUBLIC_BUCKET.head = async (key) => {
+    h.env.PUBLIC_BUCKET.head = head;
+    interrupted = true;
+    await h.publish(id);
+    return head(key);
+  };
+  await setStatus(id, "1.0.0", "retired", 409);
+  expect(interrupted).toBe(true);
+  expect(await get<AssetDetail>(`/api/assets/${id}`)).toMatchObject({ version: "2.0.0" });
+  expect(itemsOf((await latestRegistry()).text).find((item) => item.id === "image.overlap")?.version).toBe("2.0.0");
+  await setStatus(id, "1.0.0", "retired");
+  expect(await get<AssetDetail>(`/api/assets/${id}`)).toMatchObject({ version: "2.0.0" });
+});
+
 it("publishes identical bytes once, however many assets use them", async () => {
   for (const id of ["image/same-a", "image/same-b"]) {
     await h.draft(id);

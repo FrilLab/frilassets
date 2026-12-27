@@ -123,7 +123,7 @@ export async function publish(env: Env, actor: string, id: string, request: Requ
         `INSERT INTO asset_files (asset_id, version, path, role, is_public, bucket, sha256, size, mime, created_at)
          VALUES (?, ?, ?, 'manifest', 1, 'public', ?, ?, ?, ?)`
       ).bind(id, row.version, manifestRow.path, manifestRow.sha256, manifestRow.size, manifestRow.mime, startedAt),
-      env.DB.prepare("UPDATE assets SET updated_at = ? WHERE id = ?").bind(startedAt, id),
+      env.DB.prepare("UPDATE assets SET revision = revision + 1, updated_at = ? WHERE id = ?").bind(startedAt, id),
       // The foreign key rejects this, and the whole batch, if the version row above was not created.
       ...catalogStatements(env, id, { manifest, files, publishedAt: startedAt }),
       env.DB.prepare("UPDATE publish_operations SET state = 'completed', updated_at = ? WHERE id = ?").bind(new Date().toISOString(), operation),
@@ -149,7 +149,7 @@ export async function setVersionStatus(env: Env, actor: string, id: string, requ
   const { version, status, reason } = await readJson(request);
   if (status !== "retired" && status !== "revoked" && status !== "released") throw new HttpError(400, "Unknown status");
   if (typeof reason !== "string" || !reason.trim() || reason.length > 500) throw new HttpError(400, "Enter a reason");
-  await requireAsset(env, id);
+  const { revision } = await requireAsset(env, id);
   const rows = await env.DB.prepare(
     "SELECT version, status, manifest_json, item_json, published_at FROM asset_versions WHERE asset_id = ? ORDER BY published_at DESC"
   )
@@ -170,9 +170,12 @@ export async function setVersionStatus(env: Env, actor: string, id: string, requ
     env.DB.prepare("UPDATE asset_versions SET status = ?, status_reason = ?, status_changed_at = ? WHERE asset_id = ? AND version = ?").bind(
       status, reason.trim(), now, id, target.version
     ),
-    env.DB.prepare("UPDATE assets SET updated_at = ? WHERE id = ?").bind(now, id),
+    // Aborts if a release or another change finished meanwhile, because `next` could then be wrong.
+    env.DB.prepare("UPDATE assets SET revision = CASE WHEN revision = ? THEN revision + 1 ELSE 0 END, updated_at = ? WHERE id = ?").bind(revision, now, id),
     ...catalogStatements(env, id, release ?? null),
     audit(env, actor, status === "released" ? "relist" : status === "retired" ? "retire" : "revoke", id, { version: target.version, reason: reason.trim() }),
-  ]);
+  ]).catch((error: unknown) => {
+    throw isConstraintError(error) ? new HttpError(409, "This asset changed meanwhile. Reload and try again.") : error;
+  });
   return adminAsset(env, id);
 }

@@ -2,7 +2,7 @@
   "assets": [
     {
       "aliases": [],
-      "assetLicense": null,
+      "assetLicense": "CC0-1.0",
       "capabilities": [
         "scalable-vector",
         "transparent-background"
@@ -31,7 +31,6 @@
         "icon",
         "infrastructure",
         "network",
-        "svg",
         "technology",
         "uplink"
       ],
@@ -49,7 +48,7 @@
     },
     {
       "aliases": [],
-      "assetLicense": null,
+      "assetLicense": "CC0-1.0",
       "capabilities": [
         "scalable-vector",
         "transparent-background"
@@ -79,7 +78,6 @@
         "protection",
         "security",
         "shield",
-        "svg",
         "technology"
       ],
       "themes": [
@@ -96,7 +94,7 @@
     },
     {
       "aliases": [],
-      "assetLicense": null,
+      "assetLicense": "CC0-1.0",
       "capabilities": [
         "scalable-vector",
         "transparent-background"
@@ -125,7 +123,6 @@
         "frillab",
         "icon",
         "security",
-        "svg",
         "technology",
         "warning"
       ],
@@ -143,7 +140,7 @@
     },
     {
       "aliases": [],
-      "assetLicense": null,
+      "assetLicense": "CC0-1.0",
       "capabilities": [
         "scalable-vector",
         "transparent-background"
@@ -173,7 +170,6 @@
         "icon",
         "infrastructure",
         "server",
-        "svg",
         "technology"
       ],
       "themes": [
@@ -190,7 +186,7 @@
     },
     {
       "aliases": [],
-      "assetLicense": null,
+      "assetLicense": "CC0-1.0",
       "capabilities": [
         "scalable-vector",
         "transparent-background"
@@ -220,7 +216,6 @@
         "module",
         "package",
         "software",
-        "svg",
         "technology"
       ],
       "themes": [
@@ -237,7 +232,7 @@
     },
     {
       "aliases": [],
-      "assetLicense": null,
+      "assetLicense": "CC0-1.0",
       "capabilities": [
         "scalable-vector",
         "transparent-background"
@@ -265,7 +260,6 @@
         "icon",
         "patch",
         "release",
-        "svg",
         "sync",
         "technology",
         "update"
@@ -284,7 +278,7 @@
     },
     {
       "aliases": [],
-      "assetLicense": null,
+      "assetLicense": "CC0-1.0",
       "capabilities": [
         "scalable-vector",
         "transparent-background"
@@ -313,7 +307,6 @@
         "developer",
         "frillab",
         "icon",
-        "svg",
         "technology",
         "terminal"
       ],
@@ -331,7 +324,7 @@
     },
     {
       "aliases": [],
-      "assetLicense": null,
+      "assetLicense": "CC0-1.0",
       "capabilities": [
         "scalable-vector",
         "transparent-background"
@@ -361,7 +354,6 @@
         "lock",
         "patch",
         "security",
-        "svg",
         "technology",
         "vulnerability"
       ],

@@ -1,9 +1,8 @@
 {
   "id": "wedding-stationery",
-  "name": "Wedding Stationery",
-  "description": "Objects for wedding invitation and stationery projects.",
-  "members": [
-    "stationery/fril-signature-seal",
-    "wedding/wedding-envelope"
+  "name": "Wedding & Invitations",
+  "description": "Envelopes, seals, paper, flowers and frames for invitations and wedding projects.",
+  "match": [
+    "wedding"
   ]
 }

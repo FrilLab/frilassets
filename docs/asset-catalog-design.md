@@ -65,7 +65,12 @@ Use English canonical search terms; localized labels and search synonyms may be 
 
 ## Collections
 
-Collections group assets across types by stable IDs, with a name and optional description. Examples: `wedding-stationery`, `contemporary-museum`, `five-elements`. They contain references, not copied assets. Future references are planning notes, not registered members. Create definitions in `collections/<id>.json` with `id`, `name`, optional `description`, and a `members` array of existing asset IDs. The builder checks references and limits public collection membership to eligible assets.
+Collections group assets across types by stable IDs, with a name and optional description. Examples: `wedding-stationery`, `contemporary-museum`, `five-elements`. They contain references, not copied assets. Future references are planning notes, not registered members. Create definitions in `collections/<id>.json` with `id`, `name`, optional `description`, and one of these:
+
+- `match`: a list of terms. Every asset with at least one of them as a tag, theme, use case or capability belongs to the collection. Prefer this, because new assets join by themselves.
+- `members`: a fixed list of existing asset IDs.
+
+The builder checks references and limits public collection membership to eligible assets.
 
 ## Registry outputs
 
@@ -80,7 +85,7 @@ Run:
 ```sh
 python3 scripts/build_registry.py
 python3 scripts/build_registry.py --check
-npx --yes friladd@0.2.3 registry verify --registry ./registry.json
+npx --yes friladd@0.2.4 registry verify --registry ./registry.json
 ```
 
 To test a model package through the FrilAdd install lifecycle before release, run `scripts/qualify_candidate.py`. It works on a temporary copy and never changes the package's status.

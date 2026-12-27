@@ -10,7 +10,29 @@ FrilAssets owns asset authoring, metadata, provenance, licensing, search, previe
 
 ## Architecture
 
-One Cloudflare Worker serves the React app, the API and all files. There is no other server framework, database or search service.
+One Cloudflare Worker serves everything. `worker.ts` sends each request to one of two parts:
+
+- **Platform** (`src/lib/platform/`): the API, asset files, registry, sitemap and robots file.
+- **Pages** (`src/app/`): a Next.js App Router app, built for Workers with [OpenNext](https://opennext.js.org/cloudflare).
+
+| Path | Responsibility |
+| --- | --- |
+| `src/lib/platform/handler.ts` | Routes |
+| `catalog.ts` | Public search, asset pages, collections |
+| `drafts.ts` | Private drafts, uploads, release blockers |
+| `publish.ts` | Releases, retiring, revoking, registry snapshots |
+| `storage.ts`, `validation.ts` | Stored objects and budget, checks on uploaded bytes |
+| `auth.ts`, `worker.ts` | Maintainer sign-in, page security policy |
+| `src/lib/data.ts` | The only way pages read data. It has no access to drafts |
+| `src/lib/assets/` | Types, formats, Asset Manifest v1, Registry v2 |
+
+### Why the API is not made of Next.js routes
+
+The platform code already had its own tests for 50 MB streamed uploads, range requests, authentication and immutable releases. A [custom Worker](https://opennext.js.org/cloudflare/howtos/custom-worker) lets it run unchanged in front of Next.js, in the same deployment. It also avoids a second Worker and the extra Cloudflare resources that Next.js caching would need.
+
+`next dev` cannot run a custom Worker. Files named `route.dev.ts` connect the same platform code there, and the production build leaves them out.
+
+### Storage
 
 | Part | Responsibility |
 | --- | --- |
@@ -18,6 +40,7 @@ One Cloudflare Worker serves the React app, the API and all files. There is no o
 | Private R2 bucket | Drafts and originals |
 | Public R2 bucket | Approved files, release manifests, registry snapshots |
 | Git | Code, schema, tools, and the original packages until cutover |
+| `public/` | The favicon and, once approved, small samples. Never uploads |
 
 Neither bucket has a public address. The Worker is the only way in, so a draft can never be reached through a storage URL.
 
@@ -27,6 +50,7 @@ Neither bucket has a public address. The Worker is the only way in, so a draft c
 - A version is a draft until it has a row in `asset_versions`. No status field can make it public.
 - `manifest.json` and `registry.json` are generated. Nobody edits them.
 - Files are stored once per bucket under their SHA-256. New versions, snapshots and duplicate files therefore use no extra space.
+- A collection gathers published assets by its `match` terms: any tag, theme, use case or capability. Assets can also be added by hand.
 - Tables only refer to earlier tables. A D1 export cannot be restored otherwise.
 
 ### Types and formats
@@ -64,7 +88,10 @@ Private files, unapproved prompts, sourcing notes and local paths are left out o
 
 | Address | Content | Cache |
 | --- | --- | --- |
-| `/`, `/assets/<type>/<slug>` | Pages with metadata and readable HTML | 1 minute |
+| `/`, `/about` | Home and about | Data for 1 minute, HTML never |
+| `/assets` | Catalog. Search, filters, order, page size and page number are in the address | Same |
+| `/assets/<type>/<slug>` | Asset page | Same |
+| `/collections`, `/collections/<id>` | Collections | Same |
 | `/api/assets`, `/api/assets/<type>/<slug>` | The same data as JSON | 1 minute |
 | `/files/<type>/<slug>/<version>/<path>` | Published files, with range requests | 1 day |
 | `/registry/<sha256>/registry.json` | Immutable registry snapshot | 1 year |
@@ -77,20 +104,30 @@ Private files, unapproved prompts, sourcing notes and local paths are left out o
 - Cloudflare Access protects the maintainer area. The Worker also verifies the token's signature, issuer, audience, expiry and email on every admin request, so reaching the Worker directly does not help.
 - Changes need a same-origin request or an explicit `Authorization` header, which blocks cross-site requests.
 - The local test key works only when `ENVIRONMENT` is `local-dev`.
-- Pages use a strict content security policy. Files are served with a sandbox policy, and source code is always a plain-text download. Uploaded scripts are never run.
+- Pages use a strict content security policy with a new nonce for every response, which is why their HTML is not cached. Files are served with a sandbox policy, and source code is always a plain-text download. Uploaded scripts are never run.
 - Uploads are limited to 50 MB per file and 64 files per version. Details are limited to 64 KB, which keeps every row restorable.
 - A single SQL statement reserves storage before each write, so simultaneous uploads cannot exceed the budget.
 
 ## Search
 
-Each published asset adds its words and tags to an indexed table. Search matches the start of every word. FTS5 was not used because a D1 export cannot include virtual tables, and backups matter more here. Results are paged, up to 48 at a time.
+Each published asset adds its words and tags to an indexed table. Search matches the start of every word. FTS5 was not used because a D1 export cannot include virtual tables, and backups matter more here. Results are paged. The catalog sends 12 assets at a time, and visitors can choose 24 or 48. The API returns 24 by default and never more than 48.
+
+## Languages
+
+English is the default. Korean and Japanese are chosen in the header and stored in a cookie, so addresses, IDs and file names never change. Missing translations fall back to English. Collection names are translated. Asset names and descriptions are shown as written. Search engines see English.
 
 ## FrilAdd
 
-Every release creates a snapshot named after its own SHA-256. The command on an asset page points to the snapshot that contains that exact version, so it keeps working after later releases:
+Every release creates a snapshot named after its own SHA-256. The command on an asset page uses the short address, which leads to the newest snapshot. `--managed` records the exact snapshot and version in the project. The page of an older version shows the full address of the snapshot that contains it.
 
 ```bash
-npx friladd add wedding.wedding-envelope --registry https://<host>/registry/<sha256>/registry.json
+npx friladd add wedding.wedding-envelope --managed --registry https://<host>/registry.json
+```
+
+Since FrilAdd 0.2.4, restoring missing files from a custom HTTPS registry needs approval, because a lock file could have been changed by someone else. Use 0.2.4 or newer: versions 0.2.1 to 0.2.3 skip this check.
+
+```bash
+npx friladd restore --trust-source https://<host>/registry/<sha256>/registry.json
 ```
 
 Registry v2 allows 1,000 items and 1 MiB per snapshot. A typical entry takes about 0.7 KB, so the item limit comes first. Publishing stops with an error at either limit and never drops entries. **Before 800 published assets**, split the registry by asset type, with one address per type. Item IDs and install paths stay the same.

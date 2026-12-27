@@ -15,7 +15,7 @@
 | Sketchfab: `editorial magazine softcover open animated page turn CC0` | `https://sketchfab.com/search?features=downloadable&licenses=7c23a1ba438d4306920229c12afcb5f9&q=magazine+animated` | Various Sketchfab contributors | Individual model pages verified | Downloadable animated page-turn models on Sketchfab are predominantly `CC BY` or paid rather than `CC0`, or use rigid/linearly interpolated planes without 8 independent right-reading artwork UV slots. |
 
 - **Decision**: **Create** (`procedural-blender-python` + reference ES module controller).
-- **Status & License**: `status: "draft"`, `assetLicense: null` pending human visual and rights review per `docs/publication.md`. Generator, controller, and validation code retain the repository `MIT` license.
+- **Status & License**: `status: "draft"` pending human visual review per `docs/publication.md`. The maintainer chose CC0-1.0 on 2026-12-28. Generator, controller, and validation code retain the repository `MIT` license.
 
 ---
 
@@ -154,4 +154,4 @@ NODE_PATH=<path-to-node_modules-with-three-and-playwright> node assets/objects/e
 - **Even interior page counts**: Physical leaves are double-sided (`1 leaf = 2 printed pages`); represent an unprinted final page by supplying blank artwork for page $P$.
 - **High-bulk regime (`300+` pages)**: Validated cleanly through `200` interior pages (`100` leaves, `~17.5 mm` closed height); thicker `300+` page volumes typically require multi-signature hollow-back book construction.
 - **Physical mobile hardware**: Physical iOS and Android handset frame rates remain **NOT TESTED** (no mobile device attached to this workspace).
-- **Draft status**: Asset remains `status: "draft"` and `assetLicense: null` pending human visual and rights review.
+- **Draft status**: Asset remains `status: "draft"` pending human visual review.

@@ -15,6 +15,7 @@ During the [hosted platform transition](hosted-asset-platform.md), these retenti
 | Runtime deliverables | Track optimized exports required by consumers (`model.glb`, `image.png`, `texture.png`, `sprite.png`), including external dependencies if not embedded. |
 | Metadata | Track manifest, actual validation results, version, license scope and provenance. |
 | Catalog preview | Track one representative preview by default (or reuse the runtime PNG/SVG when appropriate; do not create redundant duplicate previews). |
+| Website samples | Track the copies in `public/samples/` that `npm run samples` makes from approved packages. Never edit them by hand. See [asset layout](asset-layout.md#website-samples). |
 | Diagnostic outputs | Keep local under root `.work/<asset-id>/`; commit only when justified as durable documentation or release evidence. |
 
 A generated file is not automatically disposable. Preserve non-deterministic AI originals, unique hand edits, essential source references, and any input that cannot reliably be regenerated. Never discard license or sourcing records. When a PNG serves as both canonical source and runtime deliverable without post-processing, keep that single file rather than creating duplicate PNG/WebP/JPG copies. When post-processing changes the generated image, retain the distinct original source separately. Consolidate notes into the manifest only if no information is lost; retain `notes.md` or a separate sourcing record when appropriate.

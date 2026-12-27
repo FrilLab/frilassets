@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Software Package">
+  <title>Software Package</title>
+  <path d="M32 8L53 19.5V44.5L32 56L11 44.5V19.5L32 8Z" fill="#1186CE" fill-opacity="0.16" stroke="#1186CE" stroke-width="2.75" stroke-linejoin="round"/>
+  <path d="M11 19.5L32 31L53 19.5" fill="none" stroke="#1186CE" stroke-width="2.75" stroke-linejoin="round"/>
+  <path d="M32 31V56" fill="none" stroke="#1186CE" stroke-width="2.75" stroke-linecap="round"/>
+  <path d="M21.5 13.75L42.5 25.25V34.5" fill="none" stroke="#FFCD49" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="42.5" cy="37.5" r="2.2" fill="#FFCD49"/>
+</svg>

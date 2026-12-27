@@ -2,8 +2,14 @@
   "assets": [
     {
       "aliases": [],
-      "assetLicense": null,
+      "assetLicense": "CC0-1.0",
       "category": "architecture",
+      "collections": [
+        "backgrounds"
+      ],
+      "creationMethods": [
+        "procedural"
+      ],
       "description": "Daylit museum hall with a pitched skylight and exhibition anchors.",
       "id": "architecture/museum-open-hall",
       "manifest": "assets/architecture/museum-open-hall/manifest.json",
@@ -11,22 +17,32 @@
       "preview": "assets/architecture/museum-open-hall/preview.webp",
       "status": "draft",
       "tags": [
+        "architecture",
+        "building",
+        "concrete",
+        "exhibition",
         "gallery",
+        "hall",
+        "interior",
         "museum",
+        "room",
         "skylight"
       ],
       "themes": [
-        "contemporary"
+        "contemporary",
+        "minimal"
       ],
       "type": "model",
       "useCases": [
-        "exhibition"
+        "background",
+        "exhibition",
+        "product-preview"
       ],
       "version": "0.3.0"
     },
     {
       "aliases": [],
-      "assetLicense": null,
+      "assetLicense": "CC0-1.0",
       "capabilities": [
         "scalable-vector",
         "transparent-background"
@@ -55,7 +71,6 @@
         "icon",
         "infrastructure",
         "network",
-        "svg",
         "technology",
         "uplink"
       ],
@@ -73,7 +88,7 @@
     },
     {
       "aliases": [],
-      "assetLicense": null,
+      "assetLicense": "CC0-1.0",
       "capabilities": [
         "scalable-vector",
         "transparent-background"
@@ -103,7 +118,6 @@
         "protection",
         "security",
         "shield",
-        "svg",
         "technology"
       ],
       "themes": [
@@ -120,7 +134,7 @@
     },
     {
       "aliases": [],
-      "assetLicense": null,
+      "assetLicense": "CC0-1.0",
       "capabilities": [
         "scalable-vector",
         "transparent-background"
@@ -149,7 +163,6 @@
         "frillab",
         "icon",
         "security",
-        "svg",
         "technology",
         "warning"
       ],
@@ -167,7 +180,7 @@
     },
     {
       "aliases": [],
-      "assetLicense": null,
+      "assetLicense": "CC0-1.0",
       "capabilities": [
         "scalable-vector",
         "transparent-background"
@@ -197,7 +210,6 @@
         "icon",
         "infrastructure",
         "server",
-        "svg",
         "technology"
       ],
       "themes": [
@@ -214,7 +226,7 @@
     },
     {
       "aliases": [],
-      "assetLicense": null,
+      "assetLicense": "CC0-1.0",
       "capabilities": [
         "scalable-vector",
         "transparent-background"
@@ -244,7 +256,6 @@
         "module",
         "package",
         "software",
-        "svg",
         "technology"
       ],
       "themes": [
@@ -261,7 +272,7 @@
     },
     {
       "aliases": [],
-      "assetLicense": null,
+      "assetLicense": "CC0-1.0",
       "capabilities": [
         "scalable-vector",
         "transparent-background"
@@ -289,7 +300,6 @@
         "icon",
         "patch",
         "release",
-        "svg",
         "sync",
         "technology",
         "update"
@@ -308,7 +318,7 @@
     },
     {
       "aliases": [],
-      "assetLicense": null,
+      "assetLicense": "CC0-1.0",
       "capabilities": [
         "scalable-vector",
         "transparent-background"
@@ -337,7 +347,6 @@
         "developer",
         "frillab",
         "icon",
-        "svg",
         "technology",
         "terminal"
       ],
@@ -355,7 +364,7 @@
     },
     {
       "aliases": [],
-      "assetLicense": null,
+      "assetLicense": "CC0-1.0",
       "capabilities": [
         "scalable-vector",
         "transparent-background"
@@ -385,7 +394,6 @@
         "lock",
         "patch",
         "security",
-        "svg",
         "technology",
         "vulnerability"
       ],
@@ -403,8 +411,13 @@
     },
     {
       "aliases": [],
-      "assetLicense": null,
+      "assetLicense": "CC0-1.0",
       "category": "backgrounds",
+      "collections": [
+        "backgrounds",
+        "editorial",
+        "wedding-stationery"
+      ],
       "creationMethods": [
         "ai-generated"
       ],
@@ -419,10 +432,14 @@
       "status": "draft",
       "tags": [
         "background",
+        "cloth",
+        "drapery",
         "fabric",
         "ivory",
         "luxury",
-        "silk"
+        "satin",
+        "silk",
+        "white"
       ],
       "themes": [
         "editorial",
@@ -437,11 +454,15 @@
     },
     {
       "aliases": [],
-      "assetLicense": null,
+      "assetLicense": "CC0-1.0",
       "capabilities": [
         "transparent-background"
       ],
       "category": "botanical",
+      "collections": [
+        "botanical",
+        "wedding-stationery"
+      ],
       "creationMethods": [
         "ai-assisted",
         "ai-generated"
@@ -457,8 +478,11 @@
       "status": "draft",
       "tags": [
         "botanical",
+        "cutout",
+        "floral",
         "flower",
         "nature",
+        "plant",
         "rose",
         "white"
       ],
@@ -475,11 +499,15 @@
     },
     {
       "aliases": [],
-      "assetLicense": null,
+      "assetLicense": "CC0-1.0",
       "capabilities": [
         "transparent-background"
       ],
       "category": "frames",
+      "collections": [
+        "editorial",
+        "wedding-stationery"
+      ],
       "creationMethods": [
         "ai-assisted",
         "ai-generated"
@@ -494,10 +522,15 @@
       "preview": "images/frame-gold-classic/image.png",
       "status": "draft",
       "tags": [
+        "border",
         "classic",
+        "cutout",
+        "decorative",
         "frame",
         "gold",
+        "ornate",
         "overlay",
+        "picture-frame",
         "vintage"
       ],
       "themes": [
@@ -515,12 +548,13 @@
     },
     {
       "aliases": [],
-      "assetLicense": null,
+      "assetLicense": "CC0-1.0",
       "capabilities": [
         "scalable-vector"
       ],
       "category": "illustrations",
       "collections": [
+        "backgrounds",
         "security-tech-media"
       ],
       "creationMethods": [
@@ -546,7 +580,6 @@
         "frillab",
         "radar",
         "security",
-        "svg",
         "technology",
         "vertical"
       ],
@@ -564,12 +597,13 @@
     },
     {
       "aliases": [],
-      "assetLicense": null,
+      "assetLicense": "CC0-1.0",
       "capabilities": [
         "scalable-vector"
       ],
       "category": "backgrounds",
       "collections": [
+        "backgrounds",
         "security-tech-media"
       ],
       "creationMethods": [
@@ -594,7 +628,6 @@
         "circuit",
         "frillab",
         "grid",
-        "svg",
         "technology",
         "vertical"
       ],
@@ -612,13 +645,14 @@
     },
     {
       "aliases": [],
-      "assetLicense": null,
+      "assetLicense": "CC0-1.0",
       "capabilities": [
         "scalable-vector",
         "transparent-background"
       ],
       "category": "frames",
       "collections": [
+        "backgrounds",
         "security-tech-media"
       ],
       "creationMethods": [
@@ -643,7 +677,6 @@
         "frillab",
         "hud",
         "overlay",
-        "svg",
         "technology",
         "vertical"
       ],
@@ -661,12 +694,13 @@
     },
     {
       "aliases": [],
-      "assetLicense": null,
+      "assetLicense": "CC0-1.0",
       "capabilities": [
         "scalable-vector"
       ],
       "category": "backgrounds",
       "collections": [
+        "backgrounds",
         "security-tech-media"
       ],
       "creationMethods": [
@@ -691,7 +725,6 @@
         "frillab",
         "mesh",
         "network",
-        "svg",
         "technology",
         "vertical",
         "wave"
@@ -710,11 +743,17 @@
     },
     {
       "aliases": [],
-      "assetLicense": null,
+      "assetLicense": "CC0-1.0",
       "capabilities": [
         "animated"
       ],
       "category": "publications",
+      "collections": [
+        "editorial"
+      ],
+      "creationMethods": [
+        "procedural"
+      ],
       "description": "Perfect-bound A4 magazine with a six-clip page-turn and cover lifecycle.",
       "id": "objects/editorial-magazine",
       "manifest": "assets/objects/editorial-magazine/manifest.json",
@@ -722,8 +761,14 @@
       "preview": "assets/objects/editorial-magazine/preview.webp",
       "status": "draft",
       "tags": [
+        "animated",
+        "book",
+        "editorial",
         "magazine",
+        "mockup",
+        "page-turn",
         "paper",
+        "print",
         "publication"
       ],
       "themes": [
@@ -737,11 +782,15 @@
     },
     {
       "aliases": [],
-      "assetLicense": null,
+      "assetLicense": "CC0-1.0",
       "capabilities": [
         "transparent-background"
       ],
       "category": "elements",
+      "collections": [
+        "botanical",
+        "wedding-stationery"
+      ],
       "creationMethods": [
         "ai-assisted",
         "ai-generated"
@@ -756,9 +805,13 @@
       "preview": "sprites/particle-rose-petal/sprite.png",
       "status": "draft",
       "tags": [
+        "cutout",
+        "falling",
+        "floral",
         "flower",
         "particle",
         "petal",
+        "pink",
         "rose",
         "sprite"
       ],
@@ -775,13 +828,16 @@
     },
     {
       "aliases": [],
-      "assetLicense": null,
+      "assetLicense": "CC-BY-4.0",
       "capabilities": [
         "recolorable"
       ],
       "category": "stationery",
       "collections": [
         "wedding-stationery"
+      ],
+      "creationMethods": [
+        "procedural"
       ],
       "description": "Pressed wax seal with a raised emblem and customizable wax finish.",
       "id": "stationery/fril-signature-seal",
@@ -791,7 +847,14 @@
       "status": "draft",
       "tags": [
         "emblem",
+        "envelope",
+        "invitation",
+        "laurel",
+        "monogram",
+        "red",
         "seal",
+        "stamp",
+        "stationery",
         "wax"
       ],
       "themes": [
@@ -805,11 +868,16 @@
     },
     {
       "aliases": [],
-      "assetLicense": null,
+      "assetLicense": "CC0-1.0",
       "capabilities": [
         "tileable"
       ],
       "category": "surfaces",
+      "collections": [
+        "backgrounds",
+        "editorial",
+        "wedding-stationery"
+      ],
       "creationMethods": [
         "ai-generated",
         "procedural"
@@ -825,10 +893,14 @@
       "status": "draft",
       "tags": [
         "cotton",
+        "fiber",
         "ivory",
         "paper",
+        "seamless",
         "stationery",
-        "texture"
+        "surface",
+        "texture",
+        "tileable"
       ],
       "themes": [
         "editorial",
@@ -844,7 +916,7 @@
     },
     {
       "aliases": [],
-      "assetLicense": null,
+      "assetLicense": "CC0-1.0",
       "capabilities": [
         "recolorable"
       ],
@@ -864,8 +936,13 @@
       "status": "draft",
       "tags": [
         "envelope",
+        "invitation",
+        "ivory",
         "letter",
-        "paper"
+        "mail",
+        "paper",
+        "stationery",
+        "wedding"
       ],
       "themes": [
         "wedding"
@@ -878,6 +955,40 @@
     }
   ],
   "collections": [
+    {
+      "description": "Backdrops, textures and overlays for slides, video, print and websites.",
+      "id": "backgrounds",
+      "members": [
+        "architecture/museum-open-hall",
+        "image/background-white-silk",
+        "image/security-radar-backdrop",
+        "image/tech-grid-vertical-bg",
+        "image/tech-hud-frame-vertical",
+        "image/tech-network-wave-bg",
+        "texture/texture-handmade-paper"
+      ],
+      "name": "Backgrounds & Surfaces"
+    },
+    {
+      "description": "Flowers and petals with transparent backgrounds for layouts and motion.",
+      "id": "botanical",
+      "members": [
+        "image/flower-rose-white",
+        "sprite/particle-rose-petal"
+      ],
+      "name": "Botanical"
+    },
+    {
+      "description": "Paper, frames and publications for magazines, portfolios and product previews.",
+      "id": "editorial",
+      "members": [
+        "image/background-white-silk",
+        "image/frame-gold-classic",
+        "objects/editorial-magazine",
+        "texture/texture-handmade-paper"
+      ],
+      "name": "Editorial & Print"
+    },
     {
       "description": "Reusable FrilLab-branded vector icons and 9:16 vertical abstract technology graphics for security briefings, developer updates, and vertical video.",
       "id": "security-tech-media",
@@ -898,13 +1009,18 @@
       "name": "Security & Technology Media"
     },
     {
-      "description": "Objects for wedding invitation and stationery projects.",
+      "description": "Envelopes, seals, paper, flowers and frames for invitations and wedding projects.",
       "id": "wedding-stationery",
       "members": [
+        "image/background-white-silk",
+        "image/flower-rose-white",
+        "image/frame-gold-classic",
+        "sprite/particle-rose-petal",
         "stationery/fril-signature-seal",
+        "texture/texture-handmade-paper",
         "wedding/wedding-envelope"
       ],
-      "name": "Wedding Stationery"
+      "name": "Wedding & Invitations"
     }
   ],
   "schemaVersion": 1

@@ -1,0 +1,8 @@
+{
+  "id": "botanical",
+  "name": "Botanical",
+  "description": "Flowers and petals with transparent backgrounds for layouts and motion.",
+  "match": [
+    "botanical"
+  ]
+}

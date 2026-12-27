@@ -56,6 +56,12 @@ One assembled GLB may contain multiple meshes, material slots, nodes and animati
 
 The examples above describe canonical package files, not a requirement to commit every generated output. Keep one catalog preview by default (or use the runtime image/sprite/icon directly when appropriate). Put diagnostic previews and temporary outputs under the ignored root `.work/<asset-id>/` directory. Keep non-reproducible sources and required external dependencies. See [asset file policy](asset-file-policy.md) for the detailed inclusion rules and consumer file boundaries.
 
+## Website samples
+
+`public/samples/{models,images,textures,sprites,icons}/<slug>/` holds copies that the website serves directly. The package stays the original. `npm run samples` creates the copies, and a test fails if one differs from its package.
+
+A package qualifies when its manifest has `validation.rightsReview: true` and an `assetLicense`, `assetLicenseFiles` names every copied file, runtime files are at most 1 MiB each, and previews at most 500 KB. `public/samples/index.json` records the source package, version, license and SHA-256 of each file. Run it again after changing a package. Larger packages are left out: the museum, the magazine, the silk background and the paper texture.
+
 ## Catalog layout
 
 Use shallow type-root/slug paths for new packages and preserve existing paths and IDs. Manage categories, themes, creation methods, and use cases in [catalog metadata](asset-catalog-design.md). Consult [type-specific package requirements](asset-package-requirements.md) when deciding what to track.

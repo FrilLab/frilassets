@@ -1,33 +1,65 @@
+<p>
+  <img src="public/frilassets.svg" alt="FrilAssets by FrilLab" width="280">
+</p>
+
 # FrilAssets
 
-An AI-focused, open digital asset library showcasing reusable 3D models, images, textures, sprites, materials, and creation resources, with reviewed assets released under CC0.
+The website for finding, previewing and downloading reusable 3D models, images, textures, sprites and icons, together with the asset packages it publishes.
 
-FrilAssets primarily highlights **AI-generated**, **AI-assisted**, and **procedural** assets alongside **handmade**, **adapted**, and **imported** works. AI usage is not mandatory; what differentiates FrilAssets is sharing both clean runtime deliverables and transparent, legally publishable creation resources (prompts, model/tool records, Blender/Python generators, editable vectors, shaders, and creation notes) whenever available.
+**Status:** the website runs locally and is not deployed yet. The assets have licenses, but none is released yet.
 
-## Hosted platform and web application
+## Run the website
 
-[`web/`](web/README.md) contains the public asset catalog and the maintainer area. It runs locally and is **not deployed yet**. Read the [architecture](docs/hosted-asset-platform.md), the [operations guide](docs/platform-operations.md) and the [verification record](docs/platform-verification.md).
+Requires Node.js 22.18 or newer.
 
-Git packages remain authoritative until a documented cutover. See the [public catalog](registry/public/assets.json) for currently released Git catalog entries.
+```bash
+npm ci
+npm run dev      # http://localhost:3000
+```
 
-## Authoring layout
+The first start creates a local database and a test sign-in for the maintainer area. To fill the site with the packages in this repository, run this in a second terminal:
 
-New packages use shallow technical type roots (`<type-root>/<slug>/`); existing legacy nested model paths and IDs are preserved unchanged:
+```bash
+npm run seed     # local test data only, approves nothing
+```
 
-- `assets/`: 3D model packages (existing legacy nested paths plus `assets/<slug>/` for new packages).
-- `images/`: standalone raster/vector images (`images/<slug>/`).
-- `textures/`: tileable and surface textures (`textures/<slug>/`).
-- `sprites/`: 2D game/animation sprites (`sprites/<slug>/`).
-- `scripts/`: registry builder, tests, and shared tooling.
-- `templates/`: asset metadata, material, and sourcing templates.
-- `docs/`: production, creation-resource, catalog, and platform documentation.
-- `web/`: React/Vite/Workers catalog and admin application.
+To open `/admin`, paste the token from `.wrangler/admin-token`.
 
-Additional type roots (`icons/`, `materials/`, `effects/`, `environments/`, `audio/`) appear only when actual content requires them. Do not organize physical directories by use case (such as wedding or game); use manifest metadata (`category`, `tags`, `themes`, `useCases`, `creationMethods`) and `collections/` for discovery.
+| Command | Purpose |
+| --- | --- |
+| `npm run check` | Lint, types, unit tests and production build |
+| `npm run test:e2e` | Test the built site in Chrome, with FrilAdd, and with a backup and restore. Run `npm run build` first |
+| `npm run test:registry` | Test and verify the Git registry |
+| `npm run preview` | Build and run the site in the Cloudflare runtime |
+| `npm run samples` | Copy approved files to `public/samples/` |
+| `npm run import` | Import packages as private drafts |
 
-See [asset layout](docs/asset-layout.md), [reusable model and customization guidelines](docs/modeling-and-customization.md), [material and texture guidelines](docs/materials-and-textures.md), [image and environment guidelines](docs/images-and-environments.md), [production workflow](docs/production-workflow.md), [publication guidelines](docs/publication.md), and [Collection 001](docs/collections/wedding-stationery.md).
+## What is where
 
-Build the [catalog indexes and FrilAdd registry](docs/asset-catalog-design.md) with `python3 scripts/build_registry.py`. Use `--check` to verify the committed outputs.
+| Path | Content |
+| --- | --- |
+| `src/app/` | Pages |
+| `src/components/`, `src/features/` | Interface: shared components, the catalog and the maintainer area |
+| `src/lib/` | Server code (`platform/`), asset rules (`assets/`) and translations (`i18n/`) |
+| `worker.ts`, `wrangler.jsonc`, `migrations/` | Cloudflare entry point, configuration and database |
+| `public/` | Files served as they are |
+| `tests/` | Unit and end-to-end tests |
+| `assets/`, `images/`, `icons/`, `sprites/`, `textures/` | Asset packages: sources, exports, previews and metadata |
+| `collections/`, `registry/`, `registry.json` | Collections and the generated Git registry |
+| `scripts/`, `templates/` | Tools and metadata templates |
+
+## Documentation
+
+- **Website:** [architecture](docs/hosted-asset-platform.md), [design](docs/design.md), [operations](docs/platform-operations.md), [verification record](docs/platform-verification.md)
+- **Assets:** [layout](docs/asset-layout.md), [files to track](docs/asset-file-policy.md), [package requirements](docs/asset-package-requirements.md), [sourcing](docs/asset-sourcing.md), [production](docs/production-workflow.md), [publication](docs/publication.md)
+- **By type:** [models](docs/modeling-and-customization.md), [materials and textures](docs/materials-and-textures.md), [images and environments](docs/images-and-environments.md)
+- **Registry:** [catalog and FrilAdd contract](docs/asset-catalog-design.md)
+
+## Assets
+
+FrilAssets mainly shows AI-generated, AI-assisted and procedural work, next to handmade, adapted and imported assets. Using AI is not required. Git packages stay authoritative until a documented cutover to the hosted platform.
+
+New packages go in `<type>/<slug>/`. Existing paths and IDs never change. Describe the use of an asset in its metadata, not in its folder name. After a change, run `python3 scripts/build_registry.py`.
 
 ## Creation-resource policy
 

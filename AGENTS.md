@@ -1,6 +1,6 @@
 # Agent instructions
 
-- This repository creates reusable digital assets and is transitioning to a hosted asset catalog and administration application. Read `docs/hosted-asset-platform.md` before implementing the service. The approved baseline is React, Vite, TypeScript, shadcn/ui, Tailwind CSS, Cloudflare Workers Static Assets, D1 and R2; additional frameworks and paid services require approval.
+- The FrilAssets website is the centre of this repository. The app is at the root (`src/`, `worker.ts`), next to the asset packages it publishes. Read `docs/hosted-asset-platform.md` before changing it. The approved baseline is Next.js App Router, React, TypeScript, Tailwind CSS, shadcn/ui, Lucide, Oxlint and npm, running on Cloudflare Workers through OpenNext with D1 and R2. Additional frameworks and paid services require approval.
 - Read `docs/asset-layout.md` and the relevant type-specific guidelines before creating an asset. Use shallow technical type roots for new authoring packages (`assets/<slug>/`, `images/<slug>/`, `textures/<slug>/`, `sprites/<slug>/`, creating other roots only when needed). Keep source, generation code when applicable, exports, previews and metadata together in a single asset directory.
 - Do not provision production cloud resources, change DNS, activate an official provider, or delete legacy packages without explicit approval. Preserve stable asset IDs, reviewed release bytes and existing FrilAdd compatibility.
 - Work on a dedicated branch and do not modify FrilStudio, FrilCraft, FrilRemotion, or FrilAdd. Consult their contracts read-only when relevant.
@@ -10,6 +10,15 @@
 - Never include secrets, private client media, unlicensed references or third-party content without compatible rights. Only mark reviewed assets CC0. A public branch is already public; keep uncleared source material local or in private staging. Do not publish to Sketchfab or other external platforms without approval.
 - Keep public documentation in English. Do not claim unimplemented tools or unverified results.
 - Preserve existing model paths and public mesh names. Do not change shared material files when a model-specific adjustment is sufficient. Document versioned dependencies and do not reference mutable remote URLs at runtime.
+
+## Website
+
+- Develop from the repository root: `npm ci`, `npm run dev`, and `npm run check` before finishing. Run `npm run build && npm run test:e2e` after changing pages, routes, storage or publishing. Never delete or weaken a test to make it pass.
+- Follow `docs/design.md` for the interface. Look at real screens, on mobile and in dark mode too.
+- Next.js changes between versions. Read the guides in `node_modules/next/dist/docs/` instead of relying on memory.
+- Keep server code in `src/lib/platform/` and `src/lib/data.ts`. Components and features never import it; lint enforces this. Use `"use client"` only for small interactive parts.
+- Interface text belongs in `src/lib/i18n/`, in English, Korean and Japanese. The maintainer area stays in English.
+- `public/` is served as it is. Never put uploads, drafts, sources or unreviewed files there. Only `npm run samples` writes to `public/samples/`.
 
 ## Creation-resource policy
 

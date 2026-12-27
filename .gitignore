@@ -5,7 +5,9 @@ __pycache__/
 *.blend2
 *.blend[0-9]*
 node_modules/
-dist/
+.next/
+.open-next/
+next-env.d.ts
 *.tsbuildinfo
 .env
 .env.*

@@ -1,29 +1,31 @@
 # Platform verification record
 
-What was checked on 2026-12-28 for the [hosted asset platform](hosted-asset-platform.md), and what was not. Repeat it with the commands in [`web/README.md`](../web/README.md).
+What was checked on 2026-12-28 for the [hosted asset platform](hosted-asset-platform.md), and what was not. Repeat it with `npm run check`, `npm run test:registry` and `npm run test:e2e`.
 
 ## Implemented and verified locally
 
-Checks used the real Workers runtime with local D1 and R2 storage, HTTPS with a temporary certificate, and Chrome.
+Checks used the production build in the Workers runtime with local D1 and R2 storage, HTTPS with a temporary certificate, and Chrome.
 
 | Area | Evidence |
 | --- | --- |
-| Import | All 21 packages, 25,419,848 bytes. Every file was downloaded again and matched, and every manifest field round-tripped. Nothing became public |
+| Import | All 21 packages, 25,420,348 bytes. Every file was downloaded again and matched, and every manifest field round-tripped. Nothing became public |
 | Access control | Every admin route refuses missing tokens. Wrong signature, algorithm, key, expiry, audience, issuer and email are refused, as are cross-site changes and local keys outside local development |
 | Uploads | Wrong bytes, checksums, paths, types and sizes are refused and leave nothing stored. Simultaneous uploads stay within the budget |
 | Release | Approval is tied to one revision. Storage failure, interruption and four simultaneous releases expose nothing partial and lose nothing. Retiring one version cannot hide another that is released at the same moment |
 | Privacy | Private files, unapproved prompts and sourcing notes do not appear in pages, API responses, manifests or the public bucket |
 | Compatibility | `scripts/build_registry.py` rebuilt identical Registry v2 items from the published packages |
-| FrilAdd 0.2.3 | Verify, search, info, JSON output, dry run, managed install, change detection, conflict protection, exact restore from an old snapshot, and update |
+| FrilAdd 0.2.4 | The released program, with a downloaded copy of the registry: verify, search, info, JSON output, dry run, managed install, change detection, conflict protection, exact restore from an old snapshot, and update |
 | Recovery | A backup restored into an empty environment gave the same registry, published files and asset list |
 | Search | 5,000 generated assets: indexed lookups, with an average under 150 ms enforced by a test |
-| Website | Search, back button, 3D view, viewer failure, 360 px width, light and dark themes. No browser errors |
+| Website | Home search, filters, shared links, back button, copying the FrilAdd command, 3D view, viewer failure, keyboard skip link, languages, 360 px width, light and dark themes. No browser errors |
+| Search engines | Own title, description and canonical address per page, structured data, sitemap, real 404s, and `noindex` for filtered lists and `/admin` |
+| Page security | Every script carries the nonce of its response. Hostile asset names stay text. Draft details do not appear in pages or in Next.js page data |
 
-FrilAdd was built from unmodified v0.2.3 source with one extra build feature, because the released program trusts only public certificates.
+The released FrilAdd accepts only HTTPS addresses with a public certificate, so it could not install directly from the local site. The same steps also passed over HTTPS with FrilAdd built from v0.2.4 source to trust the test certificate. That run also covered restoring with `--trust-source`, and installing through the short `/registry.json` address, which locks the exact snapshot. To repeat it, build FrilAdd with `cargo build --features reqwest/rustls-tls-native-roots` and set `FRILADD_BIN`.
 
 ### Wedding Envelope pilot
 
-The platform refused to publish the envelope as imported: its manifest names no license, because the rights review is still open. That is the correct result.
+The platform refused to publish the envelope without a license, and without an approval of every review. That is the correct result. The maintainer chose CC0 for it on 2026-12-28.
 
 The rest of the pilot used test values and a note reading "TEST ONLY" in temporary storage, which was then deleted. It proves the workflow. **It does not approve the asset or clear its rights.** The installed GLB matched the repository file exactly.
 
@@ -32,14 +34,14 @@ A separate review of the envelope found that its flap cannot close flat without 
 ## Implemented, not verified on hosted infrastructure
 
 - Sign-in through a real Cloudflare Access application
-- D1, R2, cache and CPU limits on Cloudflare
+- D1, R2, cache and CPU limits on Cloudflare, above all the CPU time of Next.js pages
 - Installing with the released FrilAdd program from a public address
 - Remote backup and restore, which use the same commands with `--remote`
 
 ## Blocked
 
 - **By infrastructure approval:** creating Cloudflare resources, a domain and the first deployment.
-- **By maintainer decisions:** all 21 packages are drafts. Each needs a rights review, and any release needs explicit approval.
+- **By maintainer decisions:** all 21 packages are drafts. On 2026-12-28 the maintainer chose CC0-1.0 for 20 of them and CC-BY-4.0 for the Fril Signature Seal. Each release still needs explicit approval.
 
 ## Deferred
 

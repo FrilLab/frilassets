@@ -1,0 +1,177 @@
+{
+  "samples": [
+    {
+      "id": "stationery/fril-signature-seal",
+      "version": "0.1.0",
+      "license": "CC-BY-4.0",
+      "source": "assets/stationery/fril-signature-seal",
+      "path": "models/fril-signature-seal",
+      "files": {
+        "LICENSE.txt": "8e2bd65a9ec7466d4f97e18de42e203297c1f23984f3560c22065fbec964c12d",
+        "model.glb": "325346f8b244f917eabda355ec843fc1f8cd0a931e5bbe9aeca778523d3ccc00",
+        "preview.webp": "60260490c90bb2655caa7542da2ac775dcc77b4078d468a0f785236dee3effa9"
+      }
+    },
+    {
+      "id": "wedding/wedding-envelope",
+      "version": "0.1.0",
+      "license": "CC0-1.0",
+      "source": "assets/wedding/wedding-envelope",
+      "path": "models/wedding-envelope",
+      "files": {
+        "model.glb": "bab195344f4124c46e969f9f50463c222290364f9da556bb3f3a363f898e2496",
+        "preview.webp": "e3b68561fce6fb89e04a86f5f19a2ae027b60ffed0487aa7ba5c10f3a5379feb"
+      }
+    },
+    {
+      "id": "icon/cloud-infrastructure",
+      "version": "0.1.0",
+      "license": "CC0-1.0",
+      "source": "icons/cloud-infrastructure",
+      "path": "icons/cloud-infrastructure",
+      "files": {
+        "icon.svg": "7cb4c43efb6f2a378c2bbfd7d586a9c576e52e1a612053731133513872f27d1a"
+      }
+    },
+    {
+      "id": "icon/security-shield",
+      "version": "0.1.0",
+      "license": "CC0-1.0",
+      "source": "icons/security-shield",
+      "path": "icons/security-shield",
+      "files": {
+        "icon.svg": "feb82178ec4acfdfa38d80553712142d843eafb2862609faad732c48a744933e"
+      }
+    },
+    {
+      "id": "icon/security-warning",
+      "version": "0.1.0",
+      "license": "CC0-1.0",
+      "source": "icons/security-warning",
+      "path": "icons/security-warning",
+      "files": {
+        "icon.svg": "ccac8b556412e990a2a9b3929d271f7d380c989682456791f1b06d9e277c2408"
+      }
+    },
+    {
+      "id": "icon/server-rack",
+      "version": "0.1.0",
+      "license": "CC0-1.0",
+      "source": "icons/server-rack",
+      "path": "icons/server-rack",
+      "files": {
+        "icon.svg": "911e9df813243b1948e7a74db75e04dc5059617b7cd53080799ed2f367678d19"
+      }
+    },
+    {
+      "id": "icon/software-package",
+      "version": "0.1.0",
+      "license": "CC0-1.0",
+      "source": "icons/software-package",
+      "path": "icons/software-package",
+      "files": {
+        "icon.svg": "62dc3e702c6c057b0e16ab1cf3b0fb37db8eac4f1aa3b58651d34f11cab84ea4"
+      }
+    },
+    {
+      "id": "icon/system-update",
+      "version": "0.1.0",
+      "license": "CC0-1.0",
+      "source": "icons/system-update",
+      "path": "icons/system-update",
+      "files": {
+        "icon.svg": "d09ee7ca80b2c235660b8b4bd514aca0b2cef2c393a18c974176485eac2cee39"
+      }
+    },
+    {
+      "id": "icon/terminal-console",
+      "version": "0.1.0",
+      "license": "CC0-1.0",
+      "source": "icons/terminal-console",
+      "path": "icons/terminal-console",
+      "files": {
+        "icon.svg": "3232472b56097bbd605e7d090d61e95fde558def86184e86f8135a7735a0f4e2"
+      }
+    },
+    {
+      "id": "icon/vulnerability-patch",
+      "version": "0.1.0",
+      "license": "CC0-1.0",
+      "source": "icons/vulnerability-patch",
+      "path": "icons/vulnerability-patch",
+      "files": {
+        "icon.svg": "9df9ea1de295aab7dce6c874faacb9854e1e392cf710f2d1b0585a1187e55018"
+      }
+    },
+    {
+      "id": "image/flower-rose-white",
+      "version": "0.1.0",
+      "license": "CC0-1.0",
+      "source": "images/flower-rose-white",
+      "path": "images/flower-rose-white",
+      "files": {
+        "image.png": "06c570bd020719ec55c65ad7ab7c5463ebc4300f5f364b5d09948ae5a530403c"
+      }
+    },
+    {
+      "id": "image/frame-gold-classic",
+      "version": "0.1.0",
+      "license": "CC0-1.0",
+      "source": "images/frame-gold-classic",
+      "path": "images/frame-gold-classic",
+      "files": {
+        "image.png": "c9423d721a099017bebba53ae30b7d80c689459cb4f21a527579154b6a2a630c"
+      }
+    },
+    {
+      "id": "image/security-radar-backdrop",
+      "version": "0.1.0",
+      "license": "CC0-1.0",
+      "source": "images/security-radar-backdrop",
+      "path": "images/security-radar-backdrop",
+      "files": {
+        "image.svg": "2a1742eb71ae12f983f6f0363e1624d46bf4c188f11eb371185292b9c9ec4a35"
+      }
+    },
+    {
+      "id": "image/tech-grid-vertical-bg",
+      "version": "0.1.0",
+      "license": "CC0-1.0",
+      "source": "images/tech-grid-vertical-bg",
+      "path": "images/tech-grid-vertical-bg",
+      "files": {
+        "image.svg": "0bbe6ac58745da8fcd5639fc090dad899b3bf01b324f2246df7a6ed2938e984c"
+      }
+    },
+    {
+      "id": "image/tech-hud-frame-vertical",
+      "version": "0.1.0",
+      "license": "CC0-1.0",
+      "source": "images/tech-hud-frame-vertical",
+      "path": "images/tech-hud-frame-vertical",
+      "files": {
+        "image.svg": "00d3009c85ae4e9e1fb43fdbf92c2f89a1f3d8aa187601d0767ba08f5a6b3a80"
+      }
+    },
+    {
+      "id": "image/tech-network-wave-bg",
+      "version": "0.1.0",
+      "license": "CC0-1.0",
+      "source": "images/tech-network-wave-bg",
+      "path": "images/tech-network-wave-bg",
+      "files": {
+        "image.svg": "637addc4bc0385def7b4985b33518cf5476773fd5cff3ffa99c9e7802da7d3aa"
+      }
+    },
+    {
+      "id": "sprite/particle-rose-petal",
+      "version": "0.1.0",
+      "license": "CC0-1.0",
+      "source": "sprites/particle-rose-petal",
+      "path": "sprites/particle-rose-petal",
+      "files": {
+        "sprite.png": "b138cb74a68680ef99ffe25c3a542ad689e07c4243a131a3f54d8f4576348f1e"
+      }
+    }
+  ]
+}

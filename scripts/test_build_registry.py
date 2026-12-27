@@ -46,6 +46,17 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(json.loads(outputs["registry.json"])["items"], [])
         self.assertEqual(json.loads(outputs["registry/public/assets.json"])["collections"], [])
 
+    def test_collection_members_follow_metadata(self):
+        (self.root / "collections").mkdir()
+        path = self.root / "collections" / "warm.json"
+        path.write_text('{"id":"warm","name":"Warm","match":["flame","unused"]}', encoding="utf-8")
+        group = json.loads(self.generate()["registry/assets.json"])["collections"][0]
+        self.assertEqual(group, {"id": "warm", "name": "Warm", "members": ["icon/fire"]})
+        for definition in ('"match":["water"]', '"match":[]', '"match":["flame"],"members":["icon/fire"]', '"description":"x"'):
+            path.write_text('{"id":"warm","name":"Warm",%s}' % definition, encoding="utf-8")
+            with self.assertRaises(ValueError):
+                self.generate()
+
     def test_release_requires_review_and_explicit_license_scope(self):
         self.manifest.update(status="released", assetLicense="CC0-1.0")
         with self.assertRaisesRegex(ValueError, "rights review"):

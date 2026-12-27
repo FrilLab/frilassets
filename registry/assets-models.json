@@ -2,8 +2,14 @@
   "assets": [
     {
       "aliases": [],
-      "assetLicense": null,
+      "assetLicense": "CC0-1.0",
       "category": "architecture",
+      "collections": [
+        "backgrounds"
+      ],
+      "creationMethods": [
+        "procedural"
+      ],
       "description": "Daylit museum hall with a pitched skylight and exhibition anchors.",
       "id": "architecture/museum-open-hall",
       "manifest": "assets/architecture/museum-open-hall/manifest.json",
@@ -11,26 +17,42 @@
       "preview": "assets/architecture/museum-open-hall/preview.webp",
       "status": "draft",
       "tags": [
+        "architecture",
+        "building",
+        "concrete",
+        "exhibition",
         "gallery",
+        "hall",
+        "interior",
         "museum",
+        "room",
         "skylight"
       ],
       "themes": [
-        "contemporary"
+        "contemporary",
+        "minimal"
       ],
       "type": "model",
       "useCases": [
-        "exhibition"
+        "background",
+        "exhibition",
+        "product-preview"
       ],
       "version": "0.3.0"
     },
     {
       "aliases": [],
-      "assetLicense": null,
+      "assetLicense": "CC0-1.0",
       "capabilities": [
         "animated"
       ],
       "category": "publications",
+      "collections": [
+        "editorial"
+      ],
+      "creationMethods": [
+        "procedural"
+      ],
       "description": "Perfect-bound A4 magazine with a six-clip page-turn and cover lifecycle.",
       "id": "objects/editorial-magazine",
       "manifest": "assets/objects/editorial-magazine/manifest.json",
@@ -38,8 +60,14 @@
       "preview": "assets/objects/editorial-magazine/preview.webp",
       "status": "draft",
       "tags": [
+        "animated",
+        "book",
+        "editorial",
         "magazine",
+        "mockup",
+        "page-turn",
         "paper",
+        "print",
         "publication"
       ],
       "themes": [
@@ -53,13 +81,16 @@
     },
     {
       "aliases": [],
-      "assetLicense": null,
+      "assetLicense": "CC-BY-4.0",
       "capabilities": [
         "recolorable"
       ],
       "category": "stationery",
       "collections": [
         "wedding-stationery"
+      ],
+      "creationMethods": [
+        "procedural"
       ],
       "description": "Pressed wax seal with a raised emblem and customizable wax finish.",
       "id": "stationery/fril-signature-seal",
@@ -69,7 +100,14 @@
       "status": "draft",
       "tags": [
         "emblem",
+        "envelope",
+        "invitation",
+        "laurel",
+        "monogram",
+        "red",
         "seal",
+        "stamp",
+        "stationery",
         "wax"
       ],
       "themes": [
@@ -83,7 +121,7 @@
     },
     {
       "aliases": [],
-      "assetLicense": null,
+      "assetLicense": "CC0-1.0",
       "capabilities": [
         "recolorable"
       ],
@@ -103,8 +141,13 @@
       "status": "draft",
       "tags": [
         "envelope",
+        "invitation",
+        "ivory",
         "letter",
-        "paper"
+        "mail",
+        "paper",
+        "stationery",
+        "wedding"
       ],
       "themes": [
         "wedding"

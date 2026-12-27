@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Cloud Infrastructure">
+  <title>Cloud Infrastructure</title>
+  <path d="M19.5 42H46.5C51.7 42 56 37.9 56 32.8C56 28.2 52.5 24.4 48 23.8C46.7 16.5 40.3 11 32.6 11C25.2 11 19 16.1 17.4 23C12.1 23.7 8 28.1 8 33.4C8 38.2 12 42 16.8 42H19.5Z" fill="#1186CE" fill-opacity="0.16" stroke="#1186CE" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M32 42V51M20 42V49H26M44 42V49H38" fill="none" stroke="#1186CE" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="32" cy="53.5" r="3" fill="#FFCD49"/>
+  <circle cx="20" cy="49" r="2.2" fill="#1186CE"/>
+  <circle cx="44" cy="49" r="2.2" fill="#1186CE"/>
+  <path d="M26 30L32 24L38 30M32 24V35" fill="none" stroke="#FFCD49" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -2,8 +2,13 @@
   "assets": [
     {
       "aliases": [],
-      "assetLicense": null,
+      "assetLicense": "CC0-1.0",
       "category": "backgrounds",
+      "collections": [
+        "backgrounds",
+        "editorial",
+        "wedding-stationery"
+      ],
       "creationMethods": [
         "ai-generated"
       ],
@@ -18,10 +23,14 @@
       "status": "draft",
       "tags": [
         "background",
+        "cloth",
+        "drapery",
         "fabric",
         "ivory",
         "luxury",
-        "silk"
+        "satin",
+        "silk",
+        "white"
       ],
       "themes": [
         "editorial",
@@ -36,11 +45,15 @@
     },
     {
       "aliases": [],
-      "assetLicense": null,
+      "assetLicense": "CC0-1.0",
       "capabilities": [
         "transparent-background"
       ],
       "category": "botanical",
+      "collections": [
+        "botanical",
+        "wedding-stationery"
+      ],
       "creationMethods": [
         "ai-assisted",
         "ai-generated"
@@ -56,8 +69,11 @@
       "status": "draft",
       "tags": [
         "botanical",
+        "cutout",
+        "floral",
         "flower",
         "nature",
+        "plant",
         "rose",
         "white"
       ],
@@ -74,11 +90,15 @@
     },
     {
       "aliases": [],
-      "assetLicense": null,
+      "assetLicense": "CC0-1.0",
       "capabilities": [
         "transparent-background"
       ],
       "category": "frames",
+      "collections": [
+        "editorial",
+        "wedding-stationery"
+      ],
       "creationMethods": [
         "ai-assisted",
         "ai-generated"
@@ -93,10 +113,15 @@
       "preview": "images/frame-gold-classic/image.png",
       "status": "draft",
       "tags": [
+        "border",
         "classic",
+        "cutout",
+        "decorative",
         "frame",
         "gold",
+        "ornate",
         "overlay",
+        "picture-frame",
         "vintage"
       ],
       "themes": [
@@ -114,12 +139,13 @@
     },
     {
       "aliases": [],
-      "assetLicense": null,
+      "assetLicense": "CC0-1.0",
       "capabilities": [
         "scalable-vector"
       ],
       "category": "illustrations",
       "collections": [
+        "backgrounds",
         "security-tech-media"
       ],
       "creationMethods": [
@@ -145,7 +171,6 @@
         "frillab",
         "radar",
         "security",
-        "svg",
         "technology",
         "vertical"
       ],
@@ -163,12 +188,13 @@
     },
     {
       "aliases": [],
-      "assetLicense": null,
+      "assetLicense": "CC0-1.0",
       "capabilities": [
         "scalable-vector"
       ],
       "category": "backgrounds",
       "collections": [
+        "backgrounds",
         "security-tech-media"
       ],
       "creationMethods": [
@@ -193,7 +219,6 @@
         "circuit",
         "frillab",
         "grid",
-        "svg",
         "technology",
         "vertical"
       ],
@@ -211,13 +236,14 @@
     },
     {
       "aliases": [],
-      "assetLicense": null,
+      "assetLicense": "CC0-1.0",
       "capabilities": [
         "scalable-vector",
         "transparent-background"
       ],
       "category": "frames",
       "collections": [
+        "backgrounds",
         "security-tech-media"
       ],
       "creationMethods": [
@@ -242,7 +268,6 @@
         "frillab",
         "hud",
         "overlay",
-        "svg",
         "technology",
         "vertical"
       ],
@@ -260,12 +285,13 @@
     },
     {
       "aliases": [],
-      "assetLicense": null,
+      "assetLicense": "CC0-1.0",
       "capabilities": [
         "scalable-vector"
       ],
       "category": "backgrounds",
       "collections": [
+        "backgrounds",
         "security-tech-media"
       ],
       "creationMethods": [
@@ -290,7 +316,6 @@
         "frillab",
         "mesh",
         "network",
-        "svg",
         "technology",
         "vertical",
         "wave"

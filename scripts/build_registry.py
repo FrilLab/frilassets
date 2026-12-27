@@ -31,6 +31,7 @@ CATEGORIES = {
     "environment": {"studio", "outdoor", "interior"},
     "audio": {"ambience", "music", "sound-effects"},
 }
+FACETS = ("tags", "themes", "useCases", "capabilities")
 CREATION_METHODS = {
     "ai-generated",
     "ai-assisted",
@@ -256,7 +257,7 @@ def read_package(path, root, type_info):
                     and 1 <= len(record["description"].encode("utf-8")) <= 1024,
                     "Description must be 1–1024 UTF-8 bytes")
         require(isinstance(data.get("specifications", {}), dict), "Expected a specifications object")
-        for key in ("tags", "themes", "useCases", "capabilities"):
+        for key in FACETS:
             terms = sorted(set(string_list(data.get(key, []))))
             require(all(len(term) <= 64 and SLUG.fullmatch(term) for term in terms), f"Invalid {key}")
             if terms:
@@ -400,12 +401,21 @@ def build(root):
         checked_path(root, path.relative_to(root).as_posix())
         collection = read_json(path)
         identifier = asset_id(collection["id"])
-        require(identifier == path.stem and {"id", "name", "members"} <= collection.keys()
-                and collection.keys() <= {"id", "name", "description", "members"},
+        require(identifier == path.stem and {"id", "name"} <= collection.keys()
+                and collection.keys() <= {"id", "name", "description", "members", "match"}
+                and ("members" in collection) != ("match" in collection),
                 f"Invalid collection definition: {path}")
         require(isinstance(collection["name"], str) and collection["name"].strip()
                 and isinstance(collection.get("description", ""), str), f"Invalid collection labels: {path}")
-        members = string_list(collection["members"])
+        if "match" in collection:
+            # Every asset with at least one of these terms belongs to the collection.
+            terms = set(string_list(collection.pop("match")))
+            require(terms and all(len(term) <= 64 and SLUG.fullmatch(term) for term in terms), f"Invalid match terms: {path}")
+            members = [key for key, record in records.items()
+                       if terms.intersection(term for facet in FACETS for term in record.get(facet, []))]
+            require(members, f"No asset matches this collection: {path}")
+        else:
+            members = string_list(collection["members"])
         require(len(members) == len(set(members)) and set(members) <= records.keys(),
                 f"Unknown or duplicate collection members: {path}")
         collections.append(collection | {"members": sorted(members)})

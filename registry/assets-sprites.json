@@ -2,11 +2,15 @@
   "assets": [
     {
       "aliases": [],
-      "assetLicense": null,
+      "assetLicense": "CC0-1.0",
       "capabilities": [
         "transparent-background"
       ],
       "category": "elements",
+      "collections": [
+        "botanical",
+        "wedding-stationery"
+      ],
       "creationMethods": [
         "ai-assisted",
         "ai-generated"
@@ -21,9 +25,13 @@
       "preview": "sprites/particle-rose-petal/sprite.png",
       "status": "draft",
       "tags": [
+        "cutout",
+        "falling",
+        "floral",
         "flower",
         "particle",
         "petal",
+        "pink",
         "rose",
         "sprite"
       ],

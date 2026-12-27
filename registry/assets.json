@@ -852,6 +852,10 @@
       "collections": [
         "wedding-stationery"
       ],
+      "creationMethods": [
+        "ai-assisted",
+        "procedural"
+      ],
       "description": "Paper envelope with a hinged flap and a separate sliding letter.",
       "id": "wedding/wedding-envelope",
       "manifest": "assets/wedding/wedding-envelope/manifest.json",

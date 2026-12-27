@@ -8,7 +8,7 @@ The asset exports strictly three standalone, single-primitive meshes (compatible
 2. `Envelope_Flap` — 330 triangles (167 vertices)
 3. `Letter_Card` — 380 triangles (192 vertices)
 
-- **Total geometry**: 2,134 triangles (1,073 vertices)
+- **Total geometry**: 2,134 triangles (1,073 vertices in Blender; 1,200 in the GLB, where normals and UV seams split vertices)
 - **Standalone GLB size**: ~58.5 KB (`58,480` bytes), zero external files or image textures
 
 ## Dimensions (Meters)
@@ -37,10 +37,11 @@ Coordinate conventions:
 - **`Envelope_Flap` pivot**:
   - Placed directly on the horizontal fold line along the back upper edge: `(0.0, +0.00245, 0.11039)` in Blender (`[0.0, 0.11039, -0.00245]` in glTF/Three.js).
   - Local mesh geometry is authored in its neutral vertical hinge frame with a rounded semi-cylindrical hinge edge, and rotated `-11.5°` around the horizontal `X` axis (`flap.rotation.x` in Three.js) for a natural just-opened presentation pose.
-  - Animating `Envelope_Flap.rotation.x` in Three.js pivots cleanly around the back upper crease without detaching or clipping.
+  - Animating `Envelope_Flap.rotation.x` in Three.js pivots around the back upper crease. Positive rotation moves the flap forward, toward closed. It stays clear of the body from `-130°` to `+90°`.
+  - **The flap cannot close flat.** The hinge is on the back wall, so a rigid flap cuts into the pocket from about `+95°`. Above `+2°` it also meets the card unless the card is first lowered by at least `30 mm`. Use the model for opening and reveal motion, not a sealed envelope.
 - **`Letter_Card` origin**:
   - Placed at the exact geometric center of the card: `(0.0, +0.0001, 0.0905)` in Blender (`[0.0, 0.0905, -0.0001]` in glTF/Three.js).
-  - Animating `Letter_Card.position.y` in Three.js slides the card straight up and down through the envelope mouth without colliding with `Envelope_Body` or `Envelope_Flap`.
+  - Animating `Letter_Card.position.y` in Three.js slides the card through the envelope mouth. With the flap at rest it is clear of the body and flap from `38 mm` below to `100 mm` above its default position.
 
 ## Material Summary
 
@@ -51,6 +52,11 @@ No image textures are used in v1:
     - **Envelope interior & bespoke flap liner**: Slightly darker warm champagne ivory (`#DBC9B0` sRGB), inset `4.8 mm` from the flap edge like a traditional lined wedding envelope
 - **`Mat_Letter_Card`** (`Principled BSDF`, `Roughness = 0.76`, `Metallic = 0.0`, `IOR = 1.48`):
   - Uniform clean pearl off-white (`#FCFBF7` sRGB), subtly brighter than the envelope exterior to ensure clear visual separation at the pocket opening.
+
+Customization limits:
+
+- Body and flap share `Mat_Envelope`. Its `color` multiplies the ivory vertex colors, so results are warmer and darker than the chosen color. Set `vertexColors = false` on a cloned material for an exact color; this also removes the liner tone.
+- Both faces of `Letter_Card` share one material and UV layout. Artwork is upright on the front (`flipY = false`) and appears mirrored on the back.
 
 ## Key Modeling Decisions
 
@@ -78,3 +84,21 @@ Re-verified the tracked package bytes and metadata against the Issue #16 accepta
 - **Provenance audit**: Confirmed `generate.py` constructs all geometry and materials procedurally via Blender Python (`bpy`/`bmesh`) with no third-party meshes, textures, or fonts.
 - **Remaining release gate**: Requires explicit authorized maintainer rights sign-off to record reviewer/date, set `validation.rightsReview = true`, `assetLicense = "CC0-1.0"`, `assetLicenseFiles = ["model.glb"]`, and promote `status = "released"` before official FrilRegistry admission.
 
+## Reproducing the checks
+
+Results, environment and open approvals are in the [0.1.0 release candidate record](../../../docs/releases/wedding-envelope-0.1.0.md). Validators are repository-only and are not installed by FrilAdd.
+
+```sh
+# Geometry, pivots, motion clearance, source dependencies
+/Applications/Blender.app/Contents/MacOS/Blender --background --factory-startup --python-exit-code 1 \
+  --python assets/wedding/wedding-envelope/validate_blender.py
+
+# FrilAdd lifecycle against a test-only fixture
+npm install --prefix .work/tools friladd@0.2.3 three@0.186.1
+python3 scripts/qualify_candidate.py assets/wedding/wedding-envelope \
+  --friladd .work/tools/node_modules/.bin/friladd --keep .work/qualification
+
+# Browser rendering of the installed copy
+THREE_ROOT=.work/tools/node_modules/three node assets/wedding/wedding-envelope/validate_threejs.mjs \
+  .work/qualification/consumer/public/frilassets/wedding/wedding-envelope/model.glb .work/qualification/render
+```

@@ -17,11 +17,22 @@ export async function launchBrowser(profile) {
     "--headless=new", "--remote-debugging-port=0", `--user-data-dir=${profile}`, "--no-first-run", "--no-default-browser-check",
     // The test certificate authority is deliberately not installed on this computer.
     "--ignore-certificate-errors", "--enable-unsafe-swiftshader", "--use-angle=swiftshader", ...(process.env.CI ? ["--no-sandbox"] : []), "about:blank",
-  ], { stdio: "ignore" });
+  ], { stdio: ["ignore", "ignore", "pipe"] });
+  let log = "";
+  child.stderr.on("data", (data) => (log = (log + data).slice(-4000)));
   process.once("exit", () => child.kill());
   const portFile = path.join(profile, "DevToolsActivePort");
-  for (let attempt = 0; attempt < 100 && !fs.existsSync(portFile); attempt += 1) await new Promise((resolve) => setTimeout(resolve, 100));
-  const [port, endpoint] = fs.readFileSync(portFile, "utf8").split("\n");
+  // A cold start on a shared CI machine can take well over ten seconds.
+  let address = [];
+  for (const end = Date.now() + 45_000; address.length < 2; ) {
+    if (child.exitCode !== null || Date.now() > end) {
+      child.kill();
+      throw new Error(`Chrome did not start (exit code ${child.exitCode}):\n${log}`);
+    }
+    await new Promise((resolve) => setTimeout(resolve, 100));
+    if (fs.existsSync(portFile)) address = fs.readFileSync(portFile, "utf8").split("\n");
+  }
+  const [port, endpoint] = address;
   const socket = new WebSocket(`ws://127.0.0.1:${port}${endpoint}`);
   await new Promise((resolve, reject) => {
     socket.onopen = resolve;

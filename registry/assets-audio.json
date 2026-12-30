@@ -1,4 +1,26 @@
 {
-  "assets": [],
+  "assets": [
+    {
+      "aliases": [],
+      "assetLicense": "LicenseRef-LocalProduction",
+      "category": "sound-effects",
+      "creationMethods": [
+        "ai-assisted",
+        "procedural"
+      ],
+      "creationResources": {
+        "publicFiles": [
+          "generate.py"
+        ]
+      },
+      "description": "Road, short double vibration and contact sound.",
+      "id": "audio/device-foley",
+      "manifest": "audio/device-foley/manifest.json",
+      "name": "Device Foley",
+      "status": "draft",
+      "type": "audio",
+      "version": "0.1.0"
+    }
+  ],
   "schemaVersion": 1
 }

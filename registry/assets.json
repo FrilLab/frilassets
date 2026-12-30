@@ -43,6 +43,27 @@
     {
       "aliases": [],
       "assetLicense": "LicenseRef-LocalProduction",
+      "category": "sound-effects",
+      "creationMethods": [
+        "ai-assisted",
+        "procedural"
+      ],
+      "creationResources": {
+        "publicFiles": [
+          "generate.py"
+        ]
+      },
+      "description": "Road, short double vibration and contact sound.",
+      "id": "audio/device-foley",
+      "manifest": "audio/device-foley/manifest.json",
+      "name": "Device Foley",
+      "status": "draft",
+      "type": "audio",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [],
+      "assetLicense": "LicenseRef-LocalProduction",
       "category": "interface",
       "creationMethods": [
         "ai-assisted"
@@ -640,6 +661,22 @@
         "invitation",
         "overlay"
       ],
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [],
+      "assetLicense": "LicenseRef-LocalProduction",
+      "category": "illustrations",
+      "creationMethods": [
+        "ai-assisted"
+      ],
+      "description": "Rear view of a small car with transparent surround.",
+      "id": "image/rear-hatchback",
+      "manifest": "images/rear-hatchback/manifest.json",
+      "name": "Rear Hatchback",
+      "preview": "images/rear-hatchback/car.svg",
+      "status": "draft",
+      "type": "image",
       "version": "0.1.0"
     },
     {

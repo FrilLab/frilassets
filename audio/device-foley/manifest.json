@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "id": "audio/device-foley",
+  "type": "audio",
+  "category": "sound-effects",
+  "name": "Device Foley",
+  "version": "0.1.0",
+  "status": "draft",
+  "description": "Road, short double vibration and contact sound.",
+  "creationMethods": [
+    "ai-assisted",
+    "procedural"
+  ],
+  "aiAssisted": true,
+  "assetLicenseFiles": [
+    "buzz.wav",
+    "road.wav",
+    "tap.wav"
+  ],
+  "assetLicense": "LicenseRef-LocalProduction",
+  "files": {
+    "deliverables": [
+      "buzz.wav",
+      "road.wav",
+      "tap.wav"
+    ],
+    "source": [
+      "generate.py"
+    ]
+  },
+  "specifications": {
+    "format": "WAV",
+    "sampleRate": 44100,
+    "channels": 1,
+    "bits": 16,
+    "loop": false,
+    "integratedLUFS": {
+      "buzz.wav": "-inf",
+      "road.wav": "-16.06",
+      "tap.wav": "-inf"
+    }
+  },
+  "integrity": {
+    "tap.wav": {
+      "sha256": "980459ccc2d3ead8f04ffc1f75c3c6eb4d858da66f25a1309c76b3b00304b94d",
+      "size": 7982
+    },
+    "road.wav": {
+      "sha256": "9cb8d3f6e58f302bfed6fa893d53045a78368c4585488a743298292d9588378d",
+      "size": 229364
+    },
+    "buzz.wav": {
+      "sha256": "6b51bf73dd37447a3dc2fff87f16f18d5b55a740b9db1c85a74e541903e51176",
+      "size": 34442
+    },
+    "generate.py": {
+      "sha256": "f4794275a7e9550d61cad861defd39d52e0ecb8397f0984142594c184685364d",
+      "size": 1338
+    }
+  },
+  "sourcing": {
+    "checkedDate": "2026-12-30",
+    "decision": "create",
+    "localSearch": "No matching local audio or rear view vehicle packages.",
+    "externalEvaluation": "https://kenney.nl/assets/interface-sounds (CC0). Synthesized to make pulse spacing editable."
+  },
+  "provenance": [
+    {
+      "type": "original-procedural",
+      "thirdPartyContent": false,
+      "notes": "Original work created with Codex (GPT-6) for FrilLab. Source submitted for review by request. FrilLab production use only pending release review."
+    }
+  ],
+  "validation": {
+    "rightsReview": false
+  },
+  "creationResources": {
+    "publicFiles": [
+      "generate.py"
+    ],
+    "instructions": "Run python3 generate.py to rebuild all three files."
+  }
+}

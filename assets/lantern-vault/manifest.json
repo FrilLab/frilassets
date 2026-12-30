@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "id": "architecture/lantern-vault",
+  "name": "Lantern Vault",
+  "type": "model",
+  "category": "architecture",
+  "description": "Barrel-vaulted interior kit with bronze reveals, benches and fanlights, for an 18 × 20 m room.",
+  "tags": [
+    "gallery",
+    "museum",
+    "mobile",
+    "architecture",
+    "vault",
+    "interior"
+  ],
+  "version": "0.1.0",
+  "status": "draft",
+  "creationMethods": [
+    "ai-assisted",
+    "procedural"
+  ],
+  "aiAssisted": true,
+  "assetLicense": "LicenseRef-LocalProduction",
+  "assetLicenseFiles": [
+    "model.glb",
+    "model.blend",
+    "preview.webp"
+  ],
+  "codeLicense": "MIT",
+  "files": {
+    "glb": "model.glb",
+    "source": "model.blend",
+    "generator": "generate.py",
+    "preview": "preview.webp",
+    "notes": "notes.md"
+  },
+  "runtime": [
+    "model.glb"
+  ],
+  "provenance": [
+    {
+      "type": "procedural-blender-python",
+      "script": "generate.py",
+      "tool": "Blender 5.2.2 LTS",
+      "thirdPartyContent": false,
+      "sourcingDecision": "create",
+      "sourcingNotes": "See notes.md"
+    }
+  ],
+  "creationResources": {
+    "publicFiles": [
+      "generate.py"
+    ],
+    "instructions": "See notes.md for local regeneration."
+  },
+  "validation": {
+    "technicalReview": true,
+    "rightsReview": false,
+    "glbLoad": true,
+    "meshes": 9,
+    "tris": 17624
+  },
+  "glbSha256": "7704b2fcaab71d1f906d37519723d29df601715792de355f73ae5c793492f025",
+  "glbSizeBytes": 1242572
+}

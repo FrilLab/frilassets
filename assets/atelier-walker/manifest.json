@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "id": "elements/atelier-walker",
+  "name": "Atelier Walker",
+  "type": "model",
+  "category": "elements",
+  "description": "Articulated walking figure with detachable outerwear, shoulder bag and two hair options.",
+  "tags": [
+    "gallery",
+    "museum",
+    "mobile",
+    "character",
+    "walk",
+    "joints"
+  ],
+  "version": "0.1.0",
+  "status": "draft",
+  "creationMethods": [
+    "ai-assisted",
+    "procedural"
+  ],
+  "aiAssisted": true,
+  "assetLicense": "LicenseRef-LocalProduction",
+  "assetLicenseFiles": [
+    "model.glb",
+    "model.blend",
+    "preview.webp"
+  ],
+  "codeLicense": "MIT",
+  "files": {
+    "glb": "model.glb",
+    "source": "model.blend",
+    "generator": "generate.py",
+    "preview": "preview.webp",
+    "notes": "notes.md"
+  },
+  "runtime": [
+    "model.glb"
+  ],
+  "provenance": [
+    {
+      "type": "procedural-blender-python",
+      "script": "generate.py",
+      "tool": "Blender 5.2.2 LTS",
+      "thirdPartyContent": false,
+      "sourcingDecision": "create",
+      "sourcingNotes": "See notes.md"
+    }
+  ],
+  "creationResources": {
+    "publicFiles": [
+      "generate.py"
+    ],
+    "instructions": "See notes.md for local regeneration."
+  },
+  "validation": {
+    "technicalReview": true,
+    "rightsReview": false,
+    "glbLoad": true,
+    "meshes": 42,
+    "tris": 4966
+  },
+  "glbSha256": "71a7c60e62aab00b7fed1494ceb04aee2428b5026758d5e5d3da62a6fe53866c",
+  "glbSizeBytes": 216240
+}

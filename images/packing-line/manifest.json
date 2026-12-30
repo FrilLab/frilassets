@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "id": "image/packing-line",
+  "name": "Packing Line",
+  "description": "Shipping cartons on warehouse shelving behind a roller conveyor.",
+  "type": "image",
+  "category": "backgrounds",
+  "version": "0.1.0",
+  "tags": [
+    "warehouse",
+    "delivery",
+    "package",
+    "logistics"
+  ],
+  "status": "draft",
+  "creationMethods": [
+    "ai-assisted",
+    "procedural"
+  ],
+  "aiAssisted": true,
+  "assetLicenseFiles": [
+    "scene.svg"
+  ],
+  "assetLicense": "LicenseRef-LocalProduction",
+  "files": {
+    "deliverables": [
+      "scene.svg"
+    ]
+  },
+  "specifications": {
+    "format": "SVG",
+    "width": 600,
+    "height": 1000
+  },
+  "integrity": {
+    "scene.svg": {
+      "sha256": "f6d739609eb18f5aa910e4e5db303510ac8eea9274166132d2e2bcbb009b72af",
+      "size": 6913
+    }
+  },
+  "provenance": [
+    {
+      "type": "original-vector-svg",
+      "thirdPartyContent": false,
+      "notes": "Original code and artwork by Codex GPT-6. See scripts/scene_planes.py and docs/scene-planes.md for sourcing and anchors."
+    }
+  ],
+  "validation": {
+    "rightsReview": false
+  }
+}

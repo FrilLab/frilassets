@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "id": "image/phone-rim",
+  "name": "Phone Rim",
+  "description": "Hollow portrait device with inset lens and physical controls. Screen inset 18.",
+  "type": "image",
+  "category": "illustrations",
+  "version": "0.1.0",
+  "tags": [
+    "phone",
+    "mobile",
+    "screen",
+    "device"
+  ],
+  "status": "draft",
+  "creationMethods": [
+    "ai-assisted",
+    "procedural"
+  ],
+  "aiAssisted": true,
+  "assetLicenseFiles": [
+    "scene.svg"
+  ],
+  "assetLicense": "LicenseRef-LocalProduction",
+  "files": {
+    "deliverables": [
+      "scene.svg"
+    ]
+  },
+  "specifications": {
+    "format": "SVG",
+    "width": 360,
+    "height": 720
+  },
+  "integrity": {
+    "scene.svg": {
+      "sha256": "d484f5a255b92a8c8d2afa20d7277183883689080ea306ae501d3412edb0d712",
+      "size": 650
+    }
+  },
+  "provenance": [
+    {
+      "type": "original-vector-svg",
+      "thirdPartyContent": false,
+      "notes": "Original code and artwork by Codex GPT-6. See scripts/scene_planes.py and docs/scene-planes.md for sourcing and anchors."
+    }
+  ],
+  "validation": {
+    "rightsReview": false
+  }
+}

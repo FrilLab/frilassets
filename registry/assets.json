@@ -1151,6 +1151,52 @@
     },
     {
       "aliases": [],
+      "assetLicense": "LicenseRef-LocalProduction",
+      "category": "backgrounds",
+      "creationMethods": [
+        "ai-assisted",
+        "procedural"
+      ],
+      "description": "Perspective aisle of server racks with lit bays.",
+      "id": "image/compute-aisle",
+      "manifest": "images/compute-aisle/manifest.json",
+      "name": "Compute Aisle",
+      "preview": "images/compute-aisle/scene.svg",
+      "status": "draft",
+      "tags": [
+        "cloud",
+        "data",
+        "network",
+        "server"
+      ],
+      "type": "image",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [],
+      "assetLicense": "LicenseRef-LocalProduction",
+      "category": "backgrounds",
+      "creationMethods": [
+        "ai-assisted",
+        "procedural"
+      ],
+      "description": "Layered planetary horizon with banded clouds, illustrative geography.",
+      "id": "image/earth-limb",
+      "manifest": "images/earth-limb/manifest.json",
+      "name": "Earth Limb",
+      "preview": "images/earth-limb/scene.svg",
+      "status": "draft",
+      "tags": [
+        "astronomy",
+        "orbit",
+        "satellite",
+        "space"
+      ],
+      "type": "image",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [],
       "assetLicense": "CC0-1.0",
       "capabilities": [
         "transparent-background"
@@ -1246,6 +1292,121 @@
     {
       "aliases": [],
       "assetLicense": "LicenseRef-LocalProduction",
+      "category": "backgrounds",
+      "creationMethods": [
+        "ai-assisted",
+        "procedural"
+      ],
+      "description": "Studio window, plant, pendant and warm workbench.",
+      "id": "image/loft-workbench",
+      "manifest": "images/loft-workbench/manifest.json",
+      "name": "Loft Workbench",
+      "preview": "images/loft-workbench/scene.svg",
+      "status": "draft",
+      "tags": [
+        "computer",
+        "desk",
+        "office",
+        "work"
+      ],
+      "type": "image",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [],
+      "assetLicense": "LicenseRef-LocalProduction",
+      "category": "backgrounds",
+      "creationMethods": [
+        "ai-assisted",
+        "procedural"
+      ],
+      "description": "Overhead workspace in slanted sunlight with notebook and coffee.",
+      "id": "image/maple-desktop",
+      "manifest": "images/maple-desktop/manifest.json",
+      "name": "Maple Desktop",
+      "preview": "images/maple-desktop/scene.svg",
+      "status": "draft",
+      "tags": [
+        "coffee",
+        "desk",
+        "mobile",
+        "office"
+      ],
+      "type": "image",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [],
+      "assetLicense": "LicenseRef-LocalProduction",
+      "category": "backgrounds",
+      "creationMethods": [
+        "ai-assisted",
+        "procedural"
+      ],
+      "description": "Storefronts, overhead lamps and crosswalk in evening light.",
+      "id": "image/market-street",
+      "manifest": "images/market-street/manifest.json",
+      "name": "Market Street",
+      "preview": "images/market-street/scene.svg",
+      "status": "draft",
+      "tags": [
+        "city",
+        "shop",
+        "store",
+        "street"
+      ],
+      "type": "image",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [],
+      "assetLicense": "LicenseRef-LocalProduction",
+      "category": "backgrounds",
+      "creationMethods": [
+        "ai-assisted",
+        "procedural"
+      ],
+      "description": "Shipping cartons on warehouse shelving behind a roller conveyor.",
+      "id": "image/packing-line",
+      "manifest": "images/packing-line/manifest.json",
+      "name": "Packing Line",
+      "preview": "images/packing-line/scene.svg",
+      "status": "draft",
+      "tags": [
+        "delivery",
+        "logistics",
+        "package",
+        "warehouse"
+      ],
+      "type": "image",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [],
+      "assetLicense": "LicenseRef-LocalProduction",
+      "category": "illustrations",
+      "creationMethods": [
+        "ai-assisted",
+        "procedural"
+      ],
+      "description": "Hollow portrait device with inset lens and physical controls. Screen inset 18.",
+      "id": "image/phone-rim",
+      "manifest": "images/phone-rim/manifest.json",
+      "name": "Phone Rim",
+      "preview": "images/phone-rim/scene.svg",
+      "status": "draft",
+      "tags": [
+        "device",
+        "mobile",
+        "phone",
+        "screen"
+      ],
+      "type": "image",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [],
+      "assetLicense": "LicenseRef-LocalProduction",
       "category": "illustrations",
       "creationMethods": [
         "ai-assisted"
@@ -1306,6 +1467,29 @@
         "compositing",
         "video"
       ],
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [],
+      "assetLicense": "LicenseRef-LocalProduction",
+      "category": "backgrounds",
+      "creationMethods": [
+        "ai-assisted",
+        "procedural"
+      ],
+      "description": "Sunset skyline, toll booths and three converging lanes.",
+      "id": "image/sunset-tollway",
+      "manifest": "images/sunset-tollway/manifest.json",
+      "name": "Sunset Tollway",
+      "preview": "images/sunset-tollway/scene.svg",
+      "status": "draft",
+      "tags": [
+        "highway",
+        "road",
+        "travel",
+        "vehicle"
+      ],
+      "type": "image",
       "version": "0.1.0"
     },
     {
@@ -1452,6 +1636,29 @@
         "compositing",
         "video"
       ],
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [],
+      "assetLicense": "LicenseRef-LocalProduction",
+      "category": "illustrations",
+      "creationMethods": [
+        "ai-assisted",
+        "procedural"
+      ],
+      "description": "Extended index finger and curved resting fingers with cuff. Tip pivot at 83,16.",
+      "id": "image/touch-index",
+      "manifest": "images/touch-index/manifest.json",
+      "name": "Touch Index",
+      "preview": "images/touch-index/scene.svg",
+      "status": "draft",
+      "tags": [
+        "finger",
+        "hand",
+        "tap",
+        "touch"
+      ],
+      "type": "image",
       "version": "0.1.0"
     },
     {

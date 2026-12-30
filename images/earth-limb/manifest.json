@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "id": "image/earth-limb",
+  "name": "Earth Limb",
+  "description": "Layered planetary horizon with banded clouds, illustrative geography.",
+  "type": "image",
+  "category": "backgrounds",
+  "version": "0.1.0",
+  "tags": [
+    "space",
+    "orbit",
+    "satellite",
+    "astronomy"
+  ],
+  "status": "draft",
+  "creationMethods": [
+    "ai-assisted",
+    "procedural"
+  ],
+  "aiAssisted": true,
+  "assetLicenseFiles": [
+    "scene.svg"
+  ],
+  "assetLicense": "LicenseRef-LocalProduction",
+  "files": {
+    "deliverables": [
+      "scene.svg"
+    ]
+  },
+  "specifications": {
+    "format": "SVG",
+    "width": 600,
+    "height": 1000
+  },
+  "integrity": {
+    "scene.svg": {
+      "sha256": "dfcd4758483e151129d05687927d4a69778c9c33fa60c3f5610239bf1a1e39ce",
+      "size": 6569
+    }
+  },
+  "provenance": [
+    {
+      "type": "original-vector-svg",
+      "thirdPartyContent": false,
+      "notes": "Original code and artwork by Codex GPT-6. See scripts/scene_planes.py and docs/scene-planes.md for sourcing and anchors."
+    }
+  ],
+  "validation": {
+    "rightsReview": false
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "id": "image/compute-aisle",
+  "name": "Compute Aisle",
+  "description": "Perspective aisle of server racks with lit bays.",
+  "type": "image",
+  "category": "backgrounds",
+  "version": "0.1.0",
+  "tags": [
+    "cloud",
+    "server",
+    "data",
+    "network"
+  ],
+  "status": "draft",
+  "creationMethods": [
+    "ai-assisted",
+    "procedural"
+  ],
+  "aiAssisted": true,
+  "assetLicenseFiles": [
+    "scene.svg"
+  ],
+  "assetLicense": "LicenseRef-LocalProduction",
+  "files": {
+    "deliverables": [
+      "scene.svg"
+    ]
+  },
+  "specifications": {
+    "format": "SVG",
+    "width": 600,
+    "height": 1000
+  },
+  "integrity": {
+    "scene.svg": {
+      "sha256": "5ca422852105a76f901e9ab723ee3ff4dfd0980363beaf33a37d7ba301667f16",
+      "size": 49445
+    }
+  },
+  "provenance": [
+    {
+      "type": "original-vector-svg",
+      "thirdPartyContent": false,
+      "notes": "Original code and artwork by Codex GPT-6. See scripts/scene_planes.py and docs/scene-planes.md for sourcing and anchors."
+    }
+  ],
+  "validation": {
+    "rightsReview": false
+  }
+}

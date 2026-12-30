@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "id": "image/market-street",
+  "name": "Market Street",
+  "description": "Storefronts, overhead lamps and crosswalk in evening light.",
+  "type": "image",
+  "category": "backgrounds",
+  "version": "0.1.0",
+  "tags": [
+    "store",
+    "street",
+    "shop",
+    "city"
+  ],
+  "status": "draft",
+  "creationMethods": [
+    "ai-assisted",
+    "procedural"
+  ],
+  "aiAssisted": true,
+  "assetLicenseFiles": [
+    "scene.svg"
+  ],
+  "assetLicense": "LicenseRef-LocalProduction",
+  "files": {
+    "deliverables": [
+      "scene.svg"
+    ]
+  },
+  "specifications": {
+    "format": "SVG",
+    "width": 600,
+    "height": 1000
+  },
+  "integrity": {
+    "scene.svg": {
+      "sha256": "c1a2afa29c30d37f6d19d80962be936a5877baffcc2ea16224d22b1277b291d0",
+      "size": 8678
+    }
+  },
+  "provenance": [
+    {
+      "type": "original-vector-svg",
+      "thirdPartyContent": false,
+      "notes": "Original code and artwork by Codex GPT-6. See scripts/scene_planes.py and docs/scene-planes.md for sourcing and anchors."
+    }
+  ],
+  "validation": {
+    "rightsReview": false
+  }
+}

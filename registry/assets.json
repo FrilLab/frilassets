@@ -83,7 +83,7 @@
           "generate.py"
         ]
       },
-      "description": "Articulated walking figure with detachable outerwear, shoulder bag and two hair options.",
+      "description": "Articulated adult with pleated coat, interchangeable hair, shoulder bag and separate eyelid details.",
       "id": "elements/atelier-walker",
       "manifest": "assets/atelier-walker/manifest.json",
       "name": "Atelier Walker",
@@ -98,7 +98,7 @@
         "walk"
       ],
       "type": "model",
-      "version": "0.1.0"
+      "version": "0.2.0"
     },
     {
       "aliases": [],

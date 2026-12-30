@@ -4,7 +4,7 @@
   "name": "Atelier Walker",
   "type": "model",
   "category": "elements",
-  "description": "Articulated walking figure with detachable outerwear, shoulder bag and two hair options.",
+  "description": "Articulated adult with pleated coat, interchangeable hair, shoulder bag and separate eyelid details.",
   "tags": [
     "gallery",
     "museum",
@@ -13,7 +13,7 @@
     "walk",
     "joints"
   ],
-  "version": "0.1.0",
+  "version": "0.2.0",
   "status": "draft",
   "creationMethods": [
     "ai-assisted",
@@ -57,9 +57,9 @@
     "technicalReview": true,
     "rightsReview": false,
     "glbLoad": true,
-    "meshes": 42,
-    "tris": 4966
+    "meshes": 54,
+    "tris": 6428
   },
-  "glbSha256": "71a7c60e62aab00b7fed1494ceb04aee2428b5026758d5e5d3da62a6fe53866c",
-  "glbSizeBytes": 216240
+  "glbSha256": "940ca931eccfdba52de678a5e72fb6a6dd3066f57c50e86205ba40f969deb000",
+  "glbSizeBytes": 276544
 }

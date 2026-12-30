@@ -2,6 +2,22 @@
   "assets": [
     {
       "aliases": [],
+      "assetLicense": "LicenseRef-LocalProduction",
+      "category": "interface",
+      "creationMethods": [
+        "ai-assisted"
+      ],
+      "description": "Original diagram symbol on a transparent 64-unit grid.",
+      "id": "icon/branch-nodes",
+      "manifest": "icons/branch-nodes/manifest.json",
+      "name": "Branch Nodes",
+      "preview": "icons/branch-nodes/icon.svg",
+      "status": "draft",
+      "type": "icon",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [],
       "assetLicense": "CC0-1.0",
       "capabilities": [
         "scalable-vector",
@@ -44,6 +60,54 @@
         "presentation",
         "video"
       ],
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [],
+      "assetLicense": "LicenseRef-LocalProduction",
+      "category": "interface",
+      "creationMethods": [
+        "ai-assisted"
+      ],
+      "description": "Original diagram symbol on a transparent 64-unit grid.",
+      "id": "icon/date-sheet",
+      "manifest": "icons/date-sheet/manifest.json",
+      "name": "Date Sheet",
+      "preview": "icons/date-sheet/icon.svg",
+      "status": "draft",
+      "type": "icon",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [],
+      "assetLicense": "LicenseRef-LocalProduction",
+      "category": "interface",
+      "creationMethods": [
+        "ai-assisted"
+      ],
+      "description": "Original diagram symbol on a transparent 64-unit grid.",
+      "id": "icon/handset",
+      "manifest": "icons/handset/manifest.json",
+      "name": "Handset",
+      "preview": "icons/handset/icon.svg",
+      "status": "draft",
+      "type": "icon",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [],
+      "assetLicense": "LicenseRef-LocalProduction",
+      "category": "interface",
+      "creationMethods": [
+        "ai-assisted"
+      ],
+      "description": "Original diagram symbol on a transparent 64-unit grid.",
+      "id": "icon/ledger-slip",
+      "manifest": "icons/ledger-slip/manifest.json",
+      "name": "Ledger Slip",
+      "preview": "icons/ledger-slip/icon.svg",
+      "status": "draft",
+      "type": "icon",
       "version": "0.1.0"
     },
     {
@@ -228,6 +292,38 @@
         "presentation",
         "video"
       ],
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [],
+      "assetLicense": "LicenseRef-LocalProduction",
+      "category": "interface",
+      "creationMethods": [
+        "ai-assisted"
+      ],
+      "description": "Original diagram symbol on a transparent 64-unit grid.",
+      "id": "icon/solar-orbiter",
+      "manifest": "icons/solar-orbiter/manifest.json",
+      "name": "Solar Orbiter",
+      "preview": "icons/solar-orbiter/icon.svg",
+      "status": "draft",
+      "type": "icon",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [],
+      "assetLicense": "LicenseRef-LocalProduction",
+      "category": "interface",
+      "creationMethods": [
+        "ai-assisted"
+      ],
+      "description": "Original diagram symbol on a transparent 64-unit grid.",
+      "id": "icon/sound-trace",
+      "manifest": "icons/sound-trace/manifest.json",
+      "name": "Sound Trace",
+      "preview": "icons/sound-trace/icon.svg",
+      "status": "draft",
+      "type": "icon",
       "version": "0.1.0"
     },
     {

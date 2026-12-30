@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "id": "icon/sound-trace",
+  "type": "icon",
+  "category": "interface",
+  "name": "Sound Trace",
+  "version": "0.1.0",
+  "status": "draft",
+  "description": "Original diagram symbol on a transparent 64-unit grid.",
+  "creationMethods": [
+    "ai-assisted"
+  ],
+  "aiAssisted": true,
+  "assetLicenseFiles": [
+    "icon.svg"
+  ],
+  "assetLicense": "LicenseRef-LocalProduction",
+  "files": {
+    "deliverables": [
+      "icon.svg"
+    ]
+  },
+  "specifications": {
+    "width": 64,
+    "height": 64,
+    "format": "SVG"
+  },
+  "integrity": {
+    "icon.svg": {
+      "sha256": "ec95e2b607a8903e0daebc73ad364c76db173fd787eaac5aedf1cde7a8452d78",
+      "size": 521
+    }
+  },
+  "sourcing": {
+    "checkedDate": "2026-12-30",
+    "decision": "create",
+    "localSearch": "Eight security and infrastructure icons, no matching geometry.",
+    "externalEvaluation": "Kenney game icons calendar phone satellite CC0 search blocked by robots. No external source imported. Custom stroke, grid and transparent cutouts for motion overlays."
+  },
+  "provenance": [
+    {
+      "type": "original-vector-svg",
+      "thirdPartyContent": false,
+      "notes": "Original editable SVG by Codex (GPT-6) for FrilLab production. Use in rendered output. Redistribution of source pending owner review."
+    }
+  ],
+  "validation": {
+    "rightsReview": false
+  }
+}

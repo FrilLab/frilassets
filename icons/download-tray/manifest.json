@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "id": "icon/download-tray",
+  "name": "Download Tray",
+  "type": "icon",
+  "category": "interface",
+  "version": "0.1.0",
+  "status": "draft",
+  "assetLicense": "LicenseRef-LocalProduction",
+  "aiAssisted": true,
+  "creationMethods": [
+    "ai-assisted",
+    "procedural"
+  ],
+  "description": "Download Tray with independently addressable base and detail layers.",
+  "capabilities": [
+    "scalable-vector",
+    "transparent-background"
+  ],
+  "tags": [
+    "download",
+    "analytics",
+    "requests"
+  ],
+  "files": {
+    "deliverables": [
+      "icon.svg"
+    ]
+  },
+  "assetLicenseFiles": [
+    "icon.svg"
+  ],
+  "specifications": {
+    "width": 160,
+    "height": 160,
+    "format": "SVG",
+    "layers": [
+      "base",
+      "detail"
+    ]
+  },
+  "integrity": {
+    "icon.svg": {
+      "sha256": "d96fbac669285a0e1f7800160f730061e3925a562da61cef45d90b9cc99d715d",
+      "size": 527
+    }
+  },
+  "provenance": [
+    {
+      "type": "original-vector-svg",
+      "thirdPartyContent": false,
+      "notes": "Original procedural geometry authored with Codex GPT-6. See scripts/object_scenes.py and docs/object-scenes.md."
+    }
+  ],
+  "validation": {
+    "rightsReview": false
+  }
+}

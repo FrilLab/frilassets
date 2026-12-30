@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "id": "icon/broken-trust",
+  "name": "Broken Trust",
+  "type": "icon",
+  "category": "interface",
+  "version": "0.1.0",
+  "status": "draft",
+  "assetLicense": "LicenseRef-LocalProduction",
+  "aiAssisted": true,
+  "creationMethods": [
+    "ai-assisted",
+    "procedural"
+  ],
+  "description": "Broken Trust with independently addressable base and detail layers.",
+  "capabilities": [
+    "scalable-vector",
+    "transparent-background"
+  ],
+  "tags": [
+    "certificate",
+    "warning",
+    "document"
+  ],
+  "files": {
+    "deliverables": [
+      "icon.svg"
+    ]
+  },
+  "assetLicenseFiles": [
+    "icon.svg"
+  ],
+  "specifications": {
+    "width": 160,
+    "height": 160,
+    "format": "SVG",
+    "layers": [
+      "base",
+      "detail"
+    ]
+  },
+  "integrity": {
+    "icon.svg": {
+      "sha256": "aa1424f14354d759e899d30f6c7bb8004bf5f4ab884b9872ed3d4f7087f3be6e",
+      "size": 727
+    }
+  },
+  "provenance": [
+    {
+      "type": "original-vector-svg",
+      "thirdPartyContent": false,
+      "notes": "Original procedural geometry authored with Codex GPT-6. See scripts/object_scenes.py and docs/object-scenes.md."
+    }
+  ],
+  "validation": {
+    "rightsReview": false
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "id": "icon/echo-speaker",
+  "name": "Echo Speaker",
+  "type": "icon",
+  "category": "interface",
+  "version": "0.1.0",
+  "status": "draft",
+  "assetLicense": "LicenseRef-LocalProduction",
+  "aiAssisted": true,
+  "creationMethods": [
+    "ai-assisted",
+    "procedural"
+  ],
+  "description": "Echo Speaker with independently addressable base and detail layers.",
+  "capabilities": [
+    "scalable-vector",
+    "transparent-background"
+  ],
+  "tags": [
+    "speaker",
+    "echo",
+    "translation"
+  ],
+  "files": {
+    "deliverables": [
+      "icon.svg"
+    ]
+  },
+  "assetLicenseFiles": [
+    "icon.svg"
+  ],
+  "specifications": {
+    "width": 160,
+    "height": 160,
+    "format": "SVG",
+    "layers": [
+      "base",
+      "detail"
+    ]
+  },
+  "integrity": {
+    "icon.svg": {
+      "sha256": "15292a4caab06b75a6362d7335180376ac24524d89404e3378301ae1a6c9a137",
+      "size": 542
+    }
+  },
+  "provenance": [
+    {
+      "type": "original-vector-svg",
+      "thirdPartyContent": false,
+      "notes": "Original procedural geometry authored with Codex GPT-6. See scripts/object_scenes.py and docs/object-scenes.md."
+    }
+  ],
+  "validation": {
+    "rightsReview": false
+  }
+}

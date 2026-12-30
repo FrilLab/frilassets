@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "id": "elements/atelier-walker",
+  "name": "Atelier Walker",
+  "type": "model",
+  "category": "elements",
+  "description": "Articulated adult with pleated coat, interchangeable hair, shoulder bag and separate eyelid details.",
+  "tags": [
+    "gallery",
+    "museum",
+    "mobile",
+    "character",
+    "walk",
+    "joints"
+  ],
+  "version": "0.2.0",
+  "status": "draft",
+  "creationMethods": [
+    "ai-assisted",
+    "procedural"
+  ],
+  "aiAssisted": true,
+  "assetLicense": "LicenseRef-FrilLabExhibitionDemo",
+  "assetLicenseFiles": [
+    "model.glb",
+    "model.blend",
+    "preview.webp"
+  ],
+  "codeLicense": "MIT",
+  "files": {
+    "glb": "model.glb",
+    "source": "model.blend",
+    "generator": "generate.py",
+    "preview": "preview.webp",
+    "notes": "notes.md"
+  },
+  "runtime": [
+    "model.glb"
+  ],
+  "provenance": [
+    {
+      "type": "procedural-blender-python",
+      "script": "generate.py",
+      "tool": "Blender 5.2.2 LTS",
+      "thirdPartyContent": false,
+      "sourcingDecision": "create",
+      "sourcingNotes": "See notes.md",
+      "approval": {
+        "date": "2026-12-31",
+        "scope": [
+          "public-repository-inclusion",
+          "exhibition-demo-use"
+        ],
+        "record": "notes.md",
+        "packageRelease": false
+      }
+    }
+  ],
+  "creationResources": {
+    "publicFiles": [
+      "generate.py"
+    ],
+    "instructions": "See notes.md for local regeneration."
+  },
+  "validation": {
+    "technicalReview": true,
+    "rightsReview": false,
+    "glbLoad": true,
+    "meshes": 54,
+    "tris": 6428
+  },
+  "glbSha256": "940ca931eccfdba52de678a5e72fb6a6dd3066f57c50e86205ba40f969deb000",
+  "glbSizeBytes": 276544,
+  "licenseNotice": "notes.md"
+}

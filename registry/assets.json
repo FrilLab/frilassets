@@ -2,6 +2,36 @@
   "assets": [
     {
       "aliases": [],
+      "assetLicense": "LicenseRef-FrilLabExhibitionDemo",
+      "category": "architecture",
+      "creationMethods": [
+        "ai-assisted",
+        "procedural"
+      ],
+      "creationResources": {
+        "publicFiles": [
+          "generate.py"
+        ]
+      },
+      "description": "Barrel-vaulted interior kit with bronze reveals, benches and fanlights, for an 18 × 20 m room.",
+      "id": "architecture/lantern-vault",
+      "manifest": "assets/lantern-vault/manifest.json",
+      "name": "Lantern Vault",
+      "preview": "assets/lantern-vault/preview.webp",
+      "status": "draft",
+      "tags": [
+        "architecture",
+        "gallery",
+        "interior",
+        "mobile",
+        "museum",
+        "vault"
+      ],
+      "type": "model",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [],
       "assetLicense": "CC0-1.0",
       "category": "architecture",
       "collections": [
@@ -39,6 +69,36 @@
         "product-preview"
       ],
       "version": "0.3.0"
+    },
+    {
+      "aliases": [],
+      "assetLicense": "LicenseRef-FrilLabExhibitionDemo",
+      "category": "elements",
+      "creationMethods": [
+        "ai-assisted",
+        "procedural"
+      ],
+      "creationResources": {
+        "publicFiles": [
+          "generate.py"
+        ]
+      },
+      "description": "Articulated adult with pleated coat, interchangeable hair, shoulder bag and separate eyelid details.",
+      "id": "elements/atelier-walker",
+      "manifest": "assets/atelier-walker/manifest.json",
+      "name": "Atelier Walker",
+      "preview": "assets/atelier-walker/preview.webp",
+      "status": "draft",
+      "tags": [
+        "character",
+        "gallery",
+        "joints",
+        "mobile",
+        "museum",
+        "walk"
+      ],
+      "type": "model",
+      "version": "0.2.0"
     },
     {
       "aliases": [],

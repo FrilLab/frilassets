@@ -20,4 +20,10 @@ Three.js GLTFLoader loaded 276,544 bytes, 54 meshes, 6,428 triangles. Checked bo
 
 Searched for modular low-poly adult gallery visitors. The local consumer used basic primitives. [Ultimate Animated Character Pack](https://quaternius.com/packs/ultimatedanimatedcharacter) by Quaternius (CC0 as indicated on the pack page) contains pre-authored characters. The custom garment switches and independent joint origins here let a renderer build its own skin and sample poses by distance. No third-party mesh was imported.
 
-Original procedural work written with Codex (GPT-6) and Blender Python. Candidates considered from their published descriptions only. No external media or textures included. Generator code under MIT. Local FrilLab prototyping and review only for the draft model and preview. Public asset licensing remains pending.
+Original procedural work written with Codex (GPT-6) and Blender Python. Candidates considered from their published descriptions only. No external media or textures included. Generator code under MIT.
+
+### Repository and exhibition approval · 2026-12-31
+
+The project owner approved public inclusion of model.blend, model.glb and preview.webp in FrilLab/frilassets and use of the model, including its compressed runtime copy, in the Musée d’Amour exhibition demo. This limited authorization is recorded in PR #41. The procedural generator retains its MIT license.
+
+The asset remains a draft. No CC0 dedication or general license to redistribute the asset is granted here. Package release and publication to an installable registry remain outside the approval. The release-level rights review flag stays false until a separate release review.

@@ -20,7 +20,7 @@
     "procedural"
   ],
   "aiAssisted": true,
-  "assetLicense": "LicenseRef-LocalProduction",
+  "assetLicense": "LicenseRef-FrilLabExhibitionDemo",
   "assetLicenseFiles": [
     "model.glb",
     "model.blend",
@@ -44,7 +44,16 @@
       "tool": "Blender 5.2.2 LTS",
       "thirdPartyContent": false,
       "sourcingDecision": "create",
-      "sourcingNotes": "See notes.md"
+      "sourcingNotes": "See notes.md",
+      "approval": {
+        "date": "2026-12-31",
+        "scope": [
+          "public-repository-inclusion",
+          "exhibition-demo-use"
+        ],
+        "record": "notes.md",
+        "packageRelease": false
+      }
     }
   ],
   "creationResources": {
@@ -61,5 +70,6 @@
     "tris": 17624
   },
   "glbSha256": "7704b2fcaab71d1f906d37519723d29df601715792de355f73ae5c793492f025",
-  "glbSizeBytes": 1242572
+  "glbSizeBytes": 1242572,
+  "licenseNotice": "notes.md"
 }

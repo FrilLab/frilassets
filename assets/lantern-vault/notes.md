@@ -14,4 +14,10 @@ Three.js GLTFLoader loaded 1,242,572 bytes, 9 meshes, 17,624 triangles. Checked 
 
 Searched for a vaulted museum skylight. FrilAssets architecture/museum-open-hall has a pitched roof and a different footprint. [Rostock Arches](https://polyhaven.com/a/rostock_arches) from Poly Haven ([CC0](https://polyhaven.com/license)) is a lighting environment. We needed physical ribs and exact clearance in an 18 × 20 m space. The geometry here is original.
 
-Original procedural work written with Codex (GPT-6) and Blender Python. Candidates considered from their published descriptions only. No external media or textures included. Generator code under MIT. Local FrilLab prototyping and review only for the draft model and preview. Public asset licensing remains pending.
+Original procedural work written with Codex (GPT-6) and Blender Python. Candidates considered from their published descriptions only. No external media or textures included. Generator code under MIT.
+
+### Repository and exhibition approval · 2026-12-31
+
+The project owner approved public inclusion of model.blend, model.glb and preview.webp in FrilLab/frilassets and use of the model, including its compressed runtime copy, in the Musée d’Amour exhibition demo. This limited authorization is recorded in PR #41. The procedural generator retains its MIT license.
+
+The asset remains a draft. No CC0 dedication or general license to redistribute the asset is granted here. Package release and publication to an installable registry remain outside the approval. The release-level rights review flag stays false until a separate release review.

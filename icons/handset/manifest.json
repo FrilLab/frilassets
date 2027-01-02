@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "id": "icon/handset",
+  "type": "icon",
+  "category": "interface",
+  "name": "Handset",
+  "version": "0.1.0",
+  "status": "draft",
+  "description": "Original diagram symbol on a transparent 64-unit grid.",
+  "creationMethods": [
+    "ai-assisted"
+  ],
+  "aiAssisted": true,
+  "assetLicenseFiles": [
+    "icon.svg"
+  ],
+  "assetLicense": "LicenseRef-LocalProduction",
+  "files": {
+    "deliverables": [
+      "icon.svg"
+    ]
+  },
+  "specifications": {
+    "width": 64,
+    "height": 64,
+    "format": "SVG"
+  },
+  "integrity": {
+    "icon.svg": {
+      "sha256": "e2a12e08ee581d030f9a9bf0a14a6df646b0e756da8ddd54fe3374e83dac5c8d",
+      "size": 371
+    }
+  },
+  "sourcing": {
+    "checkedDate": "2026-12-30",
+    "decision": "create",
+    "localSearch": "Eight security and infrastructure icons, no matching geometry.",
+    "externalEvaluation": "Kenney game icons calendar phone satellite CC0 search blocked by robots. No external source imported. Custom stroke, grid and transparent cutouts for motion overlays."
+  },
+  "provenance": [
+    {
+      "type": "original-vector-svg",
+      "thirdPartyContent": false,
+      "notes": "Original work created with Codex (GPT-6) for FrilLab. Source submitted for review by request. FrilLab production use only pending release review."
+    }
+  ],
+  "validation": {
+    "rightsReview": false
+  }
+}

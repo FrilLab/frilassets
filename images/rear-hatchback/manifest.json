@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "id": "image/rear-hatchback",
+  "type": "image",
+  "category": "illustrations",
+  "name": "Rear Hatchback",
+  "version": "0.1.0",
+  "status": "draft",
+  "description": "Rear view of a small car with transparent surround.",
+  "creationMethods": [
+    "ai-assisted"
+  ],
+  "aiAssisted": true,
+  "assetLicenseFiles": [
+    "car.svg"
+  ],
+  "assetLicense": "LicenseRef-LocalProduction",
+  "files": {
+    "deliverables": [
+      "car.svg"
+    ]
+  },
+  "specifications": {
+    "format": "SVG",
+    "width": 480,
+    "height": 264
+  },
+  "integrity": {
+    "car.svg": {
+      "sha256": "25f01a067998d6af5a7fecbc59cfd95261e1742593fce02db149bebf8d8e4cfd",
+      "size": 1060
+    }
+  },
+  "sourcing": {
+    "checkedDate": "2026-12-30",
+    "decision": "create",
+    "localSearch": "No matching local audio or rear view vehicle packages.",
+    "externalEvaluation": "https://getassetpack.com/asset/oga-topdowncar3 (top view). Original rear elevation needed."
+  },
+  "provenance": [
+    {
+      "type": "original-vector-svg",
+      "thirdPartyContent": false,
+      "notes": "Original work created with Codex (GPT-6) for FrilLab. Source submitted for review by request. FrilLab production use only pending release review."
+    }
+  ],
+  "validation": {
+    "rightsReview": false
+  }
+}

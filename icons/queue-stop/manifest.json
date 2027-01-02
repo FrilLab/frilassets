@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "id": "icon/queue-stop",
+  "name": "Queue Stop",
+  "type": "icon",
+  "category": "interface",
+  "version": "0.1.0",
+  "status": "draft",
+  "assetLicense": "LicenseRef-LocalProduction",
+  "aiAssisted": true,
+  "creationMethods": [
+    "ai-assisted",
+    "procedural"
+  ],
+  "description": "Queue Stop with independently addressable base and detail layers.",
+  "capabilities": [
+    "scalable-vector",
+    "transparent-background"
+  ],
+  "tags": [
+    "stop",
+    "queue",
+    "jobs"
+  ],
+  "files": {
+    "deliverables": [
+      "icon.svg"
+    ]
+  },
+  "assetLicenseFiles": [
+    "icon.svg"
+  ],
+  "specifications": {
+    "width": 160,
+    "height": 160,
+    "format": "SVG",
+    "layers": [
+      "base",
+      "detail"
+    ]
+  },
+  "integrity": {
+    "icon.svg": {
+      "sha256": "c2d9b13c74edfb2cc3ffad0a25265ed83db146dd2d7fa0a52fbdc63829006c36",
+      "size": 1118
+    }
+  },
+  "provenance": [
+    {
+      "type": "original-vector-svg",
+      "thirdPartyContent": false,
+      "notes": "Original procedural geometry authored with Codex GPT-6. See scripts/object_scenes.py and docs/object-scenes.md."
+    }
+  ],
+  "validation": {
+    "rightsReview": false
+  }
+}

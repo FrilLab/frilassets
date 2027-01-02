@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "id": "icon/repo-drawer",
+  "name": "Repo Drawer",
+  "type": "icon",
+  "category": "interface",
+  "version": "0.1.0",
+  "status": "draft",
+  "assetLicense": "LicenseRef-LocalProduction",
+  "aiAssisted": true,
+  "creationMethods": [
+    "ai-assisted",
+    "procedural"
+  ],
+  "description": "Repo Drawer with independently addressable base and detail layers.",
+  "capabilities": [
+    "scalable-vector",
+    "transparent-background"
+  ],
+  "tags": [
+    "repository",
+    "storage",
+    "branches"
+  ],
+  "files": {
+    "deliverables": [
+      "icon.svg"
+    ]
+  },
+  "assetLicenseFiles": [
+    "icon.svg"
+  ],
+  "specifications": {
+    "width": 160,
+    "height": 160,
+    "format": "SVG",
+    "layers": [
+      "base",
+      "detail"
+    ]
+  },
+  "integrity": {
+    "icon.svg": {
+      "sha256": "0612e0053bebfd79ab298a507e4465a10b5d045384efe68a24ac74e2c2e1e0d2",
+      "size": 981
+    }
+  },
+  "provenance": [
+    {
+      "type": "original-vector-svg",
+      "thirdPartyContent": false,
+      "notes": "Original procedural geometry authored with Codex GPT-6. See scripts/object_scenes.py and docs/object-scenes.md."
+    }
+  ],
+  "validation": {
+    "rightsReview": false
+  }
+}

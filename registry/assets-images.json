@@ -139,6 +139,22 @@
     },
     {
       "aliases": [],
+      "assetLicense": "LicenseRef-LocalProduction",
+      "category": "illustrations",
+      "creationMethods": [
+        "ai-assisted"
+      ],
+      "description": "Rear view of a small car with transparent surround.",
+      "id": "image/rear-hatchback",
+      "manifest": "images/rear-hatchback/manifest.json",
+      "name": "Rear Hatchback",
+      "preview": "images/rear-hatchback/car.svg",
+      "status": "draft",
+      "type": "image",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [],
       "assetLicense": "CC0-1.0",
       "capabilities": [
         "scalable-vector"

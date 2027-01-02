@@ -1,0 +1,27 @@
+{
+  "id": "object-scenes",
+  "name": "Object Scenes",
+  "description": "Two-layer pictograms for interfaces, systems and data.",
+  "members": [
+    "icon/guard-timer",
+    "icon/impostor-badge",
+    "icon/broken-trust",
+    "icon/access-key",
+    "icon/team-circle",
+    "icon/echo-speaker",
+    "icon/meter-dial",
+    "icon/condensed-notes",
+    "icon/crushed-parcel",
+    "icon/web-index",
+    "icon/repo-drawer",
+    "icon/layer-bundle",
+    "icon/queue-stop",
+    "icon/audit-folder",
+    "icon/route-choice",
+    "icon/live-controls",
+    "icon/texture-block",
+    "icon/ground-antenna",
+    "icon/filter-stack",
+    "icon/download-tray"
+  ]
+}

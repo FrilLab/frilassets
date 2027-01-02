@@ -72,6 +72,27 @@
     },
     {
       "aliases": [],
+      "assetLicense": "LicenseRef-LocalProduction",
+      "category": "sound-effects",
+      "creationMethods": [
+        "ai-assisted",
+        "procedural"
+      ],
+      "creationResources": {
+        "publicFiles": [
+          "generate.py"
+        ]
+      },
+      "description": "Road, short double vibration and contact sound.",
+      "id": "audio/device-foley",
+      "manifest": "audio/device-foley/manifest.json",
+      "name": "Device Foley",
+      "status": "draft",
+      "type": "audio",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [],
       "assetLicense": "LicenseRef-FrilLabExhibitionDemo",
       "category": "elements",
       "creationMethods": [
@@ -99,6 +120,109 @@
       ],
       "type": "model",
       "version": "0.2.0"
+    },
+    {
+      "aliases": [],
+      "assetLicense": "LicenseRef-LocalProduction",
+      "capabilities": [
+        "scalable-vector",
+        "transparent-background"
+      ],
+      "category": "interface",
+      "collections": [
+        "object-scenes"
+      ],
+      "creationMethods": [
+        "ai-assisted",
+        "procedural"
+      ],
+      "description": "Access Key with independently addressable base and detail layers.",
+      "id": "icon/access-key",
+      "manifest": "icons/access-key/manifest.json",
+      "name": "Access Key",
+      "preview": "icons/access-key/icon.svg",
+      "status": "draft",
+      "tags": [
+        "access",
+        "credentials",
+        "key"
+      ],
+      "type": "icon",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [],
+      "assetLicense": "LicenseRef-LocalProduction",
+      "capabilities": [
+        "scalable-vector",
+        "transparent-background"
+      ],
+      "category": "interface",
+      "collections": [
+        "object-scenes"
+      ],
+      "creationMethods": [
+        "ai-assisted",
+        "procedural"
+      ],
+      "description": "Audit Folder with independently addressable base and detail layers.",
+      "id": "icon/audit-folder",
+      "manifest": "icons/audit-folder/manifest.json",
+      "name": "Audit Folder",
+      "preview": "icons/audit-folder/icon.svg",
+      "status": "draft",
+      "tags": [
+        "audit",
+        "logs",
+        "records"
+      ],
+      "type": "icon",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [],
+      "assetLicense": "LicenseRef-LocalProduction",
+      "category": "interface",
+      "creationMethods": [
+        "ai-assisted"
+      ],
+      "description": "Original diagram symbol on a transparent 64-unit grid.",
+      "id": "icon/branch-nodes",
+      "manifest": "icons/branch-nodes/manifest.json",
+      "name": "Branch Nodes",
+      "preview": "icons/branch-nodes/icon.svg",
+      "status": "draft",
+      "type": "icon",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [],
+      "assetLicense": "LicenseRef-LocalProduction",
+      "capabilities": [
+        "scalable-vector",
+        "transparent-background"
+      ],
+      "category": "interface",
+      "collections": [
+        "object-scenes"
+      ],
+      "creationMethods": [
+        "ai-assisted",
+        "procedural"
+      ],
+      "description": "Broken Trust with independently addressable base and detail layers.",
+      "id": "icon/broken-trust",
+      "manifest": "icons/broken-trust/manifest.json",
+      "name": "Broken Trust",
+      "preview": "icons/broken-trust/icon.svg",
+      "status": "draft",
+      "tags": [
+        "certificate",
+        "document",
+        "warning"
+      ],
+      "type": "icon",
+      "version": "0.1.0"
     },
     {
       "aliases": [],
@@ -144,6 +268,460 @@
         "presentation",
         "video"
       ],
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [],
+      "assetLicense": "LicenseRef-LocalProduction",
+      "capabilities": [
+        "scalable-vector",
+        "transparent-background"
+      ],
+      "category": "interface",
+      "collections": [
+        "object-scenes"
+      ],
+      "creationMethods": [
+        "ai-assisted",
+        "procedural"
+      ],
+      "description": "Condensed Notes with independently addressable base and detail layers.",
+      "id": "icon/condensed-notes",
+      "manifest": "icons/condensed-notes/manifest.json",
+      "name": "Condensed Notes",
+      "preview": "icons/condensed-notes/icon.svg",
+      "status": "draft",
+      "tags": [
+        "document",
+        "summary",
+        "text"
+      ],
+      "type": "icon",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [],
+      "assetLicense": "LicenseRef-LocalProduction",
+      "capabilities": [
+        "scalable-vector",
+        "transparent-background"
+      ],
+      "category": "interface",
+      "collections": [
+        "object-scenes"
+      ],
+      "creationMethods": [
+        "ai-assisted",
+        "procedural"
+      ],
+      "description": "Crushed Parcel with independently addressable base and detail layers.",
+      "id": "icon/crushed-parcel",
+      "manifest": "icons/crushed-parcel/manifest.json",
+      "name": "Crushed Parcel",
+      "preview": "icons/crushed-parcel/icon.svg",
+      "status": "draft",
+      "tags": [
+        "damage",
+        "package",
+        "shipping"
+      ],
+      "type": "icon",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [],
+      "assetLicense": "LicenseRef-LocalProduction",
+      "category": "interface",
+      "creationMethods": [
+        "ai-assisted"
+      ],
+      "description": "Original diagram symbol on a transparent 64-unit grid.",
+      "id": "icon/date-sheet",
+      "manifest": "icons/date-sheet/manifest.json",
+      "name": "Date Sheet",
+      "preview": "icons/date-sheet/icon.svg",
+      "status": "draft",
+      "type": "icon",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [],
+      "assetLicense": "LicenseRef-LocalProduction",
+      "capabilities": [
+        "scalable-vector",
+        "transparent-background"
+      ],
+      "category": "interface",
+      "collections": [
+        "object-scenes"
+      ],
+      "creationMethods": [
+        "ai-assisted",
+        "procedural"
+      ],
+      "description": "Download Tray with independently addressable base and detail layers.",
+      "id": "icon/download-tray",
+      "manifest": "icons/download-tray/manifest.json",
+      "name": "Download Tray",
+      "preview": "icons/download-tray/icon.svg",
+      "status": "draft",
+      "tags": [
+        "analytics",
+        "download",
+        "requests"
+      ],
+      "type": "icon",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [],
+      "assetLicense": "LicenseRef-LocalProduction",
+      "capabilities": [
+        "scalable-vector",
+        "transparent-background"
+      ],
+      "category": "interface",
+      "collections": [
+        "object-scenes"
+      ],
+      "creationMethods": [
+        "ai-assisted",
+        "procedural"
+      ],
+      "description": "Echo Speaker with independently addressable base and detail layers.",
+      "id": "icon/echo-speaker",
+      "manifest": "icons/echo-speaker/manifest.json",
+      "name": "Echo Speaker",
+      "preview": "icons/echo-speaker/icon.svg",
+      "status": "draft",
+      "tags": [
+        "echo",
+        "speaker",
+        "translation"
+      ],
+      "type": "icon",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [],
+      "assetLicense": "LicenseRef-LocalProduction",
+      "capabilities": [
+        "scalable-vector",
+        "transparent-background"
+      ],
+      "category": "interface",
+      "collections": [
+        "object-scenes"
+      ],
+      "creationMethods": [
+        "ai-assisted",
+        "procedural"
+      ],
+      "description": "Filter Stack with independently addressable base and detail layers.",
+      "id": "icon/filter-stack",
+      "manifest": "icons/filter-stack/manifest.json",
+      "name": "Filter Stack",
+      "preview": "icons/filter-stack/icon.svg",
+      "status": "draft",
+      "tags": [
+        "filter",
+        "query",
+        "records"
+      ],
+      "type": "icon",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [],
+      "assetLicense": "LicenseRef-LocalProduction",
+      "capabilities": [
+        "scalable-vector",
+        "transparent-background"
+      ],
+      "category": "interface",
+      "collections": [
+        "object-scenes"
+      ],
+      "creationMethods": [
+        "ai-assisted",
+        "procedural"
+      ],
+      "description": "Ground Antenna with independently addressable base and detail layers.",
+      "id": "icon/ground-antenna",
+      "manifest": "icons/ground-antenna/manifest.json",
+      "name": "Ground Antenna",
+      "preview": "icons/ground-antenna/icon.svg",
+      "status": "draft",
+      "tags": [
+        "communication",
+        "space",
+        "telemetry"
+      ],
+      "type": "icon",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [],
+      "assetLicense": "LicenseRef-LocalProduction",
+      "capabilities": [
+        "scalable-vector",
+        "transparent-background"
+      ],
+      "category": "interface",
+      "collections": [
+        "object-scenes"
+      ],
+      "creationMethods": [
+        "ai-assisted",
+        "procedural"
+      ],
+      "description": "Guard Timer with independently addressable base and detail layers.",
+      "id": "icon/guard-timer",
+      "manifest": "icons/guard-timer/manifest.json",
+      "name": "Guard Timer",
+      "preview": "icons/guard-timer/icon.svg",
+      "status": "draft",
+      "tags": [
+        "recovery",
+        "security",
+        "timer"
+      ],
+      "type": "icon",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [],
+      "assetLicense": "LicenseRef-LocalProduction",
+      "category": "interface",
+      "creationMethods": [
+        "ai-assisted"
+      ],
+      "description": "Original diagram symbol on a transparent 64-unit grid.",
+      "id": "icon/handset",
+      "manifest": "icons/handset/manifest.json",
+      "name": "Handset",
+      "preview": "icons/handset/icon.svg",
+      "status": "draft",
+      "type": "icon",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [],
+      "assetLicense": "LicenseRef-LocalProduction",
+      "capabilities": [
+        "scalable-vector",
+        "transparent-background"
+      ],
+      "category": "interface",
+      "collections": [
+        "object-scenes"
+      ],
+      "creationMethods": [
+        "ai-assisted",
+        "procedural"
+      ],
+      "description": "Impostor Badge with independently addressable base and detail layers.",
+      "id": "icon/impostor-badge",
+      "manifest": "icons/impostor-badge/manifest.json",
+      "name": "Impostor Badge",
+      "preview": "icons/impostor-badge/icon.svg",
+      "status": "draft",
+      "tags": [
+        "fraud",
+        "identity",
+        "profile"
+      ],
+      "type": "icon",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [],
+      "assetLicense": "LicenseRef-LocalProduction",
+      "capabilities": [
+        "scalable-vector",
+        "transparent-background"
+      ],
+      "category": "interface",
+      "collections": [
+        "object-scenes"
+      ],
+      "creationMethods": [
+        "ai-assisted",
+        "procedural"
+      ],
+      "description": "Layer Bundle with independently addressable base and detail layers.",
+      "id": "icon/layer-bundle",
+      "manifest": "icons/layer-bundle/manifest.json",
+      "name": "Layer Bundle",
+      "preview": "icons/layer-bundle/icon.svg",
+      "status": "draft",
+      "tags": [
+        "code",
+        "layer",
+        "shared"
+      ],
+      "type": "icon",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [],
+      "assetLicense": "LicenseRef-LocalProduction",
+      "category": "interface",
+      "creationMethods": [
+        "ai-assisted"
+      ],
+      "description": "Original diagram symbol on a transparent 64-unit grid.",
+      "id": "icon/ledger-slip",
+      "manifest": "icons/ledger-slip/manifest.json",
+      "name": "Ledger Slip",
+      "preview": "icons/ledger-slip/icon.svg",
+      "status": "draft",
+      "type": "icon",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [],
+      "assetLicense": "LicenseRef-LocalProduction",
+      "capabilities": [
+        "scalable-vector",
+        "transparent-background"
+      ],
+      "category": "interface",
+      "collections": [
+        "object-scenes"
+      ],
+      "creationMethods": [
+        "ai-assisted",
+        "procedural"
+      ],
+      "description": "Live Controls with independently addressable base and detail layers.",
+      "id": "icon/live-controls",
+      "manifest": "icons/live-controls/manifest.json",
+      "name": "Live Controls",
+      "preview": "icons/live-controls/icon.svg",
+      "status": "draft",
+      "tags": [
+        "interface",
+        "slider",
+        "widget"
+      ],
+      "type": "icon",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [],
+      "assetLicense": "LicenseRef-LocalProduction",
+      "capabilities": [
+        "scalable-vector",
+        "transparent-background"
+      ],
+      "category": "interface",
+      "collections": [
+        "object-scenes"
+      ],
+      "creationMethods": [
+        "ai-assisted",
+        "procedural"
+      ],
+      "description": "Meter Dial with independently addressable base and detail layers.",
+      "id": "icon/meter-dial",
+      "manifest": "icons/meter-dial/manifest.json",
+      "name": "Meter Dial",
+      "preview": "icons/meter-dial/icon.svg",
+      "status": "draft",
+      "tags": [
+        "cost",
+        "measurement",
+        "usage"
+      ],
+      "type": "icon",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [],
+      "assetLicense": "LicenseRef-LocalProduction",
+      "capabilities": [
+        "scalable-vector",
+        "transparent-background"
+      ],
+      "category": "interface",
+      "collections": [
+        "object-scenes"
+      ],
+      "creationMethods": [
+        "ai-assisted",
+        "procedural"
+      ],
+      "description": "Queue Stop with independently addressable base and detail layers.",
+      "id": "icon/queue-stop",
+      "manifest": "icons/queue-stop/manifest.json",
+      "name": "Queue Stop",
+      "preview": "icons/queue-stop/icon.svg",
+      "status": "draft",
+      "tags": [
+        "jobs",
+        "queue",
+        "stop"
+      ],
+      "type": "icon",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [],
+      "assetLicense": "LicenseRef-LocalProduction",
+      "capabilities": [
+        "scalable-vector",
+        "transparent-background"
+      ],
+      "category": "interface",
+      "collections": [
+        "object-scenes"
+      ],
+      "creationMethods": [
+        "ai-assisted",
+        "procedural"
+      ],
+      "description": "Repo Drawer with independently addressable base and detail layers.",
+      "id": "icon/repo-drawer",
+      "manifest": "icons/repo-drawer/manifest.json",
+      "name": "Repo Drawer",
+      "preview": "icons/repo-drawer/icon.svg",
+      "status": "draft",
+      "tags": [
+        "branches",
+        "repository",
+        "storage"
+      ],
+      "type": "icon",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [],
+      "assetLicense": "LicenseRef-LocalProduction",
+      "capabilities": [
+        "scalable-vector",
+        "transparent-background"
+      ],
+      "category": "interface",
+      "collections": [
+        "object-scenes"
+      ],
+      "creationMethods": [
+        "ai-assisted",
+        "procedural"
+      ],
+      "description": "Route Choice with independently addressable base and detail layers.",
+      "id": "icon/route-choice",
+      "manifest": "icons/route-choice/manifest.json",
+      "name": "Route Choice",
+      "preview": "icons/route-choice/icon.svg",
+      "status": "draft",
+      "tags": [
+        "classification",
+        "decisions",
+        "routing"
+      ],
+      "type": "icon",
       "version": "0.1.0"
     },
     {
@@ -332,6 +910,38 @@
     },
     {
       "aliases": [],
+      "assetLicense": "LicenseRef-LocalProduction",
+      "category": "interface",
+      "creationMethods": [
+        "ai-assisted"
+      ],
+      "description": "Original diagram symbol on a transparent 64-unit grid.",
+      "id": "icon/solar-orbiter",
+      "manifest": "icons/solar-orbiter/manifest.json",
+      "name": "Solar Orbiter",
+      "preview": "icons/solar-orbiter/icon.svg",
+      "status": "draft",
+      "type": "icon",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [],
+      "assetLicense": "LicenseRef-LocalProduction",
+      "category": "interface",
+      "creationMethods": [
+        "ai-assisted"
+      ],
+      "description": "Original diagram symbol on a transparent 64-unit grid.",
+      "id": "icon/sound-trace",
+      "manifest": "icons/sound-trace/manifest.json",
+      "name": "Sound Trace",
+      "preview": "icons/sound-trace/icon.svg",
+      "status": "draft",
+      "type": "icon",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [],
       "assetLicense": "CC0-1.0",
       "capabilities": [
         "scalable-vector",
@@ -374,6 +984,35 @@
         "presentation",
         "video"
       ],
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [],
+      "assetLicense": "LicenseRef-LocalProduction",
+      "capabilities": [
+        "scalable-vector",
+        "transparent-background"
+      ],
+      "category": "interface",
+      "collections": [
+        "object-scenes"
+      ],
+      "creationMethods": [
+        "ai-assisted",
+        "procedural"
+      ],
+      "description": "Team Circle with independently addressable base and detail layers.",
+      "id": "icon/team-circle",
+      "manifest": "icons/team-circle/manifest.json",
+      "name": "Team Circle",
+      "preview": "icons/team-circle/icon.svg",
+      "status": "draft",
+      "tags": [
+        "collaboration",
+        "community",
+        "teams"
+      ],
+      "type": "icon",
       "version": "0.1.0"
     },
     {
@@ -424,6 +1063,35 @@
     },
     {
       "aliases": [],
+      "assetLicense": "LicenseRef-LocalProduction",
+      "capabilities": [
+        "scalable-vector",
+        "transparent-background"
+      ],
+      "category": "interface",
+      "collections": [
+        "object-scenes"
+      ],
+      "creationMethods": [
+        "ai-assisted",
+        "procedural"
+      ],
+      "description": "Texture Block with independently addressable base and detail layers.",
+      "id": "icon/texture-block",
+      "manifest": "icons/texture-block/manifest.json",
+      "name": "Texture Block",
+      "preview": "icons/texture-block/icon.svg",
+      "status": "draft",
+      "tags": [
+        "graphics",
+        "texture",
+        "tile"
+      ],
+      "type": "icon",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [],
       "assetLicense": "CC0-1.0",
       "capabilities": [
         "scalable-vector",
@@ -467,6 +1135,35 @@
         "presentation",
         "video"
       ],
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [],
+      "assetLicense": "LicenseRef-LocalProduction",
+      "capabilities": [
+        "scalable-vector",
+        "transparent-background"
+      ],
+      "category": "interface",
+      "collections": [
+        "object-scenes"
+      ],
+      "creationMethods": [
+        "ai-assisted",
+        "procedural"
+      ],
+      "description": "Web Index with independently addressable base and detail layers.",
+      "id": "icon/web-index",
+      "manifest": "icons/web-index/manifest.json",
+      "name": "Web Index",
+      "preview": "icons/web-index/icon.svg",
+      "status": "draft",
+      "tags": [
+        "discovery",
+        "page",
+        "search"
+      ],
+      "type": "icon",
       "version": "0.1.0"
     },
     {
@@ -604,6 +1301,22 @@
         "invitation",
         "overlay"
       ],
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [],
+      "assetLicense": "LicenseRef-LocalProduction",
+      "category": "illustrations",
+      "creationMethods": [
+        "ai-assisted"
+      ],
+      "description": "Rear view of a small car with transparent surround.",
+      "id": "image/rear-hatchback",
+      "manifest": "images/rear-hatchback/manifest.json",
+      "name": "Rear Hatchback",
+      "preview": "images/rear-hatchback/car.svg",
+      "status": "draft",
+      "type": "image",
       "version": "0.1.0"
     },
     {
@@ -1048,6 +1761,33 @@
         "texture/texture-handmade-paper"
       ],
       "name": "Editorial & Print"
+    },
+    {
+      "description": "Two-layer pictograms for interfaces, systems and data.",
+      "id": "object-scenes",
+      "members": [
+        "icon/access-key",
+        "icon/audit-folder",
+        "icon/broken-trust",
+        "icon/condensed-notes",
+        "icon/crushed-parcel",
+        "icon/download-tray",
+        "icon/echo-speaker",
+        "icon/filter-stack",
+        "icon/ground-antenna",
+        "icon/guard-timer",
+        "icon/impostor-badge",
+        "icon/layer-bundle",
+        "icon/live-controls",
+        "icon/meter-dial",
+        "icon/queue-stop",
+        "icon/repo-drawer",
+        "icon/route-choice",
+        "icon/team-circle",
+        "icon/texture-block",
+        "icon/web-index"
+      ],
+      "name": "Object Scenes"
     },
     {
       "description": "Reusable FrilLab-branded vector icons and 9:16 vertical abstract technology graphics for security briefings, developer updates, and vertical video.",

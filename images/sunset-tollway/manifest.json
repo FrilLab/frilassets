@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "id": "image/sunset-tollway",
+  "name": "Sunset Tollway",
+  "description": "Sunset skyline, toll booths and three converging lanes.",
+  "type": "image",
+  "category": "backgrounds",
+  "version": "0.1.0",
+  "tags": [
+    "road",
+    "travel",
+    "vehicle",
+    "highway"
+  ],
+  "status": "draft",
+  "creationMethods": [
+    "ai-assisted",
+    "procedural"
+  ],
+  "aiAssisted": true,
+  "assetLicenseFiles": [
+    "scene.svg"
+  ],
+  "assetLicense": "LicenseRef-LocalProduction",
+  "files": {
+    "deliverables": [
+      "scene.svg"
+    ]
+  },
+  "specifications": {
+    "format": "SVG",
+    "width": 600,
+    "height": 1000
+  },
+  "integrity": {
+    "scene.svg": {
+      "sha256": "600987926645d16835f496c5a35b45b99eff67fe6df90957b9ca65e993f781b2",
+      "size": 8136
+    }
+  },
+  "provenance": [
+    {
+      "type": "original-vector-svg",
+      "thirdPartyContent": false,
+      "notes": "Original code and artwork by Codex GPT-6. See scripts/scene_planes.py and docs/scene-planes.md for sourcing and anchors."
+    }
+  ],
+  "validation": {
+    "rightsReview": false
+  }
+}

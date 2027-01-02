@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "id": "image/touch-index",
+  "name": "Touch Index",
+  "description": "Extended index finger and curved resting fingers with cuff. Tip pivot at 83,16.",
+  "type": "image",
+  "category": "illustrations",
+  "version": "0.1.0",
+  "tags": [
+    "finger",
+    "touch",
+    "tap",
+    "hand"
+  ],
+  "status": "draft",
+  "creationMethods": [
+    "ai-assisted",
+    "procedural"
+  ],
+  "aiAssisted": true,
+  "assetLicenseFiles": [
+    "scene.svg"
+  ],
+  "assetLicense": "LicenseRef-LocalProduction",
+  "files": {
+    "deliverables": [
+      "scene.svg"
+    ]
+  },
+  "specifications": {
+    "format": "SVG",
+    "width": 280,
+    "height": 440
+  },
+  "integrity": {
+    "scene.svg": {
+      "sha256": "09896a7d46cd15c2ef07055edc17c61950eb6250f59655e9e425bbc120891d1c",
+      "size": 939
+    }
+  },
+  "provenance": [
+    {
+      "type": "original-vector-svg",
+      "thirdPartyContent": false,
+      "notes": "Original code and artwork by Codex GPT-6. See scripts/scene_planes.py and docs/scene-planes.md for sourcing and anchors."
+    }
+  ],
+  "validation": {
+    "rightsReview": false
+  }
+}
